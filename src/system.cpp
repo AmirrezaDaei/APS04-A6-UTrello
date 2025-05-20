@@ -10,6 +10,6 @@ System::System(string addr) : logged_in_user(nullptr) {
         getline(iss, day, COMMA_SEPARATOR);
         getline(iss, month, COMMA_SEPARATOR);
         getline(iss, year);
-        holidays.push_back(Date(day, month, year));
+        holidays.push_back(Date(stoi(day), stoi(month), stoi(year)));
     }
 }

@@ -9,6 +9,8 @@
 #include <sstream>
 using namespace std;
 
+#define wall cout << "------------------------" << endl
+
 const char COMMA_SEPARATOR = ',';
 
 enum Weekday {

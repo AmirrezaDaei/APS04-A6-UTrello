@@ -9,7 +9,7 @@ private:
     int month;
     int year;
 public:
-    
+    Date(int d, int m, int y);
 };
 
 
