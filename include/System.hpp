@@ -5,12 +5,12 @@
 #include "Date.hpp"
 #include "User.hpp"
 
-class UTrello {
+class System {
 private:
     vector<shared_ptr<Date>> holidays;
     shared_ptr<User> logged_in_user;
 public:
-    UTrello();
+    System();
     void run();
 };
 

@@ -6,4 +6,14 @@
 #include <memory>
 using namespace std;
 
+enum Weekday {
+    saturday,
+    sunday,
+    monday,
+    tuesday,
+    wednesday,
+    thursday,
+    friday
+};
+
 #endif
