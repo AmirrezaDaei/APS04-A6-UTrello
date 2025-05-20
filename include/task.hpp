@@ -1,7 +1,7 @@
 #ifndef TASK_HPP
 #define TASK_HPP
 
-#include "Manual.hpp"
+#include "manual.hpp"
 
 class Task {
 private:

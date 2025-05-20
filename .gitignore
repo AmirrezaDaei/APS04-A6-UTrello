@@ -39,3 +39,6 @@
 
 # UTrello
 UTrello
+
+# csv file
+*.csv

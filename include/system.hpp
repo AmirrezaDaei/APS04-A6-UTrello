@@ -1,16 +1,16 @@
 #ifndef UTRELLO_HPP
 #define UTRELLO_HPP
 
-#include "Manual.hpp"
-#include "Date.hpp"
-#include "User.hpp"
+#include "manual.hpp"
+#include "date.hpp"
+#include "user.hpp"
 
 class System {
 private:
-    vector<shared_ptr<Date>> holidays;
+    vector<Date> holidays;
     shared_ptr<User> logged_in_user;
 public:
-    System();
+    System(string address);
     void run();
 };
 

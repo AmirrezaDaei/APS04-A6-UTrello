@@ -4,7 +4,12 @@
 #include <iostream>
 #include <vector>
 #include <memory>
+#include <string>
+#include <fstream>
+#include <sstream>
 using namespace std;
+
+const char COMMA_SEPARATOR = ',';
 
 enum Weekday {
     saturday,
