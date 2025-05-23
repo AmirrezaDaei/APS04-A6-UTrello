@@ -1,13 +1,20 @@
 #include "date.hpp"
 
-Date::Date(int d, int m, int y) {
+Date::Date() {
+    day = 1;
+    month = 1;
+    year = 1404;
+    time = 0;
+}
+
+Date::Date(unsigned int d, unsigned int m, unsigned int y) {
     day = d;
     month = m;
     year = y;
     time = 0;
 }
 
-Date::Date(int d, int m, int y, int h) {
+Date::Date(unsigned int d, unsigned int m, unsigned int y, unsigned int h) {
     day = d;
     month = m;
     year = y;

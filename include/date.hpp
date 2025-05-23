@@ -5,13 +5,14 @@
 
 class Date {
 private:
-    int day;
-    int month;
-    int year;
-    int time;
+    unsigned int day;
+    unsigned int month;
+    unsigned int year;
+    unsigned int time;
 public:
-    Date(int d, int m, int y);
-    Date(int d, int m, int y, int h);
+    Date();
+    Date(unsigned int d, unsigned int m, unsigned int y);
+    Date(unsigned int d, unsigned int m, unsigned int y, unsigned int h);
 };
 
 
