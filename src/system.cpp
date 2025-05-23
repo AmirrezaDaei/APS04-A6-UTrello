@@ -13,3 +13,33 @@ System::System(string addr) : logged_in_user(nullptr) {
         holidays.push_back(Date(stoi(day), stoi(month), stoi(year)));
     }
 }
+
+void System::run() {
+    string reqType;
+    while(getline(cin, reqType, ' ')) {
+        string line;
+        getline(cin, line);
+        istringstream iss(line);
+        if(reqType == "POST") {
+            handlePost(iss);
+        }
+        else if(reqType == "GET") {
+            // handleGet();
+        }
+        else if(reqType == "PUT") {
+            // handlePut();
+        }
+        else if(reqType == "DELETE") {
+            // handleDelete();
+        }
+        else {
+            reqType.clear();
+            cin.clear();
+            cerr << "Bad Request" << endl;
+        }
+    }
+}
+
+void System::handlePost(istringstream& iss) {
+    
+}

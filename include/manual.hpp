@@ -7,6 +7,7 @@
 #include <string>
 #include <fstream>
 #include <sstream>
+#include <stdexcept>
 using namespace std;
 
 #define wall cout << "------------------------" << endl
@@ -21,6 +22,13 @@ enum Weekday {
     wednesday,
     thursday,
     friday
+};
+
+enum ReqType {
+    POST,
+    GET,
+    PUT,
+    DELETE
 };
 
 #endif

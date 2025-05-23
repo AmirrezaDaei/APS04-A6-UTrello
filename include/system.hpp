@@ -9,6 +9,7 @@ class System {
 private:
     vector<Date> holidays;
     shared_ptr<User> logged_in_user;
+    void handlePost(istringstream& iss);
 public:
     System(string address);
     void run();

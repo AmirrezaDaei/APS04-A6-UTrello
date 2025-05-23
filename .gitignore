@@ -42,3 +42,6 @@ UTrello
 
 # csv file
 *.csv
+
+# test file
+test.cpp
