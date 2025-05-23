@@ -15,11 +15,11 @@ System::System(string addr) : logged_in_user(nullptr) {
 }
 
 void System::run() {
-    string reqType;
-    while(getline(cin, reqType, ' ')) {
-        string line;
-        getline(cin, line);
-        istringstream iss(line);
+    string commandLine;
+    while(getline(cin, commandLine)) {
+        istringstream iss(commandLine);
+        string reqType;
+        getline(iss, reqType, ' ');
         if(reqType == "POST") {
             handlePost(iss);
         }
