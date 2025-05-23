@@ -11,5 +11,7 @@ Date::Date(int d, int m, int y, int h) {
     day = d;
     month = m;
     year = y;
+    if(h < 0 && h > 23)
+        throw invalid_argument("Bad Request");
     time = h;
 }
