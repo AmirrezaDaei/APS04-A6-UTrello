@@ -40,8 +40,9 @@
 # UTrello
 UTrello
 
-# csv file
+# text files
 *.csv
+*.txt
 
 # test file
 test.cpp

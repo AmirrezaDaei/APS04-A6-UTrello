@@ -8,8 +8,10 @@ private:
     int day;
     int month;
     int year;
+    int time;
 public:
     Date(int d, int m, int y);
+    Date(int d, int m, int y, int h);
 };
 
 
