@@ -20,7 +20,7 @@ Date::Date(unsigned int d, unsigned int m, unsigned int y, unsigned int h) {
     day = d;
     month = m;
     year = y;
-    if(h < 0 && h > 23)
+    if(h < 0 || h > 23)
         throw invalid_argument("Bad Request");
     time = h;
 }
