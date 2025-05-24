@@ -55,6 +55,23 @@ bool System::isAnyUserLoggedIn() {
     return false;
 }
 
+shared_ptr<User> System::findUser(string username, string password) {
+    for(shared_ptr<User> user : users) {
+        if(user->getName() == username) {
+            if(user->isPasswordOk(password))
+                return user;
+            else {
+                cerr << "Permission Denied" << endl;
+                return nullptr;
+            }
+        }
+        else {
+            cerr << "Not Found" << endl;
+            return nullptr;
+        }
+    }
+}
+
 void System::handlePost(istringstream& iss) {
     
 }
