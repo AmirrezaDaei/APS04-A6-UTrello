@@ -25,9 +25,12 @@ Date::Date(unsigned int d, unsigned int m, unsigned int y, unsigned int h) {
     time = h;
 }
 
-Weekday Date::setWeekday(unsigned d, unsigned int m, unsigned int y) {
-    int days_from_base_date = (y - BASE_YEAR) * YEAR + (m - BASE_MONTH) * MONTH + (d - BASE_DAY);
-    return static_cast<Weekday>(static_cast<int>(Weekday::Friday) + (days_from_base_date % 7));
+inline unsigned int Date::daysFromBaseDate(unsigned int d, unsigned int m, unsigned int y) {
+    return (y - BASE_YEAR) * YEAR + (m - BASE_MONTH) * MONTH + (d - BASE_DAY);
+}
+
+inline Weekday Date::setWeekday(unsigned d, unsigned int m, unsigned int y) {
+    return static_cast<Weekday>(static_cast<int>(Weekday::Friday) + (daysFromBaseDate(d, m, y) % 7));
 }
 
 Weekday Date::strToWeekday(string str) {
@@ -43,7 +46,7 @@ Weekday Date::strToWeekday(string str) {
         return Weekday::Wednesday;
     if(str == "Thursday")
         return Weekday::Thursday;
-    if(str == "Friday")
+    else if(str == "Friday")
         return Weekday::Friday;
     else
         throw invalid_argument("Bad Request");
