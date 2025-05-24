@@ -37,7 +37,7 @@ void System::run() {
         else {
             reqType.clear();
             cin.clear();
-            cerr << "Bad Request" << endl;
+            cout << "Bad Request" << endl;
         }
     }
 }
@@ -61,12 +61,12 @@ shared_ptr<User> System::findUser(string username, string password) {
             if(user->isPasswordOk(password))
                 return user;
             else {
-                cerr << "Permission Denied" << endl;
+                cout << "Permission Denied" << endl;
                 return nullptr;
             }
         }
         else {
-            cerr << "Not Found" << endl;
+            cout << "Not Found" << endl;
             return nullptr;
         }
     }
