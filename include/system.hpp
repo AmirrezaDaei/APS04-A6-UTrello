@@ -12,6 +12,7 @@ private:
     shared_ptr<User> logged_in_user;
     void handlePost(istringstream& iss);
     bool doesUserExists(string username);
+    bool isAnyUserLoggedIn();
 public:
     System(string address);
     void run();

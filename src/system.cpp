@@ -49,6 +49,12 @@ bool System::doesUserExists(string username) {
     return false;
 }
 
+bool System::isAnyUserLoggedIn() {
+    if(logged_in_user != nullptr) 
+        return true;
+    return false;
+}
+
 void System::handlePost(istringstream& iss) {
     
 }
