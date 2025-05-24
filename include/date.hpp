@@ -15,6 +15,7 @@ public:
     Date(unsigned int d, unsigned int m, unsigned int y);
     Date(unsigned int d, unsigned int m, unsigned int y, unsigned int h);
     Weekday setWeekday(unsigned d, unsigned int m, unsigned int y);
+    Weekday strToWeekday(string str);
 };
 
 
