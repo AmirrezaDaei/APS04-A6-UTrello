@@ -13,6 +13,7 @@ private:
     void handlePost(istringstream& iss);
     bool doesUserExists(string username);
     bool isAnyUserLoggedIn();
+    shared_ptr<User> findUser(string username, string password);
 public:
     System(string address);
     void run();

@@ -11,6 +11,7 @@ private:
     vector<shared_ptr<Task>> tasks;
 public:
     string getName() {return name;}
+    bool isPasswordOk(string password);
 };
 
 #endif
