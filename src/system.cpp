@@ -1,4 +1,6 @@
 #include "system.hpp"
+#include "manual.hpp"
+#include "date.hpp"
 
 System::System(string addr) : logged_in_user(nullptr) {
     fstream file(addr);

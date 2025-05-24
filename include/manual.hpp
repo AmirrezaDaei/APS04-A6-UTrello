@@ -13,15 +13,20 @@ using namespace std;
 #define wall cout << "------------------------" << endl
 
 const char COMMA_SEPARATOR = ',';
+const unsigned int BASE_YEAR = 1404;
+const unsigned int BASE_MONTH = 1;
+const unsigned int BASE_DAY = 1;
+const unsigned int YEAR = 360;
+const unsigned int MONTH = 30;
 
-enum Weekday {
-    saturday,
-    sunday,
-    monday,
-    tuesday,
-    wednesday,
-    thursday,
-    friday
+enum class Weekday {
+    Saturday,
+    Sunday,
+    Monday,
+    Tuesday,
+    Wednesday,
+    Thursday,
+    Friday
 };
 
 enum ReqType {

@@ -9,10 +9,12 @@ private:
     unsigned int month;
     unsigned int year;
     unsigned int time;
+    Weekday weekday;
 public:
     Date();
     Date(unsigned int d, unsigned int m, unsigned int y);
     Date(unsigned int d, unsigned int m, unsigned int y, unsigned int h);
+    Weekday setWeekday(unsigned d, unsigned int m, unsigned int y);
 };
 
 
