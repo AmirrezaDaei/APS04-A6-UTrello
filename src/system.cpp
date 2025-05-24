@@ -42,6 +42,13 @@ void System::run() {
     }
 }
 
+bool System::doesUserExists(string username) {
+    for(shared_ptr<User> user : users)
+        if(user->getName() == username)
+            return true;
+    return false;
+}
+
 void System::handlePost(istringstream& iss) {
     
 }

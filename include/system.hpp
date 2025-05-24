@@ -11,6 +11,7 @@ private:
     vector<shared_ptr<User>> users;
     shared_ptr<User> logged_in_user;
     void handlePost(istringstream& iss);
+    bool doesUserExists(string username);
 public:
     System(string address);
     void run();
