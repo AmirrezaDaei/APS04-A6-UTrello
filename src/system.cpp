@@ -65,10 +65,6 @@ shared_ptr<User> System::findUser(string username, string password) {
                 return nullptr;
             }
         }
-        else {
-            cout << "Not Found" << endl;
-            return nullptr;
-        }
     }
     cout << "Not Found" << endl;
     return nullptr;
