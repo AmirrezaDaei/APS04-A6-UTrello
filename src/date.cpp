@@ -25,8 +25,7 @@ Date::Date(unsigned int d, unsigned int m, unsigned int y, unsigned int h) {
     time = h;
 }
 
-inline unsigned int Date    cout << "h" << q_mark < "h" << endl;
-::daysFromBaseDate(unsigned int d, unsigned int m, unsigned int y) {
+inline unsigned int Date::daysFromBaseDate(unsigned int d, unsigned int m, unsigned int y) {
     return (y - BASE_YEAR) * YEAR + (m - BASE_MONTH) * MONTH + (d - BASE_DAY);
 }
 
@@ -35,19 +34,19 @@ inline Weekday Date::setWeekday(unsigned d, unsigned int m, unsigned int y) {
 }
 
 Weekday Date::strToWeekday(string str) {
-    if(str == "Saturday")
+    if(str == SATURDAY)
         return Weekday::Saturday;
-    if(str == "Sunday")
+    if(str == SUNDAY)
         return Weekday::Sunday;
-    if(str == "Monday")
+    if(str == MONDAY)
         return Weekday::Monday;
-    if(str == "Tuesday")
+    if(str == TUESDAY)
         return Weekday::Tuesday;
-    if(str == "Wednesday")
+    if(str == WEDNESDAY)
         return Weekday::Wednesday;
-    if(str == "Thursday")
+    if(str == THURSDAY)
         return Weekday::Thursday;
-    else if(str == "Friday")
+    if(str == FRIDAY)
         return Weekday::Friday;
     else
         throw runtime_error("Bad Request");

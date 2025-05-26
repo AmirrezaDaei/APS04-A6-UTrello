@@ -19,6 +19,14 @@ const unsigned int BASE_DAY = 1;
 const unsigned int YEAR = 360;
 const unsigned int MONTH = 30;
 
+const string SATURDAY = "Saturday";
+const string SUNDAY = "Sunday";
+const string MONDAY = "Monday";
+const string TUESDAY = "Tuesday";
+const string WEDNESDAY = "Wednesday";
+const string THURSDAY = "Thursday";
+const string FRIDAY = "Friday";
+
 enum class Weekday {
     Saturday,
     Sunday,
