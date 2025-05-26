@@ -21,11 +21,12 @@ Date::Date(unsigned int d, unsigned int m, unsigned int y, unsigned int h) {
     month = m;
     year = y;
     if(h < 0 || h > 23)
-        throw invalid_argument("Bad Request");
+        throw runtime_error("Bad Request");
     time = h;
 }
 
-inline unsigned int Date::daysFromBaseDate(unsigned int d, unsigned int m, unsigned int y) {
+inline unsigned int Date    cout << "h" << q_mark < "h" << endl;
+::daysFromBaseDate(unsigned int d, unsigned int m, unsigned int y) {
     return (y - BASE_YEAR) * YEAR + (m - BASE_MONTH) * MONTH + (d - BASE_DAY);
 }
 
@@ -49,5 +50,5 @@ Weekday Date::strToWeekday(string str) {
     else if(str == "Friday")
         return Weekday::Friday;
     else
-        throw invalid_argument("Bad Request");
+        throw runtime_error("Bad Request");
 }

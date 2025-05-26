@@ -19,26 +19,33 @@ System::System(string addr) : logged_in_user(nullptr) {
 void System::run() {
     string commandLine;
     while(getline(cin, commandLine)) {
-        istringstream iss(commandLine);
-        string reqType;
-        getline(iss, reqType, ' ');
-        if(reqType == "POST") {
-            handlePost(iss);
+        try {
+            istringstream iss(commandLine);
+            string reqType;
+            getline(iss, reqType, ' ');
+            if(reqType == "POST") {
+                handlePost(iss);
+            }
+            else if(reqType == "GET") {
+                // handleGet();
+            }
+            else if(reqType == "PUT") {
+                // handlePut();
+            }
+            else if(reqType == "DELETE") {
+                // handleDelete();
+            }
+            else {
+                throw runtime_error("Bad Request");
+            }
         }
-        else if(reqType == "GET") {
-            // handleGet();
-        }
-        else if(reqType == "PUT") {
-            // handlePut();
-        }
-        else if(reqType == "DELETE") {
-            // handleDelete();
-        }
-        else {
-            reqType.clear();
+        catch (exception& ex) {
             cin.clear();
-            cout << "Bad Request" << endl;
+            cout << ex.what() << endl;
         }
+        // catch (exception& ex) {
+        //     cout << ex.what() << endl;
+        // }
     }
 }
 
@@ -74,7 +81,6 @@ void System::handlePost(istringstream& iss) {
     string endpoint, q_mark;
     getline(iss, endpoint, ' ');
     getline(iss, q_mark, ' ');
-    cout << "h" << q_mark << "h" << endl;
     if(endpoint == "signup")
         signup(iss);
 }
@@ -84,7 +90,7 @@ void System::signup(istringstream& iss) {
     getline(iss, username, ' ');
     getline(iss, password, ' ');
     if(isAnyUserLoggedIn()) {
-        throw invalid_argument("Permission Denied");
+        throw runtime_error("Permission Denied");
     }
     else {
         try {
