@@ -10,6 +10,7 @@ private:
     string password;
     vector<shared_ptr<Task>> tasks;
 public:
+    User(string name, string password);
     string getName() {return name;}
     bool isPasswordOk(string password);
 };

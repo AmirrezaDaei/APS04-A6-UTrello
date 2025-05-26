@@ -70,8 +70,34 @@ shared_ptr<User> System::findUser(string username, string password) {
             return nullptr;
         }
     }
+    cout << "Not Found" << endl;
+    return nullptr;
 }
 
 void System::handlePost(istringstream& iss) {
-    
+    string endpoint, q_mark;
+    getline(iss, endpoint, ' ');
+    getline(iss, q_mark, ' ');
+    cout << "h" << q_mark << "h" << endl;
+    if(endpoint == "signup")
+        signup(iss);
+}
+
+void System::signup(istringstream& iss) {
+    string username, password;
+    getline(iss, username, ' ');
+    getline(iss, password, ' ');
+    if(isAnyUserLoggedIn()) {
+        throw invalid_argument("Permission Denied");
+    }
+    else {
+        try {
+            logged_in_user = make_shared<User>(username, password);
+            users.push_back(logged_in_user);
+            cout << "OK" << endl;
+        }
+        catch(exception& ex) {
+            cout << ex.what() << endl;
+        }
+    }
 }

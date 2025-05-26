@@ -14,6 +14,7 @@ private:
     bool doesUserExists(string username);
     bool isAnyUserLoggedIn();
     shared_ptr<User> findUser(string username, string password);
+    void signup(istringstream& iss);
 public:
     System(string address);
     void run();

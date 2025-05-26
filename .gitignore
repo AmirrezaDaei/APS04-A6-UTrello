@@ -46,3 +46,5 @@ UTrello
 
 # test file
 test.cpp
+
+.clang-format
