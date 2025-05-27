@@ -8,6 +8,7 @@
 #include <fstream>
 #include <sstream>
 #include <stdexcept>
+#include "error.hpp"
 using namespace std;
 
 #define wall cout << "------------------------" << endl
@@ -53,5 +54,8 @@ enum class ReqType {
     PUT,
     DELETE
 };
+
+ReqType strToReqType(string str);
+Weekday strToWeekday(string str);
 
 #endif

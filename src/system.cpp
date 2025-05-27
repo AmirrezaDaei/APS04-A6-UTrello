@@ -104,19 +104,6 @@ void System::signup(istringstream& iss) {
     }
 }
 
-ReqType System::strToReqType(string str) {
-    if(str == POST_REQ)
-        return ReqType::POST;
-    if(str == GET_REQ)
-        return ReqType::GET;
-    if(str == PUT_REQ)
-        return ReqType::PUT;
-    if(str == DELETE_REQ)
-        return ReqType::DELETE;
-    else
-        throw runtime_error(BAD_REQUEST_ERROR);
-}
-
 void System::logout() {
     if(!isAnyUserLoggedIn())
         throw NoUserToLogout(PERMISSION_DENIED_ERROR);
