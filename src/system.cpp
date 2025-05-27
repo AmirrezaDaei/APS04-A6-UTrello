@@ -36,16 +36,16 @@ void System::run() {
                 // handleDelete();
             }
             else {
-                throw runtime_error(BAD_REQUEST_ERROR);
+                throw InvalidHTTPRequest(BAD_REQUEST_ERROR);
             }
         }
-        catch (exception& ex) {
+        catch (InvalidHTTPRequest& ex) {
             cin.clear();
             cout << ex.what() << endl;
         }
-        // catch (exception& ex) {
-        //     cout << ex.what() << endl;
-        // }
+        catch (runtime_error& ex) {
+            cout << ex.what() << endl;
+        }
     }
 }
 
@@ -106,13 +106,13 @@ void System::signup(istringstream& iss) {
 }
 
 ReqType System::strToReqType(string str) {
-    if(str == POST)
+    if(str == POST_REQ)
         return ReqType::POST;
-    if(str == GET)
+    if(str == GET_REQ)
         return ReqType::GET;
-    if(str == PUT)
+    if(str == PUT_REQ)
         return ReqType::PUT;
-    if(str == DELETE)
+    if(str == DELETE_REQ)
         return ReqType::DELETE;
     else
         throw runtime_error(BAD_REQUEST_ERROR);

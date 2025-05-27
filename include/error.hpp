@@ -14,14 +14,24 @@ const string HOLIDAY_ERROR = "Holiday Found";
 const string OK = "OK";
 
 const string USER_ALREADY_LOGGED_IN_CLASS = "UserAlreadyLoggedIn";
+const string INVALID_HTTP_REQUEST_CLASS = "InvalidHTTPRequest";
 
 class UserAlreadyLoggedIn : public runtime_error {
 private:
     string description;
-    string type;
+    string name;
 public:
-    UserAlreadyLoggedIn(string description_) : runtime_error(description_) {type = USER_ALREADY_LOGGED_IN_CLASS;}
-    string type() {return type;}
+    UserAlreadyLoggedIn(string description_) : runtime_error(description_) {name = USER_ALREADY_LOGGED_IN_CLASS;}
+    string type() {return name;}
+};
+
+class InvalidHTTPRequest : public runtime_error {
+private:
+    string description;
+    string name;
+public:
+    InvalidHTTPRequest(string description_) : runtime_error(description_) {name = INVALID_HTTP_REQUEST_CLASS;}
+    string type() {return name;}
 };
 
 #endif
