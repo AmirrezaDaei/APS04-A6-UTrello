@@ -90,18 +90,17 @@ void System::signup(istringstream& iss) {
     string username, password;
     getline(iss, username, COMMAND_DELIMITER);
     getline(iss, password, COMMAND_DELIMITER);
-    if(isAnyUserLoggedIn()) {
-        throw runtime_error(PERMISSION_DENIED_ERROR);
+    if(isAnyUserLoggedIn())
+        throw UserAlreadyLoggedIn(PERMISSION_DENIED_ERROR);
+    if(doesUserExists(username))
+        throw UserAlreadyExists(BAD_REQUEST_ERROR);
+    try {
+        logged_in_user = make_shared<User>(username, password);
+        users.push_back(logged_in_user);
+        cout << OK << endl;
     }
-    else {
-        try {
-            logged_in_user = make_shared<User>(username, password);
-            users.push_back(logged_in_user);
-            cout << OK << endl;
-        }
-        catch(exception& ex) {
-            cout << ex.what() << endl;
-        }
+    catch(exception& ex) {
+        cout << ex.what() << endl;
     }
 }
 

@@ -37,4 +37,11 @@ public:
     NoUserToLogout(string description_) : runtime_error(description_) {};
 };
 
+class UserAlreadyExists : public runtime_error {
+private:
+    string description;
+public:
+    UserAlreadyExists(string description_) : runtime_error(description_) {};
+};
+
 #endif

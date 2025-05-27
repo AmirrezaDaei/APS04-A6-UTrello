@@ -1,5 +1,5 @@
-#ifndef UTRELLO_HPP
-#define UTRELLO_HPP
+#ifndef SYSTEM_HPP
+#define SYSTEM_HPP
 
 #include "manual.hpp"
 #include "date.hpp"
