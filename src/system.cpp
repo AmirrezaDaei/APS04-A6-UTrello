@@ -84,6 +84,8 @@ void System::handlePost(istringstream& iss) {
     getline(iss, q_mark, COMMAND_DELIMITER);
     if(endpoint == "signup")
         signup(iss);
+    else if(endpoint == "logout")
+        logout();
 }
 
 void System::signup(istringstream& iss) {
@@ -116,4 +118,8 @@ ReqType System::strToReqType(string str) {
         return ReqType::DELETE;
     else
         throw runtime_error(BAD_REQUEST_ERROR);
+}
+
+void System::logout() {
+    
 }
