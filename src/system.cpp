@@ -1,6 +1,4 @@
 #include "system.hpp"
-#include "manual.hpp"
-#include "date.hpp"
 
 System::System(string addr) : logged_in_user(nullptr) {
     fstream file(addr);
@@ -121,5 +119,8 @@ ReqType System::strToReqType(string str) {
 }
 
 void System::logout() {
-    
+    if(!isAnyUserLoggedIn())
+        throw NoUserToLogout(PERMISSION_DENIED_ERROR);
+    logged_in_user = nullptr;
+    cout << OK << endl;
 }

@@ -30,4 +30,11 @@ public:
     InvalidHTTPRequest(string description_) : runtime_error(description_) {}
 };
 
+class NoUserToLogout : public runtime_error {
+private:
+    string description;
+public:
+    NoUserToLogout(string description_) : runtime_error(description_) {};
+};
+
 #endif
