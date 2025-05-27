@@ -36,7 +36,7 @@ void System::run() {
                 // handleDelete();
             }
             else {
-                throw runtime_error("Bad Request");
+                throw runtime_error(BAD_REQUEST_ERROR);
             }
         }
         catch (exception& ex) {
@@ -48,6 +48,7 @@ void System::run() {
         // }
     }
 }
+
 
 bool System::doesUserExists(string username) {
     for(shared_ptr<User> user : users)
@@ -68,12 +69,12 @@ shared_ptr<User> System::findUser(string username, string password) {
             if(user->isPasswordOk(password))
                 return user;
             else {
-                cout << "Permission Denied" << endl;
+                cout << PERMISSION_DENIED_ERROR << endl;
                 return nullptr;
             }
         }
     }
-    cout << "Not Found" << endl;
+    cout << NOT_FOUND_ERROR << endl;
     return nullptr;
 }
 
@@ -90,13 +91,13 @@ void System::signup(istringstream& iss) {
     getline(iss, username, ' ');
     getline(iss, password, ' ');
     if(isAnyUserLoggedIn()) {
-        throw runtime_error("Permission Denied");
+        throw runtime_error(PERMISSION_DENIED_ERROR);
     }
     else {
         try {
             logged_in_user = make_shared<User>(username, password);
             users.push_back(logged_in_user);
-            cout << "OK" << endl;
+            cout << OK << endl;
         }
         catch(exception& ex) {
             cout << ex.what() << endl;

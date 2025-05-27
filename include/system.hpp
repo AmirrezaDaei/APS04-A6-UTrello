@@ -4,6 +4,7 @@
 #include "manual.hpp"
 #include "date.hpp"
 #include "user.hpp"
+#include "error.hpp"
 
 class System {
 private:

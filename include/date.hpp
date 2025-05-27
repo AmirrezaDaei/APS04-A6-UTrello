@@ -2,6 +2,7 @@
 #define DATE_HPP
 
 #include "manual.hpp"
+#include "error.hpp"
 
 class Date {
 private:

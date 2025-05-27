@@ -21,7 +21,7 @@ Date::Date(unsigned int d, unsigned int m, unsigned int y, unsigned int h) {
     month = m;
     year = y;
     if(h < 0 || h > 23)
-        throw runtime_error("Bad Request");
+        throw runtime_error(BAD_REQUEST_ERROR);
     time = h;
 }
 

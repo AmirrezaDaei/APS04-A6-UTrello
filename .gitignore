@@ -47,4 +47,8 @@ UTrello
 # test file
 test.cpp
 
+# format file
 .clang-format
+
+# json files
+*.json

@@ -3,7 +3,7 @@
 
 #include "manual.hpp"
 
-class Task {
+class Activity {
 private:
     string name;
 public:
