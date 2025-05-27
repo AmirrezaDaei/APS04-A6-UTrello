@@ -9,8 +9,8 @@ System::System(string addr) : logged_in_user(nullptr) {
     while(getline(file, line)) {
         istringstream iss(line);
         string day, month, year;
-        getline(iss, day, COMMA_SEPARATOR);
-        getline(iss, month, COMMA_SEPARATOR);
+        getline(iss, day, CSV_DELIMITER);
+        getline(iss, month, CSV_DELIMITER);
         getline(iss, year);
         holidays.push_back(Date(stoi(day), stoi(month), stoi(year)));
     }
@@ -22,17 +22,17 @@ void System::run() {
         try {
             istringstream iss(commandLine);
             string reqType;
-            getline(iss, reqType, ' ');
-            if(reqType == "POST") {
+            getline(iss, reqType, COMMAND_DELIMITER);
+            if(reqType == POST_REQ) {
                 handlePost(iss);
             }
-            else if(reqType == "GET") {
+            else if(reqType == GET_REQ) {
                 // handleGet();
             }
-            else if(reqType == "PUT") {
+            else if(reqType == PUT_REQ) {
                 // handlePut();
             }
-            else if(reqType == "DELETE") {
+            else if(reqType == DELETE_REQ) {
                 // handleDelete();
             }
             else {
@@ -80,16 +80,16 @@ shared_ptr<User> System::findUser(string username, string password) {
 
 void System::handlePost(istringstream& iss) {
     string endpoint, q_mark;
-    getline(iss, endpoint, ' ');
-    getline(iss, q_mark, ' ');
+    getline(iss, endpoint, COMMAND_DELIMITER);
+    getline(iss, q_mark, COMMAND_DELIMITER);
     if(endpoint == "signup")
         signup(iss);
 }
 
 void System::signup(istringstream& iss) {
     string username, password;
-    getline(iss, username, ' ');
-    getline(iss, password, ' ');
+    getline(iss, username, COMMAND_DELIMITER);
+    getline(iss, password, COMMAND_DELIMITER);
     if(isAnyUserLoggedIn()) {
         throw runtime_error(PERMISSION_DENIED_ERROR);
     }
@@ -103,4 +103,17 @@ void System::signup(istringstream& iss) {
             cout << ex.what() << endl;
         }
     }
+}
+
+ReqType System::strToReqType(string str) {
+    if(str == POST)
+        return ReqType::POST;
+    if(str == GET)
+        return ReqType::GET;
+    if(str == PUT)
+        return ReqType::PUT;
+    if(str == DELETE)
+        return ReqType::DELETE;
+    else
+        throw runtime_error(BAD_REQUEST_ERROR);
 }

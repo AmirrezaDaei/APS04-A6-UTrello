@@ -18,6 +18,7 @@ private:
     void signup(istringstream& iss);
 public:
     System(string address);
+    ReqType strToReqType(string);
     void run();
 };
 

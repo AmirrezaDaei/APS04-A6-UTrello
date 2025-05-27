@@ -12,10 +12,15 @@ using namespace std;
 
 #define wall cout << "------------------------" << endl
 
-const char COMMA_SEPARATOR = ',';
+const char CSV_DELIMITER = ',';
+const char COMMAND_DELIMITER = ' ';
+
 const unsigned int BASE_YEAR = 1404;
 const unsigned int BASE_MONTH = 1;
 const unsigned int BASE_DAY = 1;
+const unsigned int BASE_TIME = 0;
+const unsigned int MIN_HOUR = 0;
+const unsigned int MAX_HOUR = 23;
 const unsigned int YEAR = 360;
 const unsigned int MONTH = 30;
 
@@ -37,7 +42,12 @@ enum class Weekday {
     Friday
 };
 
-enum ReqType {
+const string POST_REQ = "POST";
+const string GET_REQ = "GET";
+const string PUT_REQ = "PUT";
+const string DELETE_REQ = "DELETE";
+
+enum class ReqType {
     POST,
     GET,
     PUT,

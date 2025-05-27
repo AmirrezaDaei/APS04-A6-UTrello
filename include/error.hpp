@@ -13,14 +13,14 @@ const string OVERLAP_ERROR = "Overlap";
 const string HOLIDAY_ERROR = "Holiday Found";
 const string OK = "OK";
 
-const string USER_ALREADY_LOGGED_IN = "UserAlreadyLoggedIn";
+const string USER_ALREADY_LOGGED_IN_CLASS = "UserAlreadyLoggedIn";
 
 class UserAlreadyLoggedIn : public runtime_error {
 private:
     string description;
     string type;
 public:
-    UserAlreadyLoggedIn(string description_) : runtime_error(description_) {type = "UserAlreadyLoggedIn";}
+    UserAlreadyLoggedIn(string description_) : runtime_error(description_) {type = USER_ALREADY_LOGGED_IN_CLASS;}
     string type() {return type;}
 };
 

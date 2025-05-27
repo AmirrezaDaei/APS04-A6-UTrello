@@ -1,10 +1,10 @@
 #include "date.hpp"
 
 Date::Date() {
-    day = 1;
-    month = 1;
-    year = 1404;
-    time = 0;
+    day = BASE_DAY;
+    month = BASE_MONTH;
+    year = BASE_MONTH;
+    time = BASE_TIME;
     weekday = Weekday::Friday;
 }
 
@@ -12,7 +12,7 @@ Date::Date(unsigned int d, unsigned int m, unsigned int y) {
     day = d;
     month = m;
     year = y;
-    time = 0;
+    time = BASE_TIME;
     weekday = setWeekday(d, m, y);
 }
 
@@ -20,7 +20,7 @@ Date::Date(unsigned int d, unsigned int m, unsigned int y, unsigned int h) {
     day = d;
     month = m;
     year = y;
-    if(h < 0 || h > 23)
+    if(h < MIN_HOUR || h > MAX_HOUR)
         throw runtime_error(BAD_REQUEST_ERROR);
     time = h;
 }
@@ -49,5 +49,5 @@ Weekday Date::strToWeekday(string str) {
     if(str == FRIDAY)
         return Weekday::Friday;
     else
-        throw runtime_error("Bad Request");
+        throw runtime_error(BAD_REQUEST_ERROR);
 }
