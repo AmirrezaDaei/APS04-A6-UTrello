@@ -17,6 +17,7 @@ public:
     User(string name, string password);
     string getName() {return name;}
     bool isPasswordOk(string password);
+    void addActivity(shared_ptr<Activity> activity);
 };
 
 #endif

@@ -7,6 +7,11 @@ Date::Date() {
     weekday = Weekday::Friday;
 }
 
+Date::Date(string date_) {
+    vector<unsigned int> date = readDate(date_);
+    Date(date[0], date[1], date[2]);
+}
+
 Date::Date(unsigned int y, unsigned int m, unsigned int d) {
     if(!isDateValid(y, m, d))
         throw InvalidDate(BAD_REQUEST_ERROR);

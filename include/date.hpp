@@ -12,6 +12,7 @@ private:
     Weekday weekday;
 public:
     Date();
+    Date(string date);
     Date(unsigned int y, unsigned int m, unsigned int d);
     inline unsigned int daysFromBaseDate(unsigned int y, unsigned int m, unsigned int d);
     inline Weekday setWeekday(unsigned int y, unsigned int m, unsigned int d);

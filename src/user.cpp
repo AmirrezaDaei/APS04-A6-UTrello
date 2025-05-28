@@ -13,3 +13,7 @@ bool User::isPasswordOk(string password_) {
         return true;
     return false;
 }
+
+void User::addActivity(shared_ptr<Activity> activity) {
+    activies.push_back(activity);
+}

@@ -83,8 +83,12 @@ void System::handlePost(istringstream& iss) {
         logout();
     else if(endpoint == "login")
         login(iss);
-    else if(endpoint == "task")
-        addTask(iss);
+    else if(isAnyUserLoggedIn()) {
+        if(endpoint == "task")
+            addTask(iss);
+    }
+    else
+        throw ThereIsNoLoggedInUser(PERMISSION_DENIED_ERROR);
 }
 
 void System::signup(istringstream& iss) {
@@ -107,7 +111,7 @@ void System::signup(istringstream& iss) {
 
 void System::logout() {
     if(!isAnyUserLoggedIn())
-        throw NoUserToLogout(PERMISSION_DENIED_ERROR);
+        throw ThereIsNoLoggedInUser(PERMISSION_DENIED_ERROR);
     logged_in_user = nullptr;
     cout << OK << endl;
 }
@@ -123,5 +127,13 @@ void System::login(istringstream& iss) {
 }
 
 void System::addTask(istringstream& iss) {
-
+    string date, time, title, description;
+    getline(iss, date, COMMAND_DELIMITER);
+    getline(iss, time, COMMAND_DELIMITER);
+    getline(iss, title, COMMAND_DELIMITER);
+    getline(iss, description, COMMAND_DELIMITER);
+    Date start_date(date);
+    shared_ptr<Activity> activity = make_shared<Task>(title, start_date, Time(stoi(time)), description);
+    logged_in_user->addActivity(activity);
+    cout << OK << endl;
 }
