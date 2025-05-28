@@ -133,7 +133,7 @@ void System::addTask(istringstream& iss) {
     getline(iss, title, COMMAND_DELIMITER);
     getline(iss, description, COMMAND_DELIMITER);
     Date start_date(date);
-    shared_ptr<Activity> activity = make_shared<Task>(title, start_date, Time(stoi(time)), description);
+    shared_ptr<Activity> activity = make_shared<Task>(title, start_date, Time(stoi(time)), logged_in_user->getTaskId(), description);
     logged_in_user->addActivity(activity);
     cout << OK << endl;
 }

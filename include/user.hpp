@@ -9,7 +9,10 @@ private:
     unsigned int id;
     string name;
     string password;
-    vector<shared_ptr<Activity>> activies;
+    vector<shared_ptr<Activity>> activities;
+    unsigned int next_task_id = 1;
+    unsigned int next_event_id = 1;
+    unsigned int next_periodic_event_id = 1;
 
     static unsigned int unique_id;
     static unsigned int setNextId() {return unique_id++;}
@@ -18,6 +21,7 @@ public:
     string getName() {return name;}
     bool isPasswordOk(string password);
     void addActivity(shared_ptr<Activity> activity);
+    unsigned int getTaskId() {return next_task_id;}
 };
 
 #endif

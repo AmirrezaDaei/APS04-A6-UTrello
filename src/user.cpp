@@ -15,5 +15,6 @@ bool User::isPasswordOk(string password_) {
 }
 
 void User::addActivity(shared_ptr<Activity> activity) {
-    activies.push_back(activity);
+    activities.push_back(activity);
+    next_task_id++;
 }
