@@ -66,14 +66,11 @@ shared_ptr<User> System::findUser(string username, string password) {
         if(user->getName() == username) {
             if(user->isPasswordOk(password))
                 return user;
-            else {
-                cout << PERMISSION_DENIED_ERROR << endl;
-                return nullptr;
-            }
+            else
+                throw InvalidPassword(PERMISSION_DENIED_ERROR);
         }
     }
-    cout << NOT_FOUND_ERROR << endl;
-    return nullptr;
+    throw UsernameNotFound(NOT_FOUND_ERROR);
 }
 
 void System::handlePost(istringstream& iss) {
@@ -84,6 +81,8 @@ void System::handlePost(istringstream& iss) {
         signup(iss);
     else if(endpoint == "logout")
         logout();
+    else if(endpoint == "login")
+        login(iss);
 }
 
 void System::signup(istringstream& iss) {
@@ -108,5 +107,15 @@ void System::logout() {
     if(!isAnyUserLoggedIn())
         throw NoUserToLogout(PERMISSION_DENIED_ERROR);
     logged_in_user = nullptr;
+    cout << OK << endl;
+}
+
+void System::login(istringstream& iss) {
+    string username, password;
+    getline(iss, username, COMMAND_DELIMITER);
+    getline(iss, password, COMMAND_DELIMITER);
+    if(isAnyUserLoggedIn())
+        throw UserAlreadyLoggedIn(PERMISSION_DENIED_ERROR);
+    logged_in_user = findUser(username, password);
     cout << OK << endl;
 }

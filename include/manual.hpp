@@ -8,7 +8,6 @@
 #include <fstream>
 #include <sstream>
 #include <stdexcept>
-#include "error.hpp"
 using namespace std;
 
 #define wall cout << "------------------------" << endl
@@ -24,6 +23,15 @@ const unsigned int MIN_HOUR = 0;
 const unsigned int MAX_HOUR = 23;
 const unsigned int YEAR = 360;
 const unsigned int MONTH = 30;
+
+const string LOGGED_IN_ERROR = "UserAlreadyLoggedIn";
+const string PERMISSION_DENIED_ERROR = "Permission Denied";
+const string BAD_REQUEST_ERROR = "Bad Request";
+const string NOT_FOUND_ERROR = "Not Found";
+const string EMPTY_ERROR = "Empty";
+const string OVERLAP_ERROR = "Overlap";
+const string HOLIDAY_ERROR = "Holiday Found";
+const string OK = "OK";
 
 const string SATURDAY = "Saturday";
 const string SUNDAY = "Sunday";

@@ -17,6 +17,7 @@ private:
     shared_ptr<User> findUser(string username, string password);
     void signup(istringstream& iss);
     void logout();
+    void login(istringstream& iss);
 public:
     System(string address);
     ReqType strToReqType(string);

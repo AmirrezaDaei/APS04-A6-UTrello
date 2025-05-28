@@ -17,7 +17,6 @@ public:
     Date(unsigned int d, unsigned int m, unsigned int y, unsigned int h);
     inline unsigned int daysFromBaseDate(unsigned int d, unsigned int m, unsigned int y);
     inline Weekday setWeekday(unsigned d, unsigned int m, unsigned int y);
-    Weekday strToWeekday(string str);
 };
 
 
