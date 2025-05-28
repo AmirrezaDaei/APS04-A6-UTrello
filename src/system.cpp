@@ -10,7 +10,7 @@ System::System(string addr) : logged_in_user(nullptr) {
         getline(iss, day, CSV_DELIMITER);
         getline(iss, month, CSV_DELIMITER);
         getline(iss, year);
-        holidays.push_back(Date(stoi(day), stoi(month), stoi(year)));
+        holidays.push_back(Date(stoi(year), stoi(month), stoi(day)));
     }
 }
 
@@ -83,6 +83,8 @@ void System::handlePost(istringstream& iss) {
         logout();
     else if(endpoint == "login")
         login(iss);
+    else if(endpoint == "task")
+        addTask(iss);
 }
 
 void System::signup(istringstream& iss) {
@@ -118,4 +120,8 @@ void System::login(istringstream& iss) {
         throw UserAlreadyLoggedIn(PERMISSION_DENIED_ERROR);
     logged_in_user = findUser(username, password);
     cout << OK << endl;
+}
+
+void System::addTask(istringstream& iss) {
+
 }

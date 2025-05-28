@@ -14,6 +14,7 @@ using namespace std;
 
 const char CSV_DELIMITER = ',';
 const char COMMAND_DELIMITER = ' ';
+const char DATE_DELIMITER = '/';
 
 const unsigned int BASE_YEAR = 1404;
 const unsigned int BASE_MONTH = 1;

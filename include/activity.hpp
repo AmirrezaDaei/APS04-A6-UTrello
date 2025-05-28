@@ -7,6 +7,7 @@
 
 class Activity {
 private:
+    unsigned int id;
     string title;
     Date start_date;
     Time hour;

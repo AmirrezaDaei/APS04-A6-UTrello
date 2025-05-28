@@ -7,25 +7,35 @@ Date::Date() {
     weekday = Weekday::Friday;
 }
 
-Date::Date(unsigned int d, unsigned int m, unsigned int y) {
-    if(!isDateValid(d, m, y))
+Date::Date(unsigned int y, unsigned int m, unsigned int d) {
+    if(!isDateValid(y, m, d))
         throw InvalidDate(BAD_REQUEST_ERROR);
-    day = d;
-    month = m;
     year = y;
-    weekday = setWeekday(d, m, y);
+    month = m;
+    day = d;
+    weekday = setWeekday(y, m, d);
 }
 
-inline unsigned int Date::daysFromBaseDate(unsigned int d, unsigned int m, unsigned int y) {
+inline unsigned int Date::daysFromBaseDate(unsigned int y, unsigned int m, unsigned int d) {
     return (y - BASE_YEAR) * YEAR + (m - BASE_MONTH) * MONTH + (d - BASE_DAY);
 }
 
-inline Weekday Date::setWeekday(unsigned d, unsigned int m, unsigned int y) {
-    return static_cast<Weekday>(static_cast<int>(Weekday::Friday) + (daysFromBaseDate(d, m, y) % 7));
+inline Weekday Date::setWeekday(unsigned int y, unsigned int m, unsigned int d) {
+    return static_cast<Weekday>(static_cast<int>(Weekday::Friday) + (daysFromBaseDate(y, m, d) % 7));
 }
 
-bool Date::isDateValid(unsigned int d, unsigned int m, unsigned int y) {
+bool Date::isDateValid(unsigned int y, unsigned int m, unsigned int d) {
     if(y < BASE_YEAR || m < 1 || m > 12 || d < 1 || d > MONTH)
         return false;
     return true;
+}
+
+vector<unsigned int> Date::readDate(string date) {
+    vector<unsigned int> result;
+    istringstream iss(date);
+    string num;
+    while (getline(iss, num, DATE_DELIMITER)) {
+        result.push_back(stoi(num));
+    }
+    return result;
 }

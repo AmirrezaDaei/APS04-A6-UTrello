@@ -18,6 +18,7 @@ private:
     void signup(istringstream& iss);
     void logout();
     void login(istringstream& iss);
+    void addTask(istringstream& iss);
 public:
     System(string address);
     void run();

@@ -6,16 +6,17 @@
 
 class Date {
 private:
-    unsigned int day;
-    unsigned int month;
     unsigned int year;
+    unsigned int month;
+    unsigned int day;
     Weekday weekday;
 public:
     Date();
-    Date(unsigned int d, unsigned int m, unsigned int y);
-    inline unsigned int daysFromBaseDate(unsigned int d, unsigned int m, unsigned int y);
-    inline Weekday setWeekday(unsigned d, unsigned int m, unsigned int y);
-    bool isDateValid(unsigned int d, unsigned int m, unsigned int y);
+    Date(unsigned int y, unsigned int m, unsigned int d);
+    inline unsigned int daysFromBaseDate(unsigned int y, unsigned int m, unsigned int d);
+    inline Weekday setWeekday(unsigned int y, unsigned int m, unsigned int d);
+    bool isDateValid(unsigned int y, unsigned int m, unsigned int d);
+    vector<unsigned int> readDate(string date);
 };
 
 
