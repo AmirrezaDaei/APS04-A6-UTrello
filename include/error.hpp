@@ -10,7 +10,6 @@ public:
     UserAlreadyLoggedIn(string description_) : runtime_error(description_) {}
 };
 
-
 class InvalidHTTPRequest : public runtime_error {
 private:
     string description;
@@ -44,6 +43,13 @@ private:
     string description;
 public:
     UsernameNotFound(string description_) : runtime_error(description_) {};
+};
+
+class InvalidDate : public runtime_error {
+private:
+    string description;
+public:
+    InvalidDate(string description_) : runtime_error(description_) {};
 };
 
 #endif

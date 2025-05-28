@@ -9,6 +9,8 @@ Date::Date() {
 }
 
 Date::Date(unsigned int d, unsigned int m, unsigned int y) {
+    if(!isDateValid(d, m, y))
+        throw InvalidDate(BAD_REQUEST_ERROR);
     day = d;
     month = m;
     year = y;
@@ -17,11 +19,11 @@ Date::Date(unsigned int d, unsigned int m, unsigned int y) {
 }
 
 Date::Date(unsigned int d, unsigned int m, unsigned int y, unsigned int h) {
+    if(h < MIN_HOUR || h > MAX_HOUR)
+        throw runtime_error(BAD_REQUEST_ERROR);
     day = d;
     month = m;
     year = y;
-    if(h < MIN_HOUR || h > MAX_HOUR)
-        throw runtime_error(BAD_REQUEST_ERROR);
     time = h;
 }
 
@@ -31,4 +33,10 @@ inline unsigned int Date::daysFromBaseDate(unsigned int d, unsigned int m, unsig
 
 inline Weekday Date::setWeekday(unsigned d, unsigned int m, unsigned int y) {
     return static_cast<Weekday>(static_cast<int>(Weekday::Friday) + (daysFromBaseDate(d, m, y) % 7));
+}
+
+bool Date::isDateValid(unsigned int d, unsigned int m, unsigned int y) {
+    if(y < BASE_YEAR || m < 1 || m > 12 || d < 1 || d > MONTH)
+        return false;
+    return true;
 }

@@ -20,7 +20,6 @@ private:
     void login(istringstream& iss);
 public:
     System(string address);
-    ReqType strToReqType(string);
     void run();
 };
 
