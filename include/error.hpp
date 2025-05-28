@@ -52,4 +52,11 @@ public:
     InvalidDate(string description_) : runtime_error(description_) {};
 };
 
+class InvalidTime : public runtime_error {
+private:
+    string description;
+public:
+    InvalidTime(string description_) : runtime_error(description_) {};
+};
+
 #endif

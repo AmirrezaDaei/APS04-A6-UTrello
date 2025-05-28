@@ -18,6 +18,7 @@ public:
     inline unsigned int daysFromBaseDate(unsigned int d, unsigned int m, unsigned int y);
     inline Weekday setWeekday(unsigned d, unsigned int m, unsigned int y);
     bool isDateValid(unsigned int d, unsigned int m, unsigned int y);
+    bool isTimeValid(unsigned int h);
 };
 
 
