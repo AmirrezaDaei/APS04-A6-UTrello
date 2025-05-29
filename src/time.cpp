@@ -11,3 +11,7 @@ bool Time::isTimeValid(unsigned int h) {
         return false;
     return true;
 }
+
+Time Time::operator+(unsigned int duration) {
+    return Time(hour + duration);
+}

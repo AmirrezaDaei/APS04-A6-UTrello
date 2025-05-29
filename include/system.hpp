@@ -24,6 +24,7 @@ public:
     void login(istringstream& iss);
     void addTask(istringstream& iss);
     void deleteTask(istringstream& iss);
+    void addEvent(istringstream& iss);
 };
 
 #endif

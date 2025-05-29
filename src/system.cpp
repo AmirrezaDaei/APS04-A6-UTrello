@@ -84,7 +84,9 @@ void System::handlePost(istringstream& iss) {
     else if(endpoint == "login")
         login(iss);
     else if(endpoint == "task")
-            addTask(iss);
+        addTask(iss);
+    else if(endpoint == "event")
+        addEvent(iss);
     else
         throw EndpointNotFound(NOT_FOUND_ERROR);
 }
@@ -156,4 +158,8 @@ void System::deleteTask(istringstream& iss) {
     string taskId;
     getline(iss, taskId);
     logged_in_user->deleteTask(stoi(taskId));
+}
+
+void System::addEvent(istringstream& iss) {
+    
 }

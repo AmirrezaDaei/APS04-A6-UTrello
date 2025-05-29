@@ -70,6 +70,12 @@ enum class ActType {
     PERIODIC_EVENT
 };
 
+enum class PeriodicEventType {
+    DAILY,
+    WEEKLY,
+    MONTHLY
+};
+
 ReqType strToReqType(string str);
 Weekday strToWeekday(string str);
 

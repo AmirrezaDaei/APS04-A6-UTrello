@@ -10,6 +10,7 @@ private:
 public:
     Time(unsigned int h);
     bool isTimeValid(unsigned int h);
+    Time operator+(unsigned int duration);
 };
 
 #endif 
