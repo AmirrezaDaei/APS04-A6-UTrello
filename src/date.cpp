@@ -3,13 +3,13 @@
 Date::Date() {
     day = BASE_DAY;
     month = BASE_MONTH;
-    year = BASE_MONTH;
+    year = BASE_YEAR;
     weekday = Weekday::Friday;
 }
 
 Date::Date(string date_) {
     vector<unsigned int> date = readDate(date_);
-    Date(date[0], date[1], date[2]);
+    *this = Date(date[0], date[1], date[2]);
 }
 
 Date::Date(unsigned int y, unsigned int m, unsigned int d) {
@@ -43,4 +43,10 @@ vector<unsigned int> Date::readDate(string date) {
         result.push_back(stoi(num));
     }
     return result;
+}
+
+bool Date::isEqual(Date date) {
+    if(date.day == day && date.month == month && date.year == year)
+        return true;
+    return false;
 }
