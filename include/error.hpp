@@ -73,4 +73,11 @@ public:
     EndpointNotFound(string description_) : runtime_error(description_) {};
 };
 
+class HolidayFound : public runtime_error {
+private:
+    string description;
+public:
+    HolidayFound(string description_) : runtime_error(description_) {};
+};
+
 #endif

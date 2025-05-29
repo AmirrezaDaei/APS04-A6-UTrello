@@ -9,11 +9,21 @@ protected:
     Time end_time;
 public:
     Event(string title_, Date start_date_, Time h, unsigned int duration_, unsigned int id_, string description_ = "");
+    virtual Date getDate() {return start_date;}
+    Time getStartTime() {return start_time;}
+    Time getEndTime() {return end_time;}
 };
 
 class NormalEvent : public Event {
 public:
     NormalEvent(string title_, Date start_date_, Time h, unsigned int duration_, unsigned int id_, string description_ = "");
 };
+
+// class PeriodicEvent : public Event {
+// public:
+
+// private:
+    
+// };
 
 #endif

@@ -86,7 +86,7 @@ void System::handlePost(istringstream& iss) {
     else if(endpoint == "task")
         addTask(iss);
     else if(endpoint == "event")
-        addEvent(iss);
+        addNormalEvent(iss);
     else
         throw EndpointNotFound(NOT_FOUND_ERROR);
 }
@@ -134,8 +134,7 @@ void System::addTask(istringstream& iss) {
     getline(iss, time, COMMAND_DELIMITER);
     getline(iss, title, COMMAND_DELIMITER);
     getline(iss, description, COMMAND_DELIMITER);
-    Date start_date(date);
-    shared_ptr<Activity> activity = make_shared<Task>(title, start_date, Time(stoi(time)), logged_in_user->getTaskId(), description);
+    shared_ptr<Activity> activity = make_shared<Task>(title, Date(date), Time(stoi(time)), logged_in_user->getTaskId(), description);
     logged_in_user->addActivity(activity);
     cout << OK << endl;
 }
@@ -160,6 +159,21 @@ void System::deleteTask(istringstream& iss) {
     logged_in_user->deleteTask(stoi(taskId));
 }
 
-void System::addEvent(istringstream& iss) {
-    
+void System::addNormalEvent(istringstream& iss) {
+    if(!isAnyUserLoggedIn())
+        throw ThereIsNoLoggedInUser(PERMISSION_DENIED_ERROR);
+    string date, start_time, duration, title, description;
+    getline(iss, date, COMMAND_DELIMITER);
+    getline(iss, start_time, COMMAND_DELIMITER);
+    getline(iss, duration, COMMAND_DELIMITER);
+    getline(iss, title, COMMAND_DELIMITER);
+    getline(iss, description, COMMAND_DELIMITER);
+    Date start_date(date);
+    for(auto holiday : holidays) {
+        if(start_date.isEqual(holiday))
+            throw HolidayFound(HOLIDAY_ERROR);
+    }
+    shared_ptr<Activity> activity = make_shared<NormalEvent>(title, start_date, Time(stoi(start_time)), stoi(duration), logged_in_user->getNormalEventId(), description);
+    logged_in_user->addActivity(activity);
+    cout << OK << endl;
 }

@@ -5,6 +5,8 @@
 #include "date.hpp"
 #include "user.hpp"
 #include "error.hpp"
+#include "task.hpp"
+#include "event.hpp"
 
 class System {
 private:
@@ -24,7 +26,7 @@ public:
     void login(istringstream& iss);
     void addTask(istringstream& iss);
     void deleteTask(istringstream& iss);
-    void addEvent(istringstream& iss);
+    void addNormalEvent(istringstream& iss);
 };
 
 #endif

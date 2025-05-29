@@ -11,7 +11,7 @@ private:
     string password;
     vector<shared_ptr<Activity>> activities;
     unsigned int next_task_id = 1;
-    unsigned int next_event_id = 1;
+    unsigned int next_normal_event_id = 1;
     unsigned int next_periodic_event_id = 1;
 
     static unsigned int unique_id;
@@ -20,6 +20,8 @@ public:
     User(string name, string password);
     string getName() {return name;}
     unsigned int getTaskId() {return next_task_id;}
+    unsigned int getNormalEventId() {return next_normal_event_id;}
+    unsigned int getPeriodicEventId() {return next_periodic_event_id;}
     bool isPasswordOk(string password);
     void addActivity(shared_ptr<Activity> activity);
     void deleteTask(unsigned int id);
