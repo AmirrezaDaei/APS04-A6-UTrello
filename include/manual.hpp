@@ -64,6 +64,12 @@ enum class ReqType {
     DELETE
 };
 
+enum class ActType {
+    TASK,
+    SIMPLE_EVENT,
+    PERIODIC_EVENT
+};
+
 ReqType strToReqType(string str);
 Weekday strToWeekday(string str);
 

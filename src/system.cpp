@@ -31,7 +31,7 @@ void System::run() {
                 // handlePut();
             }
             else if(reqType == DELETE_REQ) {
-                // handleDelete();
+                handleDelete(iss);
             }
             else {
                 throw InvalidHTTPRequest(BAD_REQUEST_ERROR);
@@ -83,12 +83,10 @@ void System::handlePost(istringstream& iss) {
         logout();
     else if(endpoint == "login")
         login(iss);
-    else if(isAnyUserLoggedIn()) {
-        if(endpoint == "task")
+    else if(endpoint == "task")
             addTask(iss);
-    }
     else
-        throw ThereIsNoLoggedInUser(PERMISSION_DENIED_ERROR);
+        throw EndpointNotFound(NOT_FOUND_ERROR);
 }
 
 void System::signup(istringstream& iss) {
@@ -127,6 +125,8 @@ void System::login(istringstream& iss) {
 }
 
 void System::addTask(istringstream& iss) {
+    if(!isAnyUserLoggedIn())
+        throw ThereIsNoLoggedInUser(PERMISSION_DENIED_ERROR);
     string date, time, title, description;
     getline(iss, date, COMMAND_DELIMITER);
     getline(iss, time, COMMAND_DELIMITER);
@@ -136,4 +136,24 @@ void System::addTask(istringstream& iss) {
     shared_ptr<Activity> activity = make_shared<Task>(title, start_date, Time(stoi(time)), logged_in_user->getTaskId(), description);
     logged_in_user->addActivity(activity);
     cout << OK << endl;
+}
+
+void System::handleDelete(istringstream& iss) {
+    string endpoint, q_mark;
+    getline(iss, endpoint, COMMAND_DELIMITER);
+    getline(iss, q_mark, COMMAND_DELIMITER);
+    if(isAnyUserLoggedIn()) {
+        if(endpoint == "task")
+            deleteTask(iss);
+    }
+    else 
+        throw ThereIsNoLoggedInUser(PERMISSION_DENIED_ERROR);
+}
+
+void System::deleteTask(istringstream& iss) {
+    if(!isAnyUserLoggedIn())
+        throw ThereIsNoLoggedInUser(PERMISSION_DENIED_ERROR);
+    string taskId;
+    getline(iss, taskId);
+    logged_in_user->deleteTask(stoi(taskId));
 }

@@ -11,11 +11,11 @@ private:
     vector<Date> holidays;
     vector<shared_ptr<User>> users;
     shared_ptr<User> logged_in_user;
-
-    public:
+public:
     System(string address);
     void run();
     void handlePost(istringstream& iss);
+    void handleDelete(istringstream& iss);
     bool doesUserExists(string username);
     bool isAnyUserLoggedIn();
     shared_ptr<User> findUser(string username, string password);
@@ -23,6 +23,7 @@ private:
     void logout();
     void login(istringstream& iss);
     void addTask(istringstream& iss);
+    void deleteTask(istringstream& iss);
 };
 
 #endif

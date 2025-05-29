@@ -59,4 +59,18 @@ public:
     InvalidTime(string description_) : runtime_error(description_) {};
 };
 
+class TaskNotFound : public runtime_error {
+private:
+    string description;
+public:
+    TaskNotFound(string description_) : runtime_error(description_) {};
+};
+
+class EndpointNotFound : public runtime_error {
+private:
+    string description;
+public:
+    EndpointNotFound(string description_) : runtime_error(description_) {};
+};
+
 #endif

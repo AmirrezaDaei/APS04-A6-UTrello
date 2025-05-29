@@ -19,9 +19,10 @@ private:
 public:
     User(string name, string password);
     string getName() {return name;}
+    unsigned int getTaskId() {return next_task_id;}
     bool isPasswordOk(string password);
     void addActivity(shared_ptr<Activity> activity);
-    unsigned int getTaskId() {return next_task_id;}
+    void deleteTask(unsigned int id);
 };
 
 #endif
