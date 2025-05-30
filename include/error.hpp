@@ -80,4 +80,11 @@ public:
     HolidayFound(string description_) : runtime_error(description_) {};
 };
 
+class OverlapFound : public runtime_error {
+private:
+    string description;
+public:
+    OverlapFound(string description_) : runtime_error(description_) {};
+};
+
 #endif
