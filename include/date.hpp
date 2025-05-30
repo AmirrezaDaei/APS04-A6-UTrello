@@ -20,6 +20,10 @@ public:
     bool isDateValid(unsigned int y, unsigned int m, unsigned int d);
     bool isEqual(Date date);
     void advanceByOneDay();
+    string formattedDate();
+    unsigned int getYear() {return year;};
+    unsigned int getMonth() {return month;};
+    unsigned int getDay() {return day;};
 };
 
 

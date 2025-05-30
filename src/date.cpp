@@ -62,3 +62,9 @@ void Date::advanceByOneDay() {
         }
     }
 }
+
+string Date::formattedDate() {
+    ostringstream oss;
+    oss << year << DATE_DELIMITER << setw(2) << setfill('0') << month << DATE_DELIMITER << setw(2) << setfill('0') << day;
+    return oss.str();
+}
