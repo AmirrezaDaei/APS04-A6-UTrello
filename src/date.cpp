@@ -30,7 +30,7 @@ inline Weekday Date::setWeekday(unsigned int y, unsigned int m, unsigned int d) 
 }
 
 bool Date::isDateValid(unsigned int y, unsigned int m, unsigned int d) {
-    if(y < BASE_YEAR || m < 1 || m > 12 || d < 1 || d > MONTH)
+    if(y < BASE_YEAR || m < 1 || m > YEAR_MONTHS || d < 1 || d > MONTH)
         return false;
     return true;
 }
@@ -49,4 +49,16 @@ bool Date::isEqual(Date date) {
     if(date.day == day && date.month == month && date.year == year)
         return true;
     return false;
+}
+
+void Date::advanceByOneDay() {
+    day++;
+    if (day > MONTH) {
+        day = 1;
+        month++;
+        if (month > YEAR_MONTHS) {
+        month = 1;
+        year++;
+        }
+    }
 }

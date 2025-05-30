@@ -19,6 +19,7 @@ public:
     inline Weekday setWeekday(unsigned int y, unsigned int m, unsigned int d);
     bool isDateValid(unsigned int y, unsigned int m, unsigned int d);
     bool isEqual(Date date);
+    void advanceByOneDay();
 };
 
 
