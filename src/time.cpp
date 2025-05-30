@@ -12,10 +12,10 @@ bool Time::isTimeValid(unsigned int h) {
     return true;
 }
 
-bool Time::hasTimeConflict(Time start_time1, Time end_time1, Time start_time2, Time end_time2) {
-    if((start_time1.hour <= end_time2.hour && start_time1.hour >= start_time2.hour) || 
+bool Time::hasTimeConflict(Time end_time1, Time start_time2, Time end_time2) {
+    if((hour <= end_time2.hour && hour >= start_time2.hour) || 
         (end_time1.hour <= end_time2.hour && end_time1.hour >= start_time2.hour) ||
-        (start_time1.hour <= start_time2.hour && end_time2.hour >= end_time1.hour))
+        (hour <= start_time2.hour && end_time1.hour >= end_time2.hour))
         return true;
     return false;
 }
