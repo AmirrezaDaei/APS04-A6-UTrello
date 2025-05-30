@@ -66,7 +66,7 @@ enum class ReqType {
 
 enum class ActType {
     TASK,
-    SIMPLE_EVENT,
+    NORMAL_EVENT,
     PERIODIC_EVENT
 };
 
