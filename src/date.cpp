@@ -39,7 +39,7 @@ vector<unsigned int> Date::readDate(string date) {
     vector<unsigned int> result;
     istringstream iss(date);
     string num;
-    while (getline(iss, num, DATE_DELIMITER)) {
+    while(getline(iss, num, DATE_DELIMITER)) {
         result.push_back(stoi(num));
     }
     return result;
