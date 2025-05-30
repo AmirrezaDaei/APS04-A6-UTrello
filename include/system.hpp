@@ -14,7 +14,7 @@ private:
     vector<shared_ptr<User>> users;
     shared_ptr<User> logged_in_user;
 public:
-    System(string address);
+    System(const string& address);
     void run();
     void handlePost(istringstream& iss);
     void handleDelete(istringstream& iss);

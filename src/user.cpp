@@ -29,3 +29,19 @@ void User::deleteTask(unsigned int id) {
     }
     throw TaskNotFound(NOT_FOUND_ERROR);
 }
+
+bool User::hasOverlap(Date date, Time start_time, Time end_time) {
+    for(auto activity : activities) {
+        auto event = dynamic_pointer_cast<Event>(activity);
+        if(event == nullptr) {
+            continue;
+        }
+        if(event->getType() != ActType::NORMAL_EVENT) {
+            continue;
+        }
+        if(date.isEqual(event->getDate()) && start_time.hasTimeConflict(end_time, event->getStartTime(), event->getEndTime())) {
+            return true;
+        }
+    }
+    return false;
+}

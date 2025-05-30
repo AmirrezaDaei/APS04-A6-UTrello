@@ -1,6 +1,6 @@
 #include "system.hpp"
 
-System::System(string addr) : logged_in_user(nullptr) {
+System::System(const string& addr) : logged_in_user(nullptr) {
     fstream file(addr);
     string line;
     getline(file, line);
@@ -134,7 +134,8 @@ void System::addTask(istringstream& iss) {
     getline(iss, time, COMMAND_DELIMITER);
     getline(iss, title, COMMAND_DELIMITER);
     getline(iss, description, COMMAND_DELIMITER);
-    shared_ptr<Activity> activity = make_shared<Task>(title, Date(date), Time(stoi(time)), logged_in_user->getTaskId(), description);
+    Date start_date(date);
+    shared_ptr<Activity> activity = make_shared<Task>(title, start_date, Time(stoi(time)), logged_in_user->getTaskId(), description);
     logged_in_user->addActivity(activity);
     cout << OK << endl;
 }
@@ -173,6 +174,9 @@ void System::addNormalEvent(istringstream& iss) {
         if(start_date.isEqual(holiday))
             throw HolidayFound(HOLIDAY_ERROR);
     }
+    // temp
+    if(logged_in_user->hasOverlap(start_date, Time(stoi(start_time)), Time(stoi(start_time)) + stoi(duration)))
+        throw OverlapFound(OVERLAP_ERROR);
     shared_ptr<Activity> activity = make_shared<NormalEvent>(title, start_date, Time(stoi(start_time)), stoi(duration), logged_in_user->getNormalEventId(), description);
     logged_in_user->addActivity(activity);
     cout << OK << endl;

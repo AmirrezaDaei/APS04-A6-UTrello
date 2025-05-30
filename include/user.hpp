@@ -3,6 +3,7 @@
 
 #include "manual.hpp"
 #include "activity.hpp"
+#include "event.hpp"
 
 class User {
 private:
@@ -25,6 +26,7 @@ public:
     bool isPasswordOk(string password);
     void addActivity(shared_ptr<Activity> activity);
     void deleteTask(unsigned int id);
+    bool hasOverlap(Date date, Time start_time, Time end_time);
 };
 
 #endif

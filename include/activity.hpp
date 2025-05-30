@@ -14,8 +14,10 @@ protected:
     string description;
 public:
     Activity(string title_, Date start_date_, unsigned int id_, string description_);
+    virtual ~Activity() = default;
     unsigned int getId() {return id;}
     ActType getType() {return type;}
+    Date getDate() {return start_date;}
 };
 
 #endif
