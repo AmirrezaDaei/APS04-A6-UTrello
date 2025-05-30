@@ -70,7 +70,7 @@ enum class ActType {
     PERIODIC_EVENT
 };
 
-enum class PeriodicEventType {
+enum class PeriodType {
     DAILY,
     WEEKLY,
     MONTHLY
