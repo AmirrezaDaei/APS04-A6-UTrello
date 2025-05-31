@@ -81,4 +81,5 @@ bool Date::operator<=(Date date) {
         return false;
     if(day <= date.day)
         return true;
+    return false;
 }

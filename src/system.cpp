@@ -91,7 +91,7 @@ void System::handlePost(istringstream& iss) {
         addPeriodicEvent(iss);
     else if(endpoint == "print") {
         for(auto event : logged_in_user->getEventDates())
-            cout << event.formattedDate() << endl;
+            cout << event.formattedDate() << " " << static_cast<int>(event.getWeekday()) << endl;
     }
     else
         throw EndpointNotFound(NOT_FOUND_ERROR);
@@ -199,23 +199,60 @@ void System::addPeriodicEvent(istringstream& iss) {
     getline(iss, type, COMMAND_DELIMITER);
     getline(iss, title, COMMAND_DELIMITER);
     getline(iss, description, COMMAND_DELIMITER);
-    Date start_date(start_date_str), current_date(start_date_str), end_date(end_date_str), decoy_end_date(end_date_str);
-    Time start_time(stoi(start_time_str)), end_time(Time(stoi(start_time_str)) + stoi(duration_str));
-    vector<Date> dates;
     bool holiday_found = false;
-    decoy_end_date.advanceByOneDay();
-    while(!current_date.isEqual(decoy_end_date)) {
-        if(logged_in_user->hasOverlap(current_date, start_time, end_time))
-            throw OverlapFound(OVERLAP_ERROR);
-        if(doesEventContactsHoliday(current_date, dates))
-            holiday_found = true;
-        current_date.advanceByOneDay();
+    if(type == "daily") {
+        wall;
+        Date start_date(start_date_str), current_date(start_date_str), end_date(end_date_str), decoy_end_date(end_date_str);
+        Time start_time(stoi(start_time_str)), end_time(Time(stoi(start_time_str)) + stoi(duration_str));
+        vector<Date> dates;
+        while(current_date <= decoy_end_date) {
+            if(logged_in_user->hasOverlap(current_date, start_time, end_time))
+                throw OverlapFound(OVERLAP_ERROR);
+            current_date.advanceByOneDay();
+        }
+        current_date = Date(start_date_str);
+        while(current_date <= decoy_end_date) {
+            if(doesEventContactsHoliday(current_date, dates))
+                holiday_found = true;
+            current_date.advanceByOneDay();
+        }
+        shared_ptr<Activity> periodic_event = make_shared<PeriodicEvent>(title, start_date, dates, start_time, stoi(duration_str), logged_in_user->getPeriodicEventId(), description);
+        logged_in_user->addActivity(periodic_event);
+        if(holiday_found)
+            throw HolidayFound(HOLIDAY_ERROR);
+        cout << OK << endl;
     }
-    shared_ptr<Activity> periodic_event = make_shared<PeriodicEvent>(title, start_date, dates, start_time, stoi(duration_str), logged_in_user->getPeriodicEventId(), description);
-    logged_in_user->addActivity(periodic_event);
-    if(holiday_found)
-        throw HolidayFound(HOLIDAY_ERROR);
-    cout << OK << endl;
+    else if(type == "weekly") {
+        vector<Weekday> weekdays = {Weekday::Saturday, Weekday::Friday};
+        Date start_date(start_date_str), current_date(start_date_str), end_date(end_date_str), decoy_end_date(end_date_str);
+        Time start_time(stoi(start_time_str)), end_time(Time(stoi(start_time_str)) + stoi(duration_str));
+        vector<Date> dates;
+        while(current_date <= decoy_end_date) {
+            for(Weekday weekday : weekdays) {
+                if(current_date.getWeekday() == weekday) {
+                    if(logged_in_user->hasOverlap(current_date, start_time, end_time))
+                        throw OverlapFound(OVERLAP_ERROR);
+                }
+            }
+            current_date.advanceByOneDay();
+        }
+        current_date = Date(start_date_str);
+        while(current_date <= decoy_end_date) {
+            for(Weekday weekday : weekdays) {
+                if(current_date.getWeekday() == weekday) {
+                    if(doesEventContactsHoliday(current_date, dates))
+                        holiday_found = true;
+                    break;
+                }
+            }
+            current_date.advanceByOneDay();
+        }
+        shared_ptr<Activity> periodic_event = make_shared<PeriodicEvent>(title, start_date, dates, start_time, stoi(duration_str), logged_in_user->getPeriodicEventId(), description);
+        logged_in_user->addActivity(periodic_event);
+        if(holiday_found)
+            throw HolidayFound(HOLIDAY_ERROR);
+        cout << OK << endl;
+    }
 }
 
 bool System::doesEventContactsHoliday(Date& date, vector<Date>& dates) {
