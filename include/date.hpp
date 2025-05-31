@@ -24,6 +24,7 @@ public:
     unsigned int getYear() {return year;};
     unsigned int getMonth() {return month;};
     unsigned int getDay() {return day;};
+    Weekday getWeekday() {return weekday;}
 };
 
 

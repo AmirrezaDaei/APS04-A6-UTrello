@@ -61,6 +61,7 @@ void Date::advanceByOneDay() {
         year++;
         }
     }
+    weekday = static_cast<Weekday>((static_cast<int>(weekday) + 1) % 7); 
 }
 
 string Date::formattedDate() {
