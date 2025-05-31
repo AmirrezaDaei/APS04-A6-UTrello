@@ -36,12 +36,21 @@ bool User::hasOverlap(Date date, Time start_time, Time end_time) {
         if(event == nullptr) {
             continue;
         }
-        if(event->getType() != ActType::NORMAL_EVENT) {
-            continue;
+        if(event->getType() == ActType::NORMAL_EVENT) {
+            if(date.isEqual(event->getDate()) && start_time.hasTimeConflict(end_time, event->getStartTime(), event->getEndTime()))
+                return true;
         }
-        if(date.isEqual(event->getDate()) && start_time.hasTimeConflict(end_time, event->getStartTime(), event->getEndTime())) {
-            return true;
+        if(event->getType() == ActType::PERIODIC_EVENT) {
+            auto periodic_event = dynamic_pointer_cast<PeriodicEvent>(event);
+            for(Date event_date : periodic_event->getDates()) {
+                if(date.isEqual(event_date) && start_time.hasTimeConflict(end_time, periodic_event->getStartTime(), periodic_event->getEndTime()))
+                    return true;
+            }
         }
     }
     return false;
+}
+
+void User::addDate(Date date) {
+    event_dates.push_back(date);
 }

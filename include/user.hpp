@@ -11,6 +11,7 @@ private:
     string name;
     string password;
     vector<shared_ptr<Activity>> activities;
+    vector<Date> event_dates;
     unsigned int next_task_id = 1;
     unsigned int next_normal_event_id = 1;
     unsigned int next_periodic_event_id = 1;
@@ -20,11 +21,13 @@ private:
 public:
     User(string name, string password);
     string getName() {return name;}
+    vector<Date> getEventDates() {return event_dates;}
     unsigned int getTaskId() {return next_task_id;}
     unsigned int getNormalEventId() {return next_normal_event_id;}
     unsigned int getPeriodicEventId() {return next_periodic_event_id;}
     bool isPasswordOk(string password);
     void addActivity(shared_ptr<Activity> activity);
+    void addDate(Date date);
     void deleteTask(unsigned int id);
     bool hasOverlap(Date date, Time start_time, Time end_time);
 };
