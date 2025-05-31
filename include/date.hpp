@@ -25,6 +25,7 @@ public:
     unsigned int getMonth() {return month;};
     unsigned int getDay() {return day;};
     Weekday getWeekday() {return weekday;}
+    bool operator<=(Date date);
 };
 
 

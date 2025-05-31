@@ -69,3 +69,16 @@ string Date::formattedDate() {
     oss << year << DATE_DELIMITER << setw(2) << setfill('0') << month << DATE_DELIMITER << setw(2) << setfill('0') << day;
     return oss.str();
 }
+
+bool Date::operator<=(Date date) {
+    if(year < date.year) 
+        return true;
+    if(year > date.year) 
+        return false;
+    if(month < date.month) 
+        return true;
+    if(month > date.month) 
+        return false;
+    if(day <= date.day)
+        return true;
+}
