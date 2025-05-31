@@ -8,6 +8,7 @@
 #include <fstream>
 #include <sstream>
 #include <stdexcept>
+#include <iomanip>
 using namespace std;
 
 #define wall cout << "------------------------" << endl
@@ -24,6 +25,7 @@ const unsigned int MIN_HOUR = 0;
 const unsigned int MAX_HOUR = 23;
 const unsigned int YEAR = 360;
 const unsigned int MONTH = 30;
+const unsigned int YEAR_MONTHS = 12;
 
 const string LOGGED_IN_ERROR = "UserAlreadyLoggedIn";
 const string PERMISSION_DENIED_ERROR = "Permission Denied";

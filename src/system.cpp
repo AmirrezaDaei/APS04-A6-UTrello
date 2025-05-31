@@ -87,6 +87,12 @@ void System::handlePost(istringstream& iss) {
         addTask(iss);
     else if(endpoint == "event")
         addNormalEvent(iss);
+    else if(endpoint == "periodic_event")
+        addPeriodicEvent(iss);
+    else if(endpoint == "print") {
+        for(auto event : logged_in_user->getEventDates())
+            cout << event.formattedDate() << endl;
+    }
     else
         throw EndpointNotFound(NOT_FOUND_ERROR);
 }
@@ -174,10 +180,50 @@ void System::addNormalEvent(istringstream& iss) {
         if(start_date.isEqual(holiday))
             throw HolidayFound(HOLIDAY_ERROR);
     }
-    // temp
     if(logged_in_user->hasOverlap(start_date, Time(stoi(start_time)), Time(stoi(start_time)) + stoi(duration)))
         throw OverlapFound(OVERLAP_ERROR);
-    shared_ptr<Activity> activity = make_shared<NormalEvent>(title, start_date, Time(stoi(start_time)), stoi(duration), logged_in_user->getNormalEventId(), description);
-    logged_in_user->addActivity(activity);
+    logged_in_user->addDate(start_date);
+    shared_ptr<Activity> normal_event = make_shared<NormalEvent>(title, start_date, Time(stoi(start_time)), stoi(duration), logged_in_user->getNormalEventId(), description);
+    logged_in_user->addActivity(normal_event);
     cout << OK << endl;
+}
+
+void System::addPeriodicEvent(istringstream& iss) {
+    if(!isAnyUserLoggedIn())
+        throw ThereIsNoLoggedInUser(PERMISSION_DENIED_ERROR);
+    string start_date_str, end_date_str, start_time_str, duration_str, type, title, description;
+    getline(iss, start_date_str, COMMAND_DELIMITER);
+    getline(iss, end_date_str, COMMAND_DELIMITER);
+    getline(iss, start_time_str, COMMAND_DELIMITER);
+    getline(iss, duration_str, COMMAND_DELIMITER);
+    getline(iss, type, COMMAND_DELIMITER);
+    getline(iss, title, COMMAND_DELIMITER);
+    getline(iss, description, COMMAND_DELIMITER);
+    Date start_date(start_date_str), current_date(start_date_str), end_date(end_date_str), decoy_end_date(end_date_str);
+    Time start_time(stoi(start_time_str)), end_time(Time(stoi(start_time_str)) + stoi(duration_str));
+    vector<Date> dates;
+    bool holiday_found = false;
+    decoy_end_date.advanceByOneDay();
+    while(!current_date.isEqual(decoy_end_date)) {
+        if(logged_in_user->hasOverlap(current_date, start_time, end_time))
+            throw OverlapFound(OVERLAP_ERROR);
+        if(doesEventContactsHoliday(current_date, dates))
+            holiday_found = true;
+        current_date.advanceByOneDay();
+    }
+    shared_ptr<Activity> periodic_event = make_shared<PeriodicEvent>(title, start_date, dates, start_time, stoi(duration_str), logged_in_user->getPeriodicEventId(), description);
+    logged_in_user->addActivity(periodic_event);
+    if(holiday_found)
+        throw HolidayFound(HOLIDAY_ERROR);
+    cout << OK << endl;
+}
+
+bool System::doesEventContactsHoliday(Date& date, vector<Date>& dates) {
+    for(auto holiday : holidays) {
+        if(date.isEqual(holiday)) 
+            return true;
+    }
+    dates.push_back(date);
+    logged_in_user->addDate(date);
+    return false;
 }

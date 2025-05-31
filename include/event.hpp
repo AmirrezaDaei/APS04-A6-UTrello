@@ -18,11 +18,15 @@ public:
     NormalEvent(string title_, Date start_date_, Time h, unsigned int duration_, unsigned int id_, string description_ = "");
 };
 
-// class PeriodicEvent : public Event {
-// public:
-
-// private:
-    
-// };
+class PeriodicEvent : public Event {
+private:
+    vector<Date> dates;
+    PeriodType period_type;
+public:
+    // daily
+    PeriodicEvent(string title_, Date start_date_, vector<Date> dates_, Time h, unsigned int duration_, unsigned int id_, string description_ = "");
+    vector<Date> getDates() {return dates;}
+    // PeriodicEvent(string title_, Date start_date_, Time h, unsigned int duration_, unsigned int id_, string description_ = "")
+};
 
 #endif

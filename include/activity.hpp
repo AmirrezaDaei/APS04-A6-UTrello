@@ -17,7 +17,7 @@ public:
     virtual ~Activity() = default;
     unsigned int getId() {return id;}
     ActType getType() {return activity_type;}
-    Date getDate() {return start_date;} 
+    virtual Date getDate() {return start_date;} 
 };
 
 #endif

@@ -27,6 +27,8 @@ public:
     void addTask(istringstream& iss);
     void deleteTask(istringstream& iss);
     void addNormalEvent(istringstream& iss);
+    void addPeriodicEvent(istringstream& iss);
+    bool doesEventContactsHoliday(Date& date, vector<Date>& dates);
 };
 
 #endif
