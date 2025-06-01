@@ -81,7 +81,7 @@ void System::handlePostCmd(istringstream& iss) {
         throw EndpointNotFound(NOT_FOUND_ERROR);
 }
 
-vector<string> System::handleSignupCmd(istringstream&  iss) {
+vector<string> System::handleSigningCmd(istringstream&  iss) {
     vector<string> values(2);
     unsigned int argument_count = 0;
     string current_argument, value;
@@ -99,14 +99,13 @@ vector<string> System::handleSignupCmd(istringstream&  iss) {
         argument_count++;
     }
     if(argument_count % 2 == 1) 
-        throw 
+        throw InvalidArgumentCount(BAD_REQUEST_ERROR);
     return values;
 }
 
 void System::signup(istringstream& iss) {
     vector<string> values = handleSignupCmd(iss);
-    string username = values[0], passwousernamerd = values[1];
-    cout << username << " " << password << endl;
+    string username = values[0], password = values[1];
     if(isAnyUserLoggedIn())
         throw UserAlreadyLoggedIn(PERMISSION_DENIED_ERROR);
     if(doesUserExists(username))
@@ -127,6 +126,11 @@ void System::logout() {
     logged_in_user = nullptr;
     cout << OK << endl;
 }
+
+vector<string> System::handleLoginCmd(istringstream& iss) {
+
+}
+
 
 void System::login(istringstream& iss) {
     string username, password;
