@@ -81,8 +81,8 @@ void System::handlePostCmd(istringstream& iss) {
         throw EndpointNotFound(NOT_FOUND_ERROR);
 }
 
-vector<string> System::handleSigningCmd(istringstream&  iss) {
-    vector<string> values(2);
+vector<string> System::handleSigningArguments(istringstream&  iss) {
+    vector<string> values(SIGNING_ARGUMENTS_COUNT);
     unsigned int argument_count = 0;
     string current_argument, value;
     while(getline(iss, current_argument, COMMAND_DELIMITER)) {
@@ -98,13 +98,15 @@ vector<string> System::handleSigningCmd(istringstream&  iss) {
         }
         argument_count++;
     }
+    if(values.size() != SIGNING_ARGUMENTS_COUNT)
+        throw NotEnoughArgument(BAD_REQUEST_ERROR);
     if(argument_count % 2 == 1) 
         throw InvalidArgumentCount(BAD_REQUEST_ERROR);
     return values;
 }
 
 void System::signup(istringstream& iss) {
-    vector<string> values = handleSigningCmd(iss);
+    vector<string> values = handleSigningArguments(iss);
     string username = values[0], password = values[1];
     if(isAnyUserLoggedIn())
         throw UserAlreadyLoggedIn(PERMISSION_DENIED_ERROR);
@@ -128,7 +130,7 @@ void System::logout() {
 }
 
 void System::login(istringstream& iss) {
-    vector<string> values = handleSigningCmd(iss);
+    vector<string> values = handleSigningArguments(iss);
     string username = values[0], password = values[1];
     if(isAnyUserLoggedIn())
         throw UserAlreadyLoggedIn(PERMISSION_DENIED_ERROR);
@@ -136,16 +138,48 @@ void System::login(istringstream& iss) {
     cout << OK << endl;
 }
 
+vector<string> System::handleAddTaskArguments(istringstream& iss) {
+    vector<string> values(ADD_TASK_COUNT);
+    unsigned int argument_count = 0;
+    string current_argument, value;
+    while(getline(iss, current_argument, COMMAND_DELIMITER)) {
+        if(current_argument == Key::DATE) {
+            getline(iss, value, COMMAND_DELIMITER);
+            values[0] = value;
+            argument_count++;
+        }
+        else if(current_argument == Key::TIME) {
+            getline(iss, value, COMMAND_DELIMITER);
+            values[1] = value;
+            argument_count++;
+        }
+        else if(current_argument == Key::TITLE) {
+            getline(iss, value, COMMAND_DELIMITER);
+            values[2] = value.substr(1, value.size() - 2);
+            argument_count++;
+        }
+        else if(current_argument == Key::DESCRIPTION) {
+            getline(iss, value, COMMAND_DELIMITER);
+            values[3] = value.substr(1, value.size() - 2);
+            argument_count++;
+        }
+        argument_count++;
+    }
+    if(values.size() != ADD_TASK_COUNT)
+        throw NotEnoughArgument(BAD_REQUEST_ERROR);
+    if(argument_count % 2 == 1) 
+        throw InvalidArgumentCount(BAD_REQUEST_ERROR);
+    return values;
+}
+
 void System::addTask(istringstream& iss) {
     if(!isAnyUserLoggedIn())
         throw ThereIsNoLoggedInUser(PERMISSION_DENIED_ERROR);
-    string date, time, title, description;
-    getline(iss, date, COMMAND_DELIMITER);
-    getline(iss, time, COMMAND_DELIMITER);
-    getline(iss, title, COMMAND_DELIMITER);
-    getline(iss, description, COMMAND_DELIMITER);
-    Date start_date(date);
-    shared_ptr<Activity> activity = make_shared<Task>(title, start_date, Time(stoi(time)), logged_in_user->getTaskId(), description);
+    vector<string> values = handleAddTaskArguments(iss);
+    string title = values[2], description = values[3];
+    Date start_date(values[0]);
+    Time time(stoi(values[1]));
+    shared_ptr<Activity> activity = make_shared<Task>(title, start_date, time, logged_in_user->getTaskId(), description);
     logged_in_user->addActivity(activity);
     cout << OK << endl;
 }

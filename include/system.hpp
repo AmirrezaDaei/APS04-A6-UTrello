@@ -32,7 +32,8 @@ public:
     bool doesEventContactsHoliday(Date& date, vector<Date>& dates);
     void report(istringstream& iss);
     void handleRequestCmd(string& commandLine);
-    vector<string> handleSigningCmd(istringstream& iss);
+    vector<string> handleSigningArguments(istringstream& iss);
+    vector<string> handleAddTaskArguments(istringstream& iss);
 };
 
 #endif

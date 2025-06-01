@@ -27,6 +27,8 @@ const unsigned int MAX_HOUR = 23;
 const unsigned int YEAR = 360;
 const unsigned int MONTH = 30;
 const unsigned int YEAR_MONTHS = 12;
+const unsigned int SIGNING_ARGUMENTS_COUNT = 2;
+const unsigned int ADD_TASK_COUNT = 4;
 
 const string LOGGED_IN_ERROR = "UserAlreadyLoggedIn";
 const string PERMISSION_DENIED_ERROR = "Permission Denied";
@@ -47,6 +49,10 @@ namespace Request {
 namespace Key {
     const string USERNAME = "username";
     const string PASSWORD = "password";
+    const string DATE = "date";
+    const string TIME = "time";
+    const string TITLE = "title";
+    const string DESCRIPTION = "description";
 }
 
 namespace Path {
