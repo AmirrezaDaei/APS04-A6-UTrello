@@ -94,4 +94,11 @@ public:
     InvalidQueryStringDelimiter(string description_) : runtime_error(description_) {};
 };
 
+class InvalidArgumentCount : public runtime_error {
+private:
+    string description;
+public:
+    InvalidArgumentCount(string description_) : runtime_error(description_) {};
+};
+
 #endif

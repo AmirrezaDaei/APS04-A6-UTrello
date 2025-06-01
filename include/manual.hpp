@@ -44,6 +44,11 @@ namespace Request {
     const string DELETE = "DELETE";
 }
 
+namespace Key {
+    const string USERNAME = "username";
+    const string PASSWORD = "password";
+}
+
 namespace Path {
     const string SIGNUP = "signup";
     const string LOGIN = "login";

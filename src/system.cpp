@@ -81,10 +81,32 @@ void System::handlePostCmd(istringstream& iss) {
         throw EndpointNotFound(NOT_FOUND_ERROR);
 }
 
+vector<string> System::handleSignupCmd(istringstream&  iss) {
+    vector<string> values(2);
+    unsigned int argument_count = 0;
+    string current_argument, value;
+    while(getline(iss, current_argument, COMMAND_DELIMITER)) {
+        if(current_argument == Key::USERNAME) {
+            getline(iss, value, COMMAND_DELIMITER);
+            values[0] = value.substr(1, value.size() - 2);
+            argument_count++;
+        }
+        else if(current_argument == Key::PASSWORD) {
+            getline(iss, value, COMMAND_DELIMITER);
+            values[1] = value.substr(1, value.size() - 2);
+            argument_count++;
+        }
+        argument_count++;
+    }
+    if(argument_count % 2 == 1) 
+        throw 
+    return values;
+}
+
 void System::signup(istringstream& iss) {
-    string username, password;
-    getline(iss, username, COMMAND_DELIMITER);
-    getline(iss, password, COMMAND_DELIMITER);
+    vector<string> values = handleSignupCmd(iss);
+    string username = values[0], passwousernamerd = values[1];
+    cout << username << " " << password << endl;
     if(isAnyUserLoggedIn())
         throw UserAlreadyLoggedIn(PERMISSION_DENIED_ERROR);
     if(doesUserExists(username))
@@ -135,7 +157,7 @@ void System::handleDeleteCmd(istringstream& iss) {
     getline(iss, path, COMMAND_DELIMITER);
     getline(iss, q_mark, COMMAND_DELIMITER);
     if(isAnyUserLoggedIn()) {
-        if(path == "task")
+        if(path == Path::TASK)
             deleteTask(iss);
     }
     else 
