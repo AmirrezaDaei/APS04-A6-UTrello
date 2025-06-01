@@ -201,7 +201,6 @@ void System::addPeriodicEvent(istringstream& iss) {
     getline(iss, description, COMMAND_DELIMITER);
     bool holiday_found = false;
     if(type == "daily") {
-        wall;
         Date start_date(start_date_str), current_date(start_date_str), end_date(end_date_str), decoy_end_date(end_date_str);
         Time start_time(stoi(start_time_str)), end_time(Time(stoi(start_time_str)) + stoi(duration_str));
         vector<Date> dates;
@@ -244,6 +243,32 @@ void System::addPeriodicEvent(istringstream& iss) {
                         holiday_found = true;
                     break;
                 }
+            }
+            current_date.advanceByOneDay();
+        }
+        shared_ptr<Activity> periodic_event = make_shared<PeriodicEvent>(title, start_date, dates, start_time, stoi(duration_str), logged_in_user->getPeriodicEventId(), description);
+        logged_in_user->addActivity(periodic_event);
+        if(holiday_found)
+            throw HolidayFound(HOLIDAY_ERROR);
+        cout << OK << endl;
+    }
+    else if(type == "monthly") {
+        unsigned int day = 13;
+        Date start_date(start_date_str), current_date(start_date_str), end_date(end_date_str), decoy_end_date(end_date_str);
+        Time start_time(stoi(start_time_str)), end_time(Time(stoi(start_time_str)) + stoi(duration_str));
+        vector<Date> dates;
+        while(current_date <= decoy_end_date) {
+            if(current_date.getDay() == day) {
+                if(logged_in_user->hasOverlap(current_date, start_time, end_time))
+                    throw OverlapFound(OVERLAP_ERROR);
+            }
+            current_date.advanceByOneDay();
+        }
+        current_date = Date(start_date_str);
+        while(current_date <= decoy_end_date) {
+            if(current_date.getDay() == day) {
+                if(doesEventContactsHoliday(current_date, dates))
+                    holiday_found = true;
             }
             current_date.advanceByOneDay();
         }
