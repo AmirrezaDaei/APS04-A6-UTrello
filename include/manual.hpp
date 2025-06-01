@@ -28,7 +28,7 @@ const unsigned int YEAR = 360;
 const unsigned int MONTH = 30;
 const unsigned int YEAR_MONTHS = 12;
 const unsigned int SIGNING_ARGUMENTS_COUNT = 2;
-const unsigned int ADD_TASK_COUNT = 4;
+const unsigned int ADD_TASK_COUNT = 3;
 
 const string LOGGED_IN_ERROR = "UserAlreadyLoggedIn";
 const string PERMISSION_DENIED_ERROR = "Permission Denied";

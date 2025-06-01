@@ -144,33 +144,38 @@ void System::login(istringstream& iss) {
 }
 
 vector<string> System::handleAddTaskArguments(istringstream& iss) {
-    vector<string> values(ADD_TASK_COUNT);
-    unsigned int argument_count = 0;
+    vector<string> values(4);
+    unsigned int argument_count = 0, required_keys_count = 0;
     string current_argument, value;
     while(getline(iss, current_argument, COMMAND_DELIMITER)) {
         if(current_argument == Key::DATE) {
             getline(iss, value, COMMAND_DELIMITER);
             values[0] = value;
             argument_count++;
+            required_keys_count++;
         }
         else if(current_argument == Key::TIME) {
             getline(iss, value, COMMAND_DELIMITER);
             values[1] = value;
             argument_count++;
+            required_keys_count++;
         }
         else if(current_argument == Key::TITLE) {
             getline(iss, value, COMMAND_DELIMITER);
             values[2] = value.substr(1, value.size() - 2);
             argument_count++;
+            required_keys_count++;
         }
         else if(current_argument == Key::DESCRIPTION) {
             getline(iss, value, COMMAND_DELIMITER);
-            values[3] = value.substr(1, value.size() - 2);
+            if(!value.empty()) {
+                values[3] = value.substr(1, value.size() - 2);
+            }
             argument_count++;
         }
         argument_count++;
     }
-    if(values.size() != ADD_TASK_COUNT)
+    if(required_keys_count < ADD_TASK_COUNT)
         throw NotEnoughArgument(BAD_REQUEST_ERROR);
     if(argument_count % 2 == 1) 
         throw InvalidArgumentCount(BAD_REQUEST_ERROR);
@@ -182,9 +187,13 @@ void System::addTask(istringstream& iss) {
         throw ThereIsNoLoggedInUser(PERMISSION_DENIED_ERROR);
     vector<string> values = handleAddTaskArguments(iss);
     string title = values[2], description = values[3];
+    cout << title << " " << description << endl;
+    wall;
     Date start_date(values[0]);
     Time time(stoi(values[1]));
+    wall;
     shared_ptr<Activity> activity = make_shared<Task>(title, start_date, time, logged_in_user->getTaskId(), description);
+    wall;
     logged_in_user->addActivity(activity);
     cout << OK << endl;
 }
