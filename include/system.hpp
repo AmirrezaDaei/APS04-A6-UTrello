@@ -16,9 +16,9 @@ private:
 public:
     System(const string& address);
     void run();
-    void handlePost(istringstream& iss);
-    void handleDelete(istringstream& iss);
-    void handleGet(istringstream& iss);
+    void handlePostCmd(istringstream& iss);
+    void handleDeleteCmd(istringstream& iss);
+    void handleGetCmd(istringstream& iss);
     bool doesUserExists(string username);
     bool isAnyUserLoggedIn();
     shared_ptr<User> findUser(string username, string password);
@@ -31,6 +31,7 @@ public:
     void addPeriodicEvent(istringstream& iss);
     bool doesEventContactsHoliday(Date& date, vector<Date>& dates);
     void report(istringstream& iss);
+    void handleRequestCmd(string& commandLine);
 };
 
 #endif

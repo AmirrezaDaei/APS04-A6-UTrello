@@ -18,24 +18,7 @@ void System::run() {
     string commandLine;
     while(getline(cin, commandLine)) {
         try {
-            istringstream iss(commandLine);
-            string reqType;
-            getline(iss, reqType, COMMAND_DELIMITER);
-            if(reqType == Request::POST) {
-                handlePost(iss);
-            }
-            else if(reqType == Request::GET) {
-                handleGet(iss);
-            }
-            else if(reqType == Request::PUT) {
-                // handlePut();
-            }
-            else if(reqType == Request::DELETE) {
-                handleDelete(iss);
-            }
-            else {
-                throw InvalidHTTPRequest(BAD_REQUEST_ERROR);
-            }
+            handleRequestCmd(commandLine);
         }
         catch (InvalidHTTPRequest& ex) {
             cin.clear();
@@ -46,7 +29,6 @@ void System::run() {
         }
     }
 }
-
 
 bool System::doesUserExists(string username) {
     for(shared_ptr<User> user : users)
@@ -73,23 +55,25 @@ shared_ptr<User> System::findUser(string username, string password) {
     throw UsernameNotFound(NOT_FOUND_ERROR);
 }
 
-void System::handlePost(istringstream& iss) {
-    string endpoint, q_mark;
-    getline(iss, endpoint, COMMAND_DELIMITER);
+void System::handlePostCmd(istringstream& iss) {
+    string path, q_mark;
+    getline(iss, path, COMMAND_DELIMITER);
     getline(iss, q_mark, COMMAND_DELIMITER);
-    if(endpoint == Endpoint::SIGNUP)
+    if(q_mark != QUERY_STRING_DELIMITER)
+        throw InvalidQueryStringDelimiter(BAD_REQUEST_ERROR);
+    else if(path == Path::SIGNUP)
         signup(iss);
-    else if(endpoint == Endpoint::LOGOUT)
+    else if(path == Path::LOGOUT)
         logout();
-    else if(endpoint == Endpoint::LOGIN)
+    else if(path == Path::LOGIN)
         login(iss);
-    else if(endpoint == Endpoint::TASK)
+    else if(path == Path::TASK)
         addTask(iss);
-    else if(endpoint == Endpoint::EVENT)
+    else if(path == Path::EVENT)
         addNormalEvent(iss);
-    else if(endpoint == Endpoint::PERIODIC_EVENT)
+    else if(path == Path::PERIODIC_EVENT)
         addPeriodicEvent(iss);
-    else if(endpoint == "print") { // temp
+    else if(path == "print") { // temp
         for(auto event : logged_in_user->getEventDates())
             cout << event.formattedDate() << " " << static_cast<int>(event.getWeekday()) << endl;
     }
@@ -146,12 +130,12 @@ void System::addTask(istringstream& iss) {
     cout << OK << endl;
 }
 
-void System::handleDelete(istringstream& iss) {
-    string endpoint, q_mark;
-    getline(iss, endpoint, COMMAND_DELIMITER);
+void System::handleDeleteCmd(istringstream& iss) {
+    string path, q_mark;
+    getline(iss, path, COMMAND_DELIMITER);
     getline(iss, q_mark, COMMAND_DELIMITER);
     if(isAnyUserLoggedIn()) {
-        if(endpoint == "task")
+        if(path == "task")
             deleteTask(iss);
     }
     else 
@@ -296,12 +280,29 @@ void System::report(istringstream& iss) {
 
 }
 
-void System::handleGet(istringstream& iss) {
-    string endpoint, q_mark;
-    getline(iss, endpoint, COMMAND_DELIMITER);
+void System::handleGetCmd(istringstream& iss) {
+    string path, q_mark;
+    getline(iss, path, COMMAND_DELIMITER);
     getline(iss, q_mark, COMMAND_DELIMITER);
-    if(endpoint == Endpoint::REPORT)
+    if(path == Path::REPORT)
         report(iss);
     else
         throw EndpointNotFound(NOT_FOUND_ERROR);
+}
+
+void System::handleRequestCmd(string& commandLine) {
+    istringstream iss(commandLine);
+    string reqType;
+    getline(iss, reqType, COMMAND_DELIMITER);
+    if(reqType == Request::POST)
+        handlePostCmd(iss);
+    else if(reqType == Request::GET)
+        handleGetCmd(iss);
+    else if(reqType == Request::PUT) {
+        // handlePut();
+    }
+    else if(reqType == Request::DELETE)
+        handleDeleteCmd(iss);
+    else
+        throw InvalidHTTPRequest(BAD_REQUEST_ERROR);
 }

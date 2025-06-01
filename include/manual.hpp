@@ -16,6 +16,7 @@ using namespace std;
 const char CSV_DELIMITER = ',';
 const char COMMAND_DELIMITER = ' ';
 const char DATE_DELIMITER = '/';
+const string QUERY_STRING_DELIMITER = "?";
 
 const unsigned int BASE_YEAR = 1404;
 const unsigned int BASE_MONTH = 1;
@@ -43,7 +44,7 @@ namespace Request {
     const string DELETE = "DELETE";
 }
 
-namespace Endpoint {
+namespace Path {
     const string SIGNUP = "signup";
     const string LOGIN = "login";
     const string LOGOUT = "logout";
