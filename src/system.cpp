@@ -86,22 +86,24 @@ void System::handlePostCmd(istringstream& iss) {
 
 vector<string> System::handleSigningArguments(istringstream&  iss) {
     vector<string> values(SIGNING_ARGUMENTS_COUNT);
-    unsigned int argument_count = 0;
+    unsigned int argument_count = 0, required_keys_count = 0;
     string current_argument, value;
     while(getline(iss, current_argument, COMMAND_DELIMITER)) {
         if(current_argument == Key::USERNAME) {
             getline(iss, value, COMMAND_DELIMITER);
             values[0] = value.substr(1, value.size() - 2);
             argument_count++;
+            required_keys_count++;
         }
         else if(current_argument == Key::PASSWORD) {
             getline(iss, value, COMMAND_DELIMITER);
             values[1] = value.substr(1, value.size() - 2);
             argument_count++;
+            required_keys_count++;
         }
         argument_count++;
     }
-    if(values.size() != SIGNING_ARGUMENTS_COUNT)
+    if(required_keys_count < SIGNING_ARGUMENTS_COUNT)
         throw NotEnoughArgument(BAD_REQUEST_ERROR);
     if(argument_count % 2 == 1) 
         throw InvalidArgumentCount(BAD_REQUEST_ERROR);
