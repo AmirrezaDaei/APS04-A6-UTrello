@@ -101,4 +101,12 @@ public:
     InvalidArgumentCount(string description_) : runtime_error(description_) {};
 };
 
+class NotEnoughArgument : public runtime_error {
+private:
+    string description;
+public:
+    NotEnoughArgument(string description_) : runtime_error(description_) {};
+};
+
+
 #endif
