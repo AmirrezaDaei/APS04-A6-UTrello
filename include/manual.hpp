@@ -14,6 +14,7 @@ using namespace std;
 #define wall cout << "------------------------" << endl
 
 const char CSV_DELIMITER = ',';
+const char WEEKDAYS_DELIMITER = ',';
 const char COMMAND_DELIMITER = ' ';
 const char DATE_DELIMITER = '/';
 const string QUERY_STRING_DELIMITER = "?";
@@ -32,6 +33,12 @@ const unsigned int ADD_TASK_COUNT = 4;
 const unsigned int ADD_TASK_REQUIRED_COUNT = 3;
 const unsigned int ADD_NORMAL_EVENT_COUNT = 5;
 const unsigned int ADD_NORMAL_EVENT_REQUIRED_COUNT = 4;
+const unsigned int ADD_DAILY_EVENT_COUNT = 6;
+const unsigned int ADD_DAILY_EVENT_REQUIRED_COUNT = 5;
+const unsigned int ADD_WEEKLY_EVENT_COUNT = 7;
+const unsigned int ADD_WEEKLY_EVENT_REQUIRED_COUNT = 6;
+const unsigned int ADD_MONTHLY_EVENT_COUNT = 7;
+const unsigned int ADD_MONTHLY_EVENT_REQUIRED_COUNT = 6;
 
 const string LOGGED_IN_ERROR = "UserAlreadyLoggedIn";
 const string PERMISSION_DENIED_ERROR = "Permission Denied";
@@ -62,6 +69,8 @@ namespace Key {
     const string END_DATE = "end_date";
     const string DURATION = "duration";
     const string TYPE = "type";
+    const string WEEKDAYS = "week_days";
+    const string DAY = "day";
 }
 
 namespace Path {
@@ -75,9 +84,9 @@ namespace Path {
 }
 
 namespace PeriodTypeName {
-    const string DAILY = "daily";
-    const string WEEKLY = "weekly";
-    const string MONTHLY = "monthly";
+    const string DAILY = "Daily";
+    const string WEEKLY = "Weekly";
+    const string MONTHLY = "Monthly";
 }
 
 const string SATURDAY = "Saturday";
@@ -100,13 +109,6 @@ enum class Weekday {
     Friday
 };
 
-// enum class ReqType {
-//     POST,
-//     GET,
-//     PUT,
-//     DELETE
-// };
-
 enum class ActType {
     TASK,
     NORMAL_EVENT,
@@ -119,7 +121,6 @@ enum class PeriodType {
     MONTHLY
 };
 
-// ReqType strToReqType(string str);
-// Weekday strToWeekday(string str);
+Weekday strToWeekday(string str);
 
 #endif

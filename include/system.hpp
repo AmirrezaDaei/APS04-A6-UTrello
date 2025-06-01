@@ -34,9 +34,17 @@ public:
     void handleRequestCmd(string& commandLine);
     vector<string> handleSigningArguments(istringstream& iss);
     vector<string> handleAddTaskArguments(istringstream& iss);
-    vector<string> handleAddNormalEventCmd(istringstream& iss);
-    string handlePeriodicEventType(istringstream iss);
-    unsigned int handleDeleteTaskCmd(istringstream& iss);
+    vector<string> handleAddNormalEventArguments(istringstream& iss);
+    vector<string> handleAddDailyEventArguments(istringstream& iss);
+    vector<string> handleAddWeeklyEventArguments(istringstream& iss);
+    vector<string> handleAddMonthlyEventArguments(istringstream& iss);
+    vector<Weekday> parseWeekdays(string weekdays_str);
+    void addDailyEvent(istringstream& iss);
+    void addWeeklyEvent(istringstream& iss);
+    void addMonthlyEvent(istringstream& iss);
+    string handlePeriodicEventType(istringstream& iss);
+    unsigned int handleDeleteTaskArguments(istringstream& iss);
+    
 };
 
 #endif

@@ -30,6 +30,9 @@ void System::run() {
         catch (invalid_argument& ex) {
             cout << BAD_REQUEST_ERROR << endl;
         }
+        catch (...) {
+            cout << BAD_REQUEST_ERROR << endl;
+        }
     }
 }
 
@@ -76,10 +79,8 @@ void System::handlePostCmd(istringstream& iss) {
         addNormalEvent(iss);
     else if(path == Path::PERIODIC_EVENT)
         addPeriodicEvent(iss);
-    else if(path == "print") { // temp
-        for(auto event : logged_in_user->getEventDates())
-            cout << event.formattedDate() << " " << static_cast<int>(event.getWeekday()) << endl;
-    }
+    else if(path == Path::REPORT)
+        report(iss);
     else
         throw EndpointNotFound(NOT_FOUND_ERROR);
 }
@@ -198,15 +199,15 @@ void System::handleDeleteCmd(istringstream& iss) {
     string path, q_mark;
     getline(iss, path, COMMAND_DELIMITER);
     getline(iss, q_mark, COMMAND_DELIMITER);
-    if(isAnyUserLoggedIn()) {
-        if(path == Path::TASK)
-            deleteTask(iss);
-    }
-    else 
-        throw ThereIsNoLoggedInUser(PERMISSION_DENIED_ERROR);
+    if(q_mark != QUERY_STRING_DELIMITER)
+        throw InvalidQueryStringDelimiter(BAD_REQUEST_ERROR);
+    else if(path == Path::TASK)
+        deleteTask(iss);
+    else
+        throw EndpointNotFound(NOT_FOUND_ERROR);
 }
 
-unsigned int System::handleDeleteTaskCmd(istringstream& iss) {
+unsigned int System::handleDeleteTaskArguments(istringstream& iss) {
     string current_argument, value, task_id;
     unsigned int argument_count = 0;
     while(getline(iss, current_argument, COMMAND_DELIMITER)) {
@@ -227,27 +228,30 @@ unsigned int System::handleDeleteTaskCmd(istringstream& iss) {
 void System::deleteTask(istringstream& iss) {
     if(!isAnyUserLoggedIn())
         throw ThereIsNoLoggedInUser(PERMISSION_DENIED_ERROR);
-    unsigned task_id = handleDeleteTaskCmd(iss);
+    unsigned task_id = handleDeleteTaskArguments(iss);
     logged_in_user->deleteTask(task_id);
 }
 
-string handlePeriodicEventType(istringstream iss) {
+string System::handlePeriodicEventType(istringstream& iss) {
     string current_argument, value;
+    streampos original_pos = iss.tellg();
     while(getline(iss, current_argument, COMMAND_DELIMITER)) {
         if(current_argument == Key::TYPE) {
             getline(iss, value, COMMAND_DELIMITER);
+            iss.clear();
+            iss.seekg(original_pos);
             return value;
         }
     }
     throw invalid_argument(BAD_REQUEST_ERROR);
 }
 
-vector<string> System::handleAddNormalEventCmd(istringstream& iss) {
+vector<string> System::handleAddNormalEventArguments(istringstream& iss) {
     vector<string> values(ADD_NORMAL_EVENT_COUNT);
     unsigned int argument_count = 0, required_keys_count = 0;
     string current_argument, value;
     while(getline(iss, current_argument, COMMAND_DELIMITER)) {
-        if(current_argument == Key::START_DATE) {
+        if(current_argument == Key::DATE) {
             getline(iss, value, COMMAND_DELIMITER);
             values[0] = value;
             argument_count++;
@@ -290,7 +294,7 @@ vector<string> System::handleAddNormalEventCmd(istringstream& iss) {
 void System::addNormalEvent(istringstream& iss) {
     if(!isAnyUserLoggedIn())
         throw ThereIsNoLoggedInUser(PERMISSION_DENIED_ERROR);
-    vector<string> values = handleAddNormalEventCmd(iss);
+    vector<string> values = handleAddNormalEventArguments(iss);
     string title = values[3], description = values[4];
     unsigned int duration = stoi(values[2]);
     Date start_date(values[0]);
@@ -307,98 +311,282 @@ void System::addNormalEvent(istringstream& iss) {
     cout << OK << endl;
 }
 
-void System::addPeriodicEvent(istringstream& iss) {
-    if(!isAnyUserLoggedIn())
-        throw ThereIsNoLoggedInUser(PERMISSION_DENIED_ERROR);
-    string start_date_str, end_date_str, start_time_str, duration_str, type, title, description;
-    getline(iss, start_date_str, COMMAND_DELIMITER);
-    getline(iss, end_date_str, COMMAND_DELIMITER);
-    getline(iss, start_time_str, COMMAND_DELIMITER);
-    getline(iss, duration_str, COMMAND_DELIMITER);
-    getline(iss, type, COMMAND_DELIMITER);
-    getline(iss, title, COMMAND_DELIMITER);
-    getline(iss, description, COMMAND_DELIMITER);
+vector<string> System::handleAddDailyEventArguments(istringstream& iss) {
+    vector<string> values(ADD_DAILY_EVENT_COUNT);
+    unsigned int argument_count = 0, required_keys_count = 0;
+    string current_argument, value;
+    while(getline(iss, current_argument, COMMAND_DELIMITER)) {
+        if(current_argument == Key::START_DATE) {
+            getline(iss, value, COMMAND_DELIMITER);
+            values[0] = value;
+            argument_count++;
+            required_keys_count++;
+        }
+        else if(current_argument == Key::END_DATE) {
+            getline(iss, value, COMMAND_DELIMITER);
+            values[1] = value;
+            argument_count++;
+            required_keys_count++;
+        }
+        else if(current_argument == Key::START_TIME) {
+            getline(iss, value, COMMAND_DELIMITER);
+            values[2] = value;
+            argument_count++;
+            required_keys_count++;
+        }
+        else if(current_argument == Key::DURATION) {
+            getline(iss, value, COMMAND_DELIMITER);
+            values[3] = value;
+            argument_count++;
+            required_keys_count++;
+        }
+        else if(current_argument == Key::TITLE) {
+            getline(iss, value, COMMAND_DELIMITER);
+            values[4] = value.substr(1, value.size() - 2);
+            argument_count++;
+            required_keys_count++;
+        }
+        else if(current_argument == Key::DESCRIPTION) {
+            getline(iss, value, COMMAND_DELIMITER);
+            if(!value.empty()) {
+                values[5] = value.substr(1, value.size() - 2);
+            }
+            argument_count++;
+        }
+        argument_count++;
+    }
+    if(required_keys_count < ADD_NORMAL_EVENT_REQUIRED_COUNT)
+        throw NotEnoughArgument(BAD_REQUEST_ERROR);
+    if(argument_count % 2 == 1) 
+        throw InvalidArgumentCount(BAD_REQUEST_ERROR);
+    return values;
+}
+
+void System::addDailyEvent(istringstream& iss) {
+    vector<string> values = handleAddDailyEventArguments(iss);
+    string title = values[4], description = values[5];
+    unsigned int duration = stoi(values[3]);
+    Date start_date(values[0]), current_date(values[0]), end_date(values[1]), decoy_end_date(values[1]);
+    Time start_time(stoi(values[2])), end_time(Time(stoi(values[2])) + duration);
+    vector<Date> dates;
     bool holiday_found = false;
-    if(type == PeriodTypeName::DAILY) {
-        Date start_date(start_date_str), current_date(start_date_str), end_date(end_date_str), decoy_end_date(end_date_str);
-        Time start_time(stoi(start_time_str)), end_time(Time(stoi(start_time_str)) + stoi(duration_str));
-        vector<Date> dates;
-        while(current_date <= decoy_end_date) {
-            if(logged_in_user->hasOverlap(current_date, start_time, end_time))
-                throw OverlapFound(OVERLAP_ERROR);
-            current_date.advanceByOneDay();
-        }
-        current_date = Date(start_date_str);
-        while(current_date <= decoy_end_date) {
-            if(doesEventContactsHoliday(current_date, dates))
-                holiday_found = true;
-            current_date.advanceByOneDay();
-        }
-        shared_ptr<Activity> periodic_event = make_shared<PeriodicEvent>(title, start_date, dates, start_time, stoi(duration_str), logged_in_user->getPeriodicEventId(), description);
-        logged_in_user->addActivity(periodic_event);
-        if(holiday_found)
-            throw HolidayFound(HOLIDAY_ERROR);
-        cout << OK << endl;
+    while(current_date <= decoy_end_date) {
+        if(logged_in_user->hasOverlap(current_date, start_time, end_time))
+            throw OverlapFound(OVERLAP_ERROR);
+        current_date.advanceByOneDay();
     }
-
-    else if(type == PeriodTypeName::WEEKLY) {
-        vector<Weekday> weekdays = {Weekday::Saturday, Weekday::Friday}; // temp
-        Date start_date(start_date_str), current_date(start_date_str), end_date(end_date_str), decoy_end_date(end_date_str);
-        Time start_time(stoi(start_time_str)), end_time(Time(stoi(start_time_str)) + stoi(duration_str));
-        vector<Date> dates;
-        while(current_date <= decoy_end_date) {
-            for(Weekday weekday : weekdays) {
-                if(current_date.getWeekday() == weekday) {
-                    if(logged_in_user->hasOverlap(current_date, start_time, end_time))
-                        throw OverlapFound(OVERLAP_ERROR);
-                }
-            }
-            current_date.advanceByOneDay();
-        }
-        current_date = Date(start_date_str);
-        while(current_date <= decoy_end_date) {
-            for(Weekday weekday : weekdays) {
-                if(current_date.getWeekday() == weekday) {
-                    if(doesEventContactsHoliday(current_date, dates))
-                        holiday_found = true;
-                    break;
-                }
-            }
-            current_date.advanceByOneDay();
-        }
-        shared_ptr<Activity> periodic_event = make_shared<PeriodicEvent>(title, start_date, dates, start_time, stoi(duration_str), logged_in_user->getPeriodicEventId(), description);
-        logged_in_user->addActivity(periodic_event);
-        if(holiday_found)
-            throw HolidayFound(HOLIDAY_ERROR);
-        cout << OK << endl;
+    current_date = Date(values[0]);
+    while(current_date <= decoy_end_date) {
+        if(doesEventContactsHoliday(current_date, dates))
+            holiday_found = true;
+        current_date.advanceByOneDay();
     }
+    shared_ptr<Activity> periodic_event = make_shared<PeriodicEvent>(title, start_date, dates, start_time, duration, logged_in_user->getPeriodicEventId(), description);
+    logged_in_user->addActivity(periodic_event);
+    if(holiday_found)
+        throw HolidayFound(HOLIDAY_ERROR);
+    cout << OK << endl;
+}
 
-    else if(type == PeriodTypeName::MONTHLY) {
-        unsigned int day = 13;
-        Date start_date(start_date_str), current_date(start_date_str), end_date(end_date_str), decoy_end_date(end_date_str);
-        Time start_time(stoi(start_time_str)), end_time(Time(stoi(start_time_str)) + stoi(duration_str));
-        vector<Date> dates;
-        while(current_date <= decoy_end_date) {
-            if(current_date.getDay() == day) {
+vector<string> System::handleAddWeeklyEventArguments(istringstream& iss) {
+    vector<string> values(ADD_WEEKLY_EVENT_COUNT);
+    unsigned int argument_count = 0, required_keys_count = 0;
+    string current_argument, value;
+    while(getline(iss, current_argument, COMMAND_DELIMITER)) {
+        if(current_argument == Key::START_DATE) {
+            getline(iss, value, COMMAND_DELIMITER);
+            values[0] = value;
+            argument_count++;
+            required_keys_count++;
+        }
+        else if(current_argument == Key::END_DATE) {
+            getline(iss, value, COMMAND_DELIMITER);
+            values[1] = value;
+            argument_count++;
+            required_keys_count++;
+        }
+        else if(current_argument == Key::START_TIME) {
+            getline(iss, value, COMMAND_DELIMITER);
+            values[2] = value;
+            argument_count++;
+            required_keys_count++;
+        }
+        else if(current_argument == Key::DURATION) {
+            getline(iss, value, COMMAND_DELIMITER);
+            values[3] = value;
+            argument_count++;
+            required_keys_count++;
+        }
+        else if(current_argument == Key::WEEKDAYS) {
+            getline(iss, value, COMMAND_DELIMITER);
+            values[4] = value;
+            argument_count++;
+            required_keys_count++;
+        }
+        else if(current_argument == Key::TITLE) {
+            getline(iss, value, COMMAND_DELIMITER);
+            values[5] = value.substr(1, value.size() - 2);
+            argument_count++;
+            required_keys_count++;
+        }
+        else if(current_argument == Key::DESCRIPTION) {
+            getline(iss, value, COMMAND_DELIMITER);
+            if(!value.empty()) {
+                values[6] = value.substr(1, value.size() - 2);
+            }
+            argument_count++;
+        }
+        argument_count++;
+    }
+    if(required_keys_count < ADD_WEEKLY_EVENT_REQUIRED_COUNT)
+        throw NotEnoughArgument(BAD_REQUEST_ERROR);
+    if(argument_count % 2 == 1) 
+        throw InvalidArgumentCount(BAD_REQUEST_ERROR);
+    return values;
+}
+
+vector<Weekday> System::parseWeekdays(string weekdays_str) {
+    vector<Weekday> weekdays;
+    string token;
+    istringstream iss(weekdays_str);
+    while(getline(iss, token, WEEKDAYS_DELIMITER))
+        weekdays.push_back(strToWeekday(token));
+    return weekdays;
+}
+
+void System::addWeeklyEvent(istringstream& iss) {
+    vector<string> values = handleAddWeeklyEventArguments(iss);
+    string title = values[5], description = values[6];
+    unsigned int duration = stoi(values[3]);
+    Date start_date(values[0]), current_date(values[0]), end_date(values[1]), decoy_end_date(values[1]);
+    Time start_time(stoi(values[2])), end_time(Time(stoi(values[2])) + duration);
+    vector<Weekday> weekdays = parseWeekdays(values[4]);
+    vector<Date> dates;
+    bool holiday_found = false;
+    while(current_date <= decoy_end_date) {
+        for(Weekday weekday : weekdays) {
+            if(current_date.getWeekday() == weekday) {
                 if(logged_in_user->hasOverlap(current_date, start_time, end_time))
                     throw OverlapFound(OVERLAP_ERROR);
             }
-            current_date.advanceByOneDay();
         }
-        current_date = Date(start_date_str);
-        while(current_date <= decoy_end_date) {
-            if(current_date.getDay() == day) {
+        current_date.advanceByOneDay();
+    }
+    current_date = Date(values[0]);
+    while(current_date <= decoy_end_date) {
+        for(Weekday weekday : weekdays) {
+            if(current_date.getWeekday() == weekday) {
                 if(doesEventContactsHoliday(current_date, dates))
                     holiday_found = true;
+                break;
             }
-            current_date.advanceByOneDay();
         }
-        shared_ptr<Activity> periodic_event = make_shared<PeriodicEvent>(title, start_date, dates, start_time, stoi(duration_str), logged_in_user->getPeriodicEventId(), description);
-        logged_in_user->addActivity(periodic_event);
-        if(holiday_found)
-            throw HolidayFound(HOLIDAY_ERROR);
-        cout << OK << endl;
+        current_date.advanceByOneDay();
     }
+    shared_ptr<Activity> periodic_event = make_shared<PeriodicEvent>(title, start_date, dates, start_time, duration, logged_in_user->getPeriodicEventId(), description);
+    logged_in_user->addActivity(periodic_event);
+    if(holiday_found)
+        throw HolidayFound(HOLIDAY_ERROR);
+    cout << OK << endl;
+}
+
+vector<string> System::handleAddMonthlyEventArguments(istringstream& iss) {
+    vector<string> values(ADD_MONTHLY_EVENT_COUNT);
+    unsigned int argument_count = 0, required_keys_count = 0;
+    string current_argument, value;
+    while(getline(iss, current_argument, COMMAND_DELIMITER)) {
+        if(current_argument == Key::START_DATE) {
+            getline(iss, value, COMMAND_DELIMITER);
+            values[0] = value;
+            argument_count++;
+            required_keys_count++;
+        }
+        else if(current_argument == Key::END_DATE) {
+            getline(iss, value, COMMAND_DELIMITER);
+            values[1] = value;
+            argument_count++;
+            required_keys_count++;
+        }
+        else if(current_argument == Key::START_TIME) {
+            getline(iss, value, COMMAND_DELIMITER);
+            values[2] = value;
+            argument_count++;
+            required_keys_count++;
+        }
+        else if(current_argument == Key::DURATION) {
+            getline(iss, value, COMMAND_DELIMITER);
+            values[3] = value;
+            argument_count++;
+            required_keys_count++;
+        }
+        else if(current_argument == Key::DAY) {
+            getline(iss, value, COMMAND_DELIMITER);
+            values[4] = value;
+            argument_count++;
+            required_keys_count++;
+        }
+        else if(current_argument == Key::TITLE) {
+            getline(iss, value, COMMAND_DELIMITER);
+            values[5] = value.substr(1, value.size() - 2);
+            argument_count++;
+            required_keys_count++;
+        }
+        else if(current_argument == Key::DESCRIPTION) {
+            getline(iss, value, COMMAND_DELIMITER);
+            if(!value.empty()) {
+                values[6] = value.substr(1, value.size() - 2);
+            }
+            argument_count++;
+        }
+        argument_count++;
+    }
+    if(required_keys_count < ADD_MONTHLY_EVENT_REQUIRED_COUNT)
+        throw NotEnoughArgument(BAD_REQUEST_ERROR);
+    if(argument_count % 2 == 1) 
+        throw InvalidArgumentCount(BAD_REQUEST_ERROR);
+    return values;
+}
+
+void System::addMonthlyEvent(istringstream& iss) {
+    vector<string> values = handleAddMonthlyEventArguments(iss);
+    string title = values[5], description = values[6];
+    unsigned int duration = stoi(values[3]), day = stoi(values[4]);
+    Date start_date(values[0]), current_date(values[0]), end_date(values[1]), decoy_end_date(values[1]);
+    Time start_time(stoi(values[2])), end_time(Time(stoi(values[2])) + duration);
+    vector<Date> dates;
+    bool holiday_found = false;
+    while(current_date <= decoy_end_date) {
+        if(current_date.getDay() == day) {
+            if(logged_in_user->hasOverlap(current_date, start_time, end_time))
+                throw OverlapFound(OVERLAP_ERROR);
+        }
+        current_date.advanceByOneDay();
+    }
+    current_date = Date(values[0]);
+    while(current_date <= decoy_end_date) {
+        if(current_date.getDay() == day) {
+            if(doesEventContactsHoliday(current_date, dates))
+                holiday_found = true;
+        }
+        current_date.advanceByOneDay();
+    }
+    shared_ptr<Activity> periodic_event = make_shared<PeriodicEvent>(title, start_date, dates, start_time, duration, logged_in_user->getPeriodicEventId(), description);
+    logged_in_user->addActivity(periodic_event);
+    if(holiday_found)
+        throw HolidayFound(HOLIDAY_ERROR);
+    cout << OK << endl;
+}
+
+void System::addPeriodicEvent(istringstream& iss) {
+    if(!isAnyUserLoggedIn())
+        throw ThereIsNoLoggedInUser(PERMISSION_DENIED_ERROR);
+    string type = handlePeriodicEventType(iss);
+    if(type == PeriodTypeName::DAILY)
+        addDailyEvent(iss);
+    else if(type == PeriodTypeName::WEEKLY)
+        addWeeklyEvent(iss);
+    else if(type == PeriodTypeName::MONTHLY)
+        addMonthlyEvent(iss);
 }
 
 bool System::doesEventContactsHoliday(Date& date, vector<Date>& dates) {
