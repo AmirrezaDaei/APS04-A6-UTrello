@@ -21,16 +21,16 @@ void System::run() {
             istringstream iss(commandLine);
             string reqType;
             getline(iss, reqType, COMMAND_DELIMITER);
-            if(reqType == POST_REQ) {
+            if(reqType == Request::POST) {
                 handlePost(iss);
             }
-            else if(reqType == GET_REQ) {
-                handleGet();
+            else if(reqType == Request::GET) {
+                handleGet(iss);
             }
-            else if(reqType == PUT_REQ) {
+            else if(reqType == Request::PUT) {
                 // handlePut();
             }
-            else if(reqType == DELETE_REQ) {
+            else if(reqType == Request::DELETE) {
                 handleDelete(iss);
             }
             else {
@@ -77,17 +77,17 @@ void System::handlePost(istringstream& iss) {
     string endpoint, q_mark;
     getline(iss, endpoint, COMMAND_DELIMITER);
     getline(iss, q_mark, COMMAND_DELIMITER);
-    if(endpoint == "signup")
+    if(endpoint == Endpoint::SIGNUP)
         signup(iss);
-    else if(endpoint == "logout")
+    else if(endpoint == Endpoint::LOGOUT)
         logout();
-    else if(endpoint == "login")
+    else if(endpoint == Endpoint::LOGIN)
         login(iss);
-    else if(endpoint == "task")
+    else if(endpoint == Endpoint::TASK)
         addTask(iss);
-    else if(endpoint == "event")
+    else if(endpoint == Endpoint::EVENT)
         addNormalEvent(iss);
-    else if(endpoint == "periodic_event")
+    else if(endpoint == Endpoint::PERIODIC_EVENT)
         addPeriodicEvent(iss);
     else if(endpoint == "print") { // temp
         for(auto event : logged_in_user->getEventDates())
@@ -200,7 +200,7 @@ void System::addPeriodicEvent(istringstream& iss) {
     getline(iss, title, COMMAND_DELIMITER);
     getline(iss, description, COMMAND_DELIMITER);
     bool holiday_found = false;
-    if(type == "daily") {
+    if(type == PeriodTypeName::DAILY) {
         Date start_date(start_date_str), current_date(start_date_str), end_date(end_date_str), decoy_end_date(end_date_str);
         Time start_time(stoi(start_time_str)), end_time(Time(stoi(start_time_str)) + stoi(duration_str));
         vector<Date> dates;
@@ -221,8 +221,9 @@ void System::addPeriodicEvent(istringstream& iss) {
             throw HolidayFound(HOLIDAY_ERROR);
         cout << OK << endl;
     }
-    else if(type == "weekly") {
-        vector<Weekday> weekdays = {Weekday::Saturday, Weekday::Friday};
+
+    else if(type == PeriodTypeName::WEEKLY) {
+        vector<Weekday> weekdays = {Weekday::Saturday, Weekday::Friday}; // temp
         Date start_date(start_date_str), current_date(start_date_str), end_date(end_date_str), decoy_end_date(end_date_str);
         Time start_time(stoi(start_time_str)), end_time(Time(stoi(start_time_str)) + stoi(duration_str));
         vector<Date> dates;
@@ -252,7 +253,8 @@ void System::addPeriodicEvent(istringstream& iss) {
             throw HolidayFound(HOLIDAY_ERROR);
         cout << OK << endl;
     }
-    else if(type == "monthly") {
+
+    else if(type == PeriodTypeName::MONTHLY) {
         unsigned int day = 13;
         Date start_date(start_date_str), current_date(start_date_str), end_date(end_date_str), decoy_end_date(end_date_str);
         Time start_time(stoi(start_time_str)), end_time(Time(stoi(start_time_str)) + stoi(duration_str));
@@ -298,7 +300,7 @@ void System::handleGet(istringstream& iss) {
     string endpoint, q_mark;
     getline(iss, endpoint, COMMAND_DELIMITER);
     getline(iss, q_mark, COMMAND_DELIMITER);
-    if(endpoint == "report")
+    if(endpoint == Endpoint::REPORT)
         report(iss);
     else
         throw EndpointNotFound(NOT_FOUND_ERROR);

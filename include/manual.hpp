@@ -36,6 +36,29 @@ const string OVERLAP_ERROR = "Overlap";
 const string HOLIDAY_ERROR = "Holiday Found";
 const string OK = "OK";
 
+namespace Request {
+    const string POST = "POST";
+    const string GET = "GET";
+    const string PUT = "PUT";
+    const string DELETE = "DELETE";
+}
+
+namespace Endpoint {
+    const string SIGNUP = "signup";
+    const string LOGIN = "login";
+    const string LOGOUT = "logout";
+    const string TASK = "task";
+    const string EVENT = "event";
+    const string PERIODIC_EVENT = "periodic_event";
+    const string REPORT = "report";
+}
+
+namespace PeriodTypeName {
+    const string DAILY = "daily";
+    const string WEEKLY = "weekly";
+    const string MONTHLY = "monthly";
+}
+
 const string SATURDAY = "Saturday";
 const string SUNDAY = "Sunday";
 const string MONDAY = "Monday";
@@ -43,6 +66,8 @@ const string TUESDAY = "Tuesday";
 const string WEDNESDAY = "Wednesday";
 const string THURSDAY = "Thursday";
 const string FRIDAY = "Friday";
+
+
 
 enum class Weekday {
     Saturday,
@@ -54,17 +79,12 @@ enum class Weekday {
     Friday
 };
 
-const string POST_REQ = "POST";
-const string GET_REQ = "GET";
-const string PUT_REQ = "PUT";
-const string DELETE_REQ = "DELETE";
-
-enum class ReqType {
-    POST,
-    GET,
-    PUT,
-    DELETE
-};
+// enum class ReqType {
+//     POST,
+//     GET,
+//     PUT,
+//     DELETE
+// };
 
 enum class ActType {
     TASK,
@@ -78,7 +98,7 @@ enum class PeriodType {
     MONTHLY
 };
 
-ReqType strToReqType(string str);
-Weekday strToWeekday(string str);
+// ReqType strToReqType(string str);
+// Weekday strToWeekday(string str);
 
 #endif
