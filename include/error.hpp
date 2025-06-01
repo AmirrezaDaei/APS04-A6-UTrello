@@ -87,4 +87,11 @@ public:
     OverlapFound(string description_) : runtime_error(description_) {};
 };
 
+class InvalidQueryStringDelimiter : public runtime_error {
+private:
+    string description;
+public:
+    InvalidQueryStringDelimiter(string description_) : runtime_error(description_) {};
+};
+
 #endif
