@@ -34,6 +34,7 @@ public:
     void handleRequestCmd(string& commandLine);
     vector<string> handleSigningArguments(istringstream& iss);
     vector<string> handleAddTaskArguments(istringstream& iss);
+    vector<string> handleAddNormalEventCmd(istringstream& iss);
     unsigned int handleDeleteTaskCmd(istringstream& iss);
 };
 

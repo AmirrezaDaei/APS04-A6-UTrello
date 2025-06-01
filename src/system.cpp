@@ -144,7 +144,7 @@ void System::login(istringstream& iss) {
 }
 
 vector<string> System::handleAddTaskArguments(istringstream& iss) {
-    vector<string> values(4);
+    vector<string> values(ADD_TASK_COUNT);
     unsigned int argument_count = 0, required_keys_count = 0;
     string current_argument, value;
     while(getline(iss, current_argument, COMMAND_DELIMITER)) {
@@ -175,7 +175,7 @@ vector<string> System::handleAddTaskArguments(istringstream& iss) {
         }
         argument_count++;
     }
-    if(required_keys_count < ADD_TASK_COUNT)
+    if(required_keys_count < ADD_TASK_REQUIRED_COUNT)
         throw NotEnoughArgument(BAD_REQUEST_ERROR);
     if(argument_count % 2 == 1) 
         throw InvalidArgumentCount(BAD_REQUEST_ERROR);
@@ -187,13 +187,9 @@ void System::addTask(istringstream& iss) {
         throw ThereIsNoLoggedInUser(PERMISSION_DENIED_ERROR);
     vector<string> values = handleAddTaskArguments(iss);
     string title = values[2], description = values[3];
-    cout << title << " " << description << endl;
-    wall;
     Date start_date(values[0]);
     Time time(stoi(values[1]));
-    wall;
     shared_ptr<Activity> activity = make_shared<Task>(title, start_date, time, logged_in_user->getTaskId(), description);
-    wall;
     logged_in_user->addActivity(activity);
     cout << OK << endl;
 }
@@ -235,24 +231,67 @@ void System::deleteTask(istringstream& iss) {
     logged_in_user->deleteTask(task_id);
 }
 
+vector<string> System::handleAddNormalEventCmd(istringstream& iss) {
+    vector<string> values(ADD_NORMAL_EVENT_COUNT);
+    unsigned int argument_count = 0, required_keys_count = 0;
+    string current_argument, value;
+    while(getline(iss, current_argument, COMMAND_DELIMITER)) {
+        if(current_argument == Key::START_DATE) {
+            getline(iss, value, COMMAND_DELIMITER);
+            values[0] = value;
+            argument_count++;
+            required_keys_count++;
+        }
+        else if(current_argument == Key::START_TIME) {
+            getline(iss, value, COMMAND_DELIMITER);
+            values[1] = value;
+            argument_count++;
+            required_keys_count++;
+        }
+        else if(current_argument == Key::DURATION) {
+            getline(iss, value, COMMAND_DELIMITER);
+            values[2] = value;
+            argument_count++;
+            required_keys_count++;
+        }
+        else if(current_argument == Key::TITLE) {
+            getline(iss, value, COMMAND_DELIMITER);
+            values[3] = value.substr(1, value.size() - 2);
+            argument_count++;
+            required_keys_count++;
+        }
+        else if(current_argument == Key::DESCRIPTION) {
+            getline(iss, value, COMMAND_DELIMITER);
+            if(!value.empty()) {
+                values[4] = value.substr(1, value.size() - 2);
+            }
+            argument_count++;
+        }
+        argument_count++;
+    }
+    if(required_keys_count < ADD_NORMAL_EVENT_REQUIRED_COUNT)
+        throw NotEnoughArgument(BAD_REQUEST_ERROR);
+    if(argument_count % 2 == 1) 
+        throw InvalidArgumentCount(BAD_REQUEST_ERROR);
+    return values;
+}
+
 void System::addNormalEvent(istringstream& iss) {
     if(!isAnyUserLoggedIn())
         throw ThereIsNoLoggedInUser(PERMISSION_DENIED_ERROR);
-    string date, start_time, duration, title, description;
-    getline(iss, date, COMMAND_DELIMITER);
-    getline(iss, start_time, COMMAND_DELIMITER);
-    getline(iss, duration, COMMAND_DELIMITER);
-    getline(iss, title, COMMAND_DELIMITER);
-    getline(iss, description, COMMAND_DELIMITER);
-    Date start_date(date);
+    vector<string> values = handleAddNormalEventCmd(iss);
+    string title = values[3], description = values[4];
+    unsigned int duration = stoi(values[2]);
+    Date start_date(values[0]);
+    Time start_time(stoi(values[1])), end_time(Time(stoi(values[1])) + duration);
     for(auto holiday : holidays) {
         if(start_date.isEqual(holiday))
             throw HolidayFound(HOLIDAY_ERROR);
     }
-    if(logged_in_user->hasOverlap(start_date, Time(stoi(start_time)), Time(stoi(start_time)) + stoi(duration)))
+    if(logged_in_user->hasOverlap(start_date, start_time, end_time))
         throw OverlapFound(OVERLAP_ERROR);
     logged_in_user->addDate(start_date);
-    shared_ptr<Activity> normal_event = make_shared<NormalEvent>(title, start_date, Time(stoi(start_time)), stoi(duration), logged_in_user->getNormalEventId(), description);
+    shared_ptr<Activity> normal_event = make_shared<NormalEvent>(title, start_date, start_time, duration, logged_in_user->getNormalEventId(), description);
     logged_in_user->addActivity(normal_event);
     cout << OK << endl;
 }
