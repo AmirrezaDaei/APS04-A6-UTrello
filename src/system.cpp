@@ -89,7 +89,7 @@ void System::handlePost(istringstream& iss) {
         addNormalEvent(iss);
     else if(endpoint == "periodic_event")
         addPeriodicEvent(iss);
-    else if(endpoint == "print") {
+    else if(endpoint == "print") { // temp
         for(auto event : logged_in_user->getEventDates())
             cout << event.formattedDate() << " " << static_cast<int>(event.getWeekday()) << endl;
     }
@@ -292,4 +292,14 @@ bool System::doesEventContactsHoliday(Date& date, vector<Date>& dates) {
 
 void System::report(istringstream& iss) {
 
+}
+
+void System::handleGet(istringstream& iss) {
+    string endpoint, q_mark;
+    getline(iss, endpoint, COMMAND_DELIMITER);
+    getline(iss, q_mark, COMMAND_DELIMITER);
+    if(endpoint == "report")
+        report(iss);
+    else
+        throw EndpointNotFound(NOT_FOUND_ERROR);
 }
