@@ -25,7 +25,7 @@ void System::run() {
                 handlePost(iss);
             }
             else if(reqType == GET_REQ) {
-                // handleGet();
+                handleGet();
             }
             else if(reqType == PUT_REQ) {
                 // handlePut();
@@ -288,4 +288,8 @@ bool System::doesEventContactsHoliday(Date& date, vector<Date>& dates) {
     dates.push_back(date);
     logged_in_user->addDate(date);
     return false;
+}
+
+void System::report(istringstream& iss) {
+
 }

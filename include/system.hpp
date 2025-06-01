@@ -18,6 +18,7 @@ public:
     void run();
     void handlePost(istringstream& iss);
     void handleDelete(istringstream& iss);
+    void handleGet(istringstream& iss);
     bool doesUserExists(string username);
     bool isAnyUserLoggedIn();
     shared_ptr<User> findUser(string username, string password);
@@ -29,6 +30,7 @@ public:
     void addNormalEvent(istringstream& iss);
     void addPeriodicEvent(istringstream& iss);
     bool doesEventContactsHoliday(Date& date, vector<Date>& dates);
+    void report(istringstream& iss);
 };
 
 #endif
