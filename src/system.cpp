@@ -231,6 +231,17 @@ void System::deleteTask(istringstream& iss) {
     logged_in_user->deleteTask(task_id);
 }
 
+string handlePeriodicEventType(istringstream iss) {
+    string current_argument, value;
+    while(getline(iss, current_argument, COMMAND_DELIMITER)) {
+        if(current_argument == Key::TYPE) {
+            getline(iss, value, COMMAND_DELIMITER);
+            return value;
+        }
+    }
+    throw invalid_argument(BAD_REQUEST_ERROR);
+}
+
 vector<string> System::handleAddNormalEventCmd(istringstream& iss) {
     vector<string> values(ADD_NORMAL_EVENT_COUNT);
     unsigned int argument_count = 0, required_keys_count = 0;

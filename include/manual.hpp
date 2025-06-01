@@ -61,6 +61,7 @@ namespace Key {
     const string START_DATE = "start_date";
     const string END_DATE = "end_date";
     const string DURATION = "duration";
+    const string TYPE = "type";
 }
 
 namespace Path {
