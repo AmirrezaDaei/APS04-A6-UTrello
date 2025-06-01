@@ -104,7 +104,7 @@ vector<string> System::handleSigningCmd(istringstream&  iss) {
 }
 
 void System::signup(istringstream& iss) {
-    vector<string> values = handleSignupCmd(iss);
+    vector<string> values = handleSigningCmd(iss);
     string username = values[0], password = values[1];
     if(isAnyUserLoggedIn())
         throw UserAlreadyLoggedIn(PERMISSION_DENIED_ERROR);
@@ -127,15 +127,9 @@ void System::logout() {
     cout << OK << endl;
 }
 
-vector<string> System::handleLoginCmd(istringstream& iss) {
-
-}
-
-
 void System::login(istringstream& iss) {
-    string username, password;
-    getline(iss, username, COMMAND_DELIMITER);
-    getline(iss, password, COMMAND_DELIMITER);
+    vector<string> values = handleSigningCmd(iss);
+    string username = values[0], password = values[1];
     if(isAnyUserLoggedIn())
         throw UserAlreadyLoggedIn(PERMISSION_DENIED_ERROR);
     logged_in_user = findUser(username, password);
