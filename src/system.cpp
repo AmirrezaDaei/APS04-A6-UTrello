@@ -27,6 +27,9 @@ void System::run() {
         catch (runtime_error& ex) {
             cout << ex.what() << endl;
         }
+        catch (invalid_argument& ex) {
+            cout << BAD_REQUEST_ERROR << endl;
+        }
     }
 }
 
@@ -196,12 +199,29 @@ void System::handleDeleteCmd(istringstream& iss) {
         throw ThereIsNoLoggedInUser(PERMISSION_DENIED_ERROR);
 }
 
+unsigned int System::handleDeleteTaskCmd(istringstream& iss) {
+    string current_argument, value, task_id;
+    unsigned int argument_count = 0;
+    while(getline(iss, current_argument, COMMAND_DELIMITER)) {
+        if(current_argument == Key::TASK_ID) {
+            getline(iss, value, COMMAND_DELIMITER);
+            task_id = value;
+            argument_count++;
+        }
+        argument_count++;
+    }
+    if(task_id.empty())
+        throw NotEnoughArgument(BAD_REQUEST_ERROR);
+    if(argument_count % 2 == 1) 
+        throw InvalidArgumentCount(BAD_REQUEST_ERROR);
+    return stoi(task_id);
+}
+
 void System::deleteTask(istringstream& iss) {
     if(!isAnyUserLoggedIn())
         throw ThereIsNoLoggedInUser(PERMISSION_DENIED_ERROR);
-    string taskId;
-    getline(iss, taskId);
-    logged_in_user->deleteTask(stoi(taskId));
+    unsigned task_id = handleDeleteTaskCmd(iss);
+    logged_in_user->deleteTask(task_id);
 }
 
 void System::addNormalEvent(istringstream& iss) {
