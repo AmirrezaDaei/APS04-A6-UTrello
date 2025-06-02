@@ -18,14 +18,14 @@ public:
     inline unsigned int daysFromBaseDate(unsigned int y, unsigned int m, unsigned int d);
     inline Weekday setWeekday(unsigned int y, unsigned int m, unsigned int d);
     bool isDateValid(unsigned int y, unsigned int m, unsigned int d);
-    bool isEqual(Date date);
+    bool operator==(const Date& date);
+    bool operator<=(const Date& date);
     void advanceByOneDay();
     string formattedDate();
     unsigned int getYear() {return year;};
     unsigned int getMonth() {return month;};
     unsigned int getDay() {return day;};
     Weekday getWeekday() {return weekday;}
-    bool operator<=(Date date);
 };
 
 

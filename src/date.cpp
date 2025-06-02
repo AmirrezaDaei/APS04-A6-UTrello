@@ -45,7 +45,7 @@ vector<unsigned int> Date::readDate(string date) {
     return result;
 }
 
-bool Date::isEqual(Date date) {
+bool Date::operator==(const Date& date) {
     if(date.day == day && date.month == month && date.year == year)
         return true;
     return false;
@@ -70,7 +70,7 @@ string Date::formattedDate() {
     return oss.str();
 }
 
-bool Date::operator<=(Date date) {
+bool Date::operator<=(const Date& date) {
     if(year < date.year) 
         return true;
     if(year > date.year) 
