@@ -37,13 +37,13 @@ bool User::hasOverlap(Date date, Time start_time, Time end_time) {
             continue;
         }
         if(event->getType() == ActType::NORMAL_EVENT) {
-            if(date.isEqual(event->getDate()) && start_time.hasTimeConflict(end_time, event->getStartTime(), event->getEndTime()))
+            if(date == event->getDate() && start_time.hasTimeConflict(end_time, event->getStartTime(), event->getEndTime()))
                 return true;
         }
         if(event->getType() == ActType::PERIODIC_EVENT) {
             auto periodic_event = dynamic_pointer_cast<PeriodicEvent>(event);
             for(Date event_date : periodic_event->getDates()) {
-                if(date.isEqual(event_date) && start_time.hasTimeConflict(end_time, periodic_event->getStartTime(), periodic_event->getEndTime()))
+                if(date == event_date && start_time.hasTimeConflict(end_time, periodic_event->getStartTime(), periodic_event->getEndTime()))
                     return true;
             }
         }
@@ -54,3 +54,61 @@ bool User::hasOverlap(Date date, Time start_time, Time end_time) {
 void User::addDate(Date date) {
     event_dates.push_back(date);
 }
+
+vector<ActivityDatePair> User::gatherActivities(Date from, Date to, ActType type) {
+    vector<ActivityDatePair> gathered_activities;
+    if(type == ActType::TASK) {
+        for(auto activity : activities) {
+            if(activity->getType() == ActType::TASK) {
+                shared_ptr<Task> task = dynamic_pointer_cast<Task>(activity);
+                if(from <= task->getDate() && task->getDate() <= to)
+                    gathered_activities.emplace_back(task, task->getDate());
+            }
+        }
+    }
+    else if(type == ActType::NORMAL_EVENT) {
+        for(auto activity : activities) {
+            if(activity->getType() == ActType::NORMAL_EVENT) {
+                shared_ptr<NormalEvent> normal_event = dynamic_pointer_cast<NormalEvent>(activity);
+                if(from <= normal_event->getDate() && normal_event->getDate() <= to)
+                    gathered_activities.emplace_back(normal_event, normal_event->getDate());
+            }
+        }
+    }
+    else if(type == ActType::PERIODIC_EVENT) {
+        for(auto activity : activities) {
+            if(activity->getType() == ActType::PERIODIC_EVENT) {
+                shared_ptr<PeriodicEvent> periodic_event = dynamic_pointer_cast<PeriodicEvent>(activity);
+                for (const auto date : periodic_event->getDates()) {
+                    if (from <= date && date <= to)
+                        gathered_activities.emplace_back(periodic_event, date);
+                }
+            }
+        }
+    }
+    return gathered_activities;
+}
+
+vector<ActivityDatePair> User::gatherAllActivities(Date from, Date to) {
+    vector<ActivityDatePair> gathered_activities;
+    for(auto activity : activities) {
+        if(activity->getType() == ActType::TASK) {
+            shared_ptr<Task> task = dynamic_pointer_cast<Task>(activity);
+            if(from <= task->getDate() && task->getDate() <= to)
+                gathered_activities.emplace_back(task, task->getDate());
+        }
+        else if(activity->getType() == ActType::NORMAL_EVENT) {
+            shared_ptr<NormalEvent> normal_event = dynamic_pointer_cast<NormalEvent>(activity);
+            if(from <= normal_event->getDate() && normal_event->getDate() <= to)
+                gathered_activities.emplace_back(normal_event, normal_event->getDate());
+        }
+        else if(activity->getType() == ActType::PERIODIC_EVENT) {
+            shared_ptr<PeriodicEvent> periodic_event = dynamic_pointer_cast<PeriodicEvent>(activity);
+            for (const auto& date : periodic_event->getDates()) {
+                if (from <= date && date <= to)
+                    gathered_activities.emplace_back(periodic_event, date);
+            }
+        }
+    }
+    return gathered_activities;
+} 

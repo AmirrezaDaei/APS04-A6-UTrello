@@ -28,6 +28,7 @@ const unsigned int MAX_HOUR = 23;
 const unsigned int YEAR = 360;
 const unsigned int MONTH = 30;
 const unsigned int YEAR_MONTHS = 12;
+
 const unsigned int SIGNING_ARGUMENTS_COUNT = 2;
 const unsigned int ADD_TASK_COUNT = 4;
 const unsigned int ADD_TASK_REQUIRED_COUNT = 3;
@@ -39,6 +40,8 @@ const unsigned int ADD_WEEKLY_EVENT_COUNT = 7;
 const unsigned int ADD_WEEKLY_EVENT_REQUIRED_COUNT = 6;
 const unsigned int ADD_MONTHLY_EVENT_COUNT = 7;
 const unsigned int ADD_MONTHLY_EVENT_REQUIRED_COUNT = 6;
+const unsigned int REPORT_COUNT = 3;
+const unsigned int REPORT_REQUIRED_COUNT = 1;
 
 const string LOGGED_IN_ERROR = "UserAlreadyLoggedIn";
 const string PERMISSION_DENIED_ERROR = "Permission Denied";
@@ -71,6 +74,8 @@ namespace Key {
     const string TYPE = "type";
     const string WEEKDAYS = "week_days";
     const string DAY = "day";
+    const string FROM = "from";
+    const string TO = "to";
 }
 
 namespace Path {
@@ -97,7 +102,11 @@ const string WEDNESDAY = "Wednesday";
 const string THURSDAY = "Thursday";
 const string FRIDAY = "Friday";
 
-
+namespace ActTypeName {
+    const string TASK = "task";
+    const string NORMAL_EVENT = "event";
+    const string PERIODIC_EVENT = "periodic_event";
+}
 
 enum class Weekday {
     Saturday,
@@ -122,5 +131,6 @@ enum class PeriodType {
 };
 
 Weekday strToWeekday(string str);
+ActType strToActType(string str);
 
 #endif

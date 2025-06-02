@@ -3,7 +3,16 @@
 
 #include "manual.hpp"
 #include "activity.hpp"
+#include "task.hpp"
 #include "event.hpp"
+
+struct ActivityDatePair {
+    shared_ptr<Activity> activity;
+    Date date;
+
+    ActivityDatePair(shared_ptr<Activity> activity_, const Date date_)
+        : activity(move(activity_)), date(date_) {}
+};
 
 class User {
 private:
@@ -30,6 +39,8 @@ public:
     void addDate(Date date);
     void deleteTask(unsigned int id);
     bool hasOverlap(Date date, Time start_time, Time end_time);
+    vector<ActivityDatePair> gatherActivities(Date from, Date to, ActType type);
+    vector<ActivityDatePair> gatherAllActivities(Date from, Date to);
 };
 
 #endif

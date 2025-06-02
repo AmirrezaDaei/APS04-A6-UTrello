@@ -52,3 +52,7 @@ test.cpp
 
 # json files
 *.json
+
+# test cases
+*.in
+*.out

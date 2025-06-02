@@ -300,7 +300,7 @@ void System::addNormalEvent(istringstream& iss) {
     Date start_date(values[0]);
     Time start_time(stoi(values[1])), end_time(Time(stoi(values[1])) + duration);
     for(auto holiday : holidays) {
-        if(start_date.isEqual(holiday))
+        if(start_date == holiday)
             throw HolidayFound(HOLIDAY_ERROR);
     }
     if(logged_in_user->hasOverlap(start_date, start_time, end_time))
@@ -591,7 +591,7 @@ void System::addPeriodicEvent(istringstream& iss) {
 
 bool System::doesEventContactsHoliday(Date& date, vector<Date>& dates) {
     for(auto holiday : holidays) {
-        if(date.isEqual(holiday)) 
+        if(date == holiday) 
             return true;
     }
     dates.push_back(date);
@@ -599,8 +599,50 @@ bool System::doesEventContactsHoliday(Date& date, vector<Date>& dates) {
     return false;
 }
 
-void System::report(istringstream& iss) {
+vector<string> System::handleReportArguments(istringstream& iss) {
+    vector<string> values(REPORT_COUNT);
+    unsigned int argument_count = 0, required_keys_count = 0;
+    string current_argument, value;
+    while(getline(iss, current_argument, COMMAND_DELIMITER)) {
+        if(current_argument == Key::FROM) {
+            getline(iss, value, COMMAND_DELIMITER);
+            values[0] = value;
+            argument_count++;
+        }
+        else if(current_argument == Key::TO) {
+            getline(iss, value, COMMAND_DELIMITER);
+            values[1] = value;
+            argument_count++;
+            required_keys_count++;
+        }
+        else if(current_argument == Key::TYPE) {
+            getline(iss, value, COMMAND_DELIMITER);
+            values[2] = value;
+            argument_count++;
+        }
+        argument_count++;
+    }
+    if(required_keys_count < REPORT_REQUIRED_COUNT)
+        throw NotEnoughArgument(BAD_REQUEST_ERROR);
+    if(argument_count % 2 == 1) 
+        throw InvalidArgumentCount(BAD_REQUEST_ERROR);
+    return values;
+}
 
+void System::report(istringstream& iss) {
+    vector<string> values = handleReportArguments(iss);
+    Date to(values[1]), from;
+    if(!values[0].empty())
+        from = Date(values[0]);
+    if(!values[2].empty()) {
+        ActType type = strToActType(values[2]);
+        vector<ActivityDatePair> activities = logged_in_user->gatherActivities(from, to, type);
+        // logged_in_user->report()
+    }
+    else {
+        vector<ActivityDatePair> activities = logged_in_user->gatherAllActivities(from, to);
+        // logged_in_user->report();
+    }
 }
 
 void System::handleGetCmd(istringstream& iss) {

@@ -18,3 +18,14 @@ Weekday strToWeekday(string str) {
     else
         throw runtime_error(BAD_REQUEST_ERROR);
 }
+
+ActType strToActType(string str) {
+    if(str == ActTypeName::TASK)
+        return ActType::TASK;
+    if(str == ActTypeName::NORMAL_EVENT)
+        return ActType::NORMAL_EVENT;
+    if(str == ActTypeName::PERIODIC_EVENT)
+        return ActType::PERIODIC_EVENT;
+    else
+        throw runtime_error(BAD_REQUEST_ERROR);
+}

@@ -38,13 +38,13 @@ public:
     vector<string> handleAddDailyEventArguments(istringstream& iss);
     vector<string> handleAddWeeklyEventArguments(istringstream& iss);
     vector<string> handleAddMonthlyEventArguments(istringstream& iss);
+    vector<string> handleReportArguments(istringstream& iss);
+    unsigned int handleDeleteTaskArguments(istringstream& iss);
+    string handlePeriodicEventType(istringstream& iss);
     vector<Weekday> parseWeekdays(string weekdays_str);
     void addDailyEvent(istringstream& iss);
     void addWeeklyEvent(istringstream& iss);
     void addMonthlyEvent(istringstream& iss);
-    string handlePeriodicEventType(istringstream& iss);
-    unsigned int handleDeleteTaskArguments(istringstream& iss);
-    
 };
 
 #endif
