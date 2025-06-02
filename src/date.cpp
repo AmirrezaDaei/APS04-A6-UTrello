@@ -45,12 +45,6 @@ vector<unsigned int> Date::readDate(string date) {
     return result;
 }
 
-bool Date::operator==(const Date& date) {
-    if(date.day == day && date.month == month && date.year == year)
-        return true;
-    return false;
-}
-
 void Date::advanceByOneDay() {
     day++;
     if (day > MONTH) {
@@ -70,7 +64,13 @@ string Date::formattedDate() {
     return oss.str();
 }
 
-bool Date::operator<=(const Date& date) {
+bool Date::operator==(const Date& date) const {
+    if(date.day == day && date.month == month && date.year == year)
+        return true;
+    return false;
+}
+
+bool Date::operator<=(const Date& date) const {
     if(year < date.year) 
         return true;
     if(year > date.year) 
