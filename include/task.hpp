@@ -5,9 +5,12 @@
 
 class Task : public Activity {
 private:
-    Time hour;
+    Time time;
 public:
     Task(string title_, Date start_date_, Time h, unsigned int id_, string description_ = "");
+    virtual void print(Date date);
+    virtual unsigned int getTime() {return time.hour;}
+    void setTime(Time time_) {time = time_;}
 };
 
 #endif

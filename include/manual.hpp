@@ -9,6 +9,7 @@
 #include <sstream>
 #include <stdexcept>
 #include <iomanip>
+#include <algorithm>
 using namespace std;
 
 #define wall cout << "------------------------" << endl
@@ -17,6 +18,7 @@ const char CSV_DELIMITER = ',';
 const char WEEKDAYS_DELIMITER = ',';
 const char COMMAND_DELIMITER = ' ';
 const char DATE_DELIMITER = '/';
+const char STRING_WRAPPER = '"';
 const string QUERY_STRING_DELIMITER = "?";
 
 const unsigned int BASE_YEAR = 1404;
@@ -32,6 +34,8 @@ const unsigned int YEAR_MONTHS = 12;
 const unsigned int SIGNING_ARGUMENTS_COUNT = 2;
 const unsigned int ADD_TASK_COUNT = 4;
 const unsigned int ADD_TASK_REQUIRED_COUNT = 3;
+const unsigned int EDIT_TASK_COUNT = 5;
+const unsigned int EDIT_TASK_REQUIRED_COUNT = 2;
 const unsigned int ADD_NORMAL_EVENT_COUNT = 5;
 const unsigned int ADD_NORMAL_EVENT_REQUIRED_COUNT = 4;
 const unsigned int ADD_DAILY_EVENT_COUNT = 6;
@@ -132,5 +136,6 @@ enum class PeriodType {
 
 Weekday strToWeekday(string str);
 ActType strToActType(string str);
+string periodTypeToStr(PeriodType type);
 
 #endif

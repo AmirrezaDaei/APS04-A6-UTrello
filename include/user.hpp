@@ -41,6 +41,9 @@ public:
     bool hasOverlap(Date date, Time start_time, Time end_time);
     vector<ActivityDatePair> gatherActivities(Date from, Date to, ActType type);
     vector<ActivityDatePair> gatherAllActivities(Date from, Date to);
+    void report(vector<ActivityDatePair>& activity_pairs);
+    static bool compareActivityPairs(const ActivityDatePair& a, const ActivityDatePair& b);
+    shared_ptr<Activity> findTask(unsigned int id);
 };
 
 #endif

@@ -29,3 +29,14 @@ ActType strToActType(string str) {
     else
         throw runtime_error(BAD_REQUEST_ERROR);
 }
+
+string periodTypeToStr(PeriodType type) {
+    if(type == PeriodType::DAILY)
+        return PeriodTypeName::DAILY;
+    if(type == PeriodType::WEEKLY)
+        return PeriodTypeName::WEEKLY;
+    if(type == PeriodType::MONTHLY)
+        return PeriodTypeName::MONTHLY;
+    else
+        throw runtime_error(BAD_REQUEST_ERROR);
+}

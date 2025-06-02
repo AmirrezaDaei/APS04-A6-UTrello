@@ -91,14 +91,20 @@ vector<string> System::handleSigningArguments(istringstream&  iss) {
     string current_argument, value;
     while(getline(iss, current_argument, COMMAND_DELIMITER)) {
         if(current_argument == Key::USERNAME) {
-            getline(iss, value, COMMAND_DELIMITER);
-            values[0] = value.substr(1, value.size() - 2);
+            string garbage;
+            getline(iss, garbage, STRING_WRAPPER);
+            getline(iss, value, STRING_WRAPPER);
+            getline(iss, garbage, COMMAND_DELIMITER);
+            values[0] = value;
             argument_count++;
             required_keys_count++;
         }
         else if(current_argument == Key::PASSWORD) {
-            getline(iss, value, COMMAND_DELIMITER);
-            values[1] = value.substr(1, value.size() - 2);
+            string garbage;
+            getline(iss, garbage, STRING_WRAPPER);
+            getline(iss, value, STRING_WRAPPER);
+            getline(iss, garbage, COMMAND_DELIMITER);
+            values[1] = value;
             argument_count++;
             required_keys_count++;
         }
@@ -162,15 +168,21 @@ vector<string> System::handleAddTaskArguments(istringstream& iss) {
             required_keys_count++;
         }
         else if(current_argument == Key::TITLE) {
-            getline(iss, value, COMMAND_DELIMITER);
-            values[2] = value.substr(1, value.size() - 2);
+            string garbage;
+            getline(iss, garbage, STRING_WRAPPER);
+            getline(iss, value, STRING_WRAPPER);
+            getline(iss, garbage, COMMAND_DELIMITER);
+            values[2] = value;
             argument_count++;
             required_keys_count++;
         }
         else if(current_argument == Key::DESCRIPTION) {
-            getline(iss, value, COMMAND_DELIMITER);
+            string garbage;
+            getline(iss, garbage, STRING_WRAPPER);
+            getline(iss, value, STRING_WRAPPER);
+            getline(iss, garbage, COMMAND_DELIMITER);
             if(!value.empty()) {
-                values[3] = value.substr(1, value.size() - 2);
+                values[3] = value;
             }
             argument_count++;
         }
@@ -270,15 +282,21 @@ vector<string> System::handleAddNormalEventArguments(istringstream& iss) {
             required_keys_count++;
         }
         else if(current_argument == Key::TITLE) {
-            getline(iss, value, COMMAND_DELIMITER);
-            values[3] = value.substr(1, value.size() - 2);
+            string garbage;
+            getline(iss, garbage, STRING_WRAPPER);
+            getline(iss, value, STRING_WRAPPER);
+            getline(iss, garbage, COMMAND_DELIMITER);
+            values[3] = value;
             argument_count++;
             required_keys_count++;
         }
         else if(current_argument == Key::DESCRIPTION) {
-            getline(iss, value, COMMAND_DELIMITER);
+            string garbage;
+            getline(iss, garbage, STRING_WRAPPER);
+            getline(iss, value, STRING_WRAPPER);
+            getline(iss, garbage, COMMAND_DELIMITER);
             if(!value.empty()) {
-                values[4] = value.substr(1, value.size() - 2);
+                values[4] = value;
             }
             argument_count++;
         }
@@ -341,15 +359,21 @@ vector<string> System::handleAddDailyEventArguments(istringstream& iss) {
             required_keys_count++;
         }
         else if(current_argument == Key::TITLE) {
-            getline(iss, value, COMMAND_DELIMITER);
-            values[4] = value.substr(1, value.size() - 2);
+            string garbage;
+            getline(iss, garbage, STRING_WRAPPER);
+            getline(iss, value, STRING_WRAPPER);
+            getline(iss, garbage, COMMAND_DELIMITER);
+            values[4] = value;
             argument_count++;
             required_keys_count++;
         }
         else if(current_argument == Key::DESCRIPTION) {
-            getline(iss, value, COMMAND_DELIMITER);
+            string garbage;
+            getline(iss, garbage, STRING_WRAPPER);
+            getline(iss, value, STRING_WRAPPER);
+            getline(iss, garbage, COMMAND_DELIMITER);
             if(!value.empty()) {
-                values[5] = value.substr(1, value.size() - 2);
+                values[5] = value;
             }
             argument_count++;
         }
@@ -381,7 +405,7 @@ void System::addDailyEvent(istringstream& iss) {
             holiday_found = true;
         current_date.advanceByOneDay();
     }
-    shared_ptr<Activity> periodic_event = make_shared<PeriodicEvent>(title, start_date, dates, start_time, duration, logged_in_user->getPeriodicEventId(), description);
+    shared_ptr<Activity> periodic_event = make_shared<PeriodicEvent>(title, start_date, dates, start_time, duration, PeriodType::DAILY, logged_in_user->getPeriodicEventId(), description);
     logged_in_user->addActivity(periodic_event);
     if(holiday_found)
         throw HolidayFound(HOLIDAY_ERROR);
@@ -424,15 +448,21 @@ vector<string> System::handleAddWeeklyEventArguments(istringstream& iss) {
             required_keys_count++;
         }
         else if(current_argument == Key::TITLE) {
-            getline(iss, value, COMMAND_DELIMITER);
-            values[5] = value.substr(1, value.size() - 2);
+            string garbage;
+            getline(iss, garbage, STRING_WRAPPER);
+            getline(iss, value, STRING_WRAPPER);
+            getline(iss, garbage, COMMAND_DELIMITER);
+            values[5] = value;
             argument_count++;
             required_keys_count++;
         }
         else if(current_argument == Key::DESCRIPTION) {
-            getline(iss, value, COMMAND_DELIMITER);
+            string garbage;
+            getline(iss, garbage, STRING_WRAPPER);
+            getline(iss, value, STRING_WRAPPER);
+            getline(iss, garbage, COMMAND_DELIMITER);
             if(!value.empty()) {
-                values[6] = value.substr(1, value.size() - 2);
+                values[6] = value;
             }
             argument_count++;
         }
@@ -461,6 +491,8 @@ void System::addWeeklyEvent(istringstream& iss) {
     Date start_date(values[0]), current_date(values[0]), end_date(values[1]), decoy_end_date(values[1]);
     Time start_time(stoi(values[2])), end_time(Time(stoi(values[2])) + duration);
     vector<Weekday> weekdays = parseWeekdays(values[4]);
+    if(weekdays.size() == 0)
+        throw InvalidArgumentCount(BAD_REQUEST_ERROR);
     vector<Date> dates;
     bool holiday_found = false;
     while(current_date <= decoy_end_date) {
@@ -483,7 +515,7 @@ void System::addWeeklyEvent(istringstream& iss) {
         }
         current_date.advanceByOneDay();
     }
-    shared_ptr<Activity> periodic_event = make_shared<PeriodicEvent>(title, start_date, dates, start_time, duration, logged_in_user->getPeriodicEventId(), description);
+    shared_ptr<Activity> periodic_event = make_shared<PeriodicEvent>(title, start_date, dates, start_time, duration, PeriodType::WEEKLY, logged_in_user->getPeriodicEventId(), description);
     logged_in_user->addActivity(periodic_event);
     if(holiday_found)
         throw HolidayFound(HOLIDAY_ERROR);
@@ -526,15 +558,21 @@ vector<string> System::handleAddMonthlyEventArguments(istringstream& iss) {
             required_keys_count++;
         }
         else if(current_argument == Key::TITLE) {
-            getline(iss, value, COMMAND_DELIMITER);
-            values[5] = value.substr(1, value.size() - 2);
+            string garbage;
+            getline(iss, garbage, STRING_WRAPPER);
+            getline(iss, value, STRING_WRAPPER);
+            getline(iss, garbage, COMMAND_DELIMITER);
+            values[5] = value;
             argument_count++;
             required_keys_count++;
         }
         else if(current_argument == Key::DESCRIPTION) {
-            getline(iss, value, COMMAND_DELIMITER);
+            string garbage;
+            getline(iss, garbage, STRING_WRAPPER);
+            getline(iss, value, STRING_WRAPPER);
+            getline(iss, garbage, COMMAND_DELIMITER);
             if(!value.empty()) {
-                values[6] = value.substr(1, value.size() - 2);
+                values[6] = value;
             }
             argument_count++;
         }
@@ -570,7 +608,7 @@ void System::addMonthlyEvent(istringstream& iss) {
         }
         current_date.advanceByOneDay();
     }
-    shared_ptr<Activity> periodic_event = make_shared<PeriodicEvent>(title, start_date, dates, start_time, duration, logged_in_user->getPeriodicEventId(), description);
+    shared_ptr<Activity> periodic_event = make_shared<PeriodicEvent>(title, start_date, dates, start_time, duration, PeriodType::MONTHLY, logged_in_user->getPeriodicEventId(), description);
     logged_in_user->addActivity(periodic_event);
     if(holiday_found)
         throw HolidayFound(HOLIDAY_ERROR);
@@ -630,6 +668,8 @@ vector<string> System::handleReportArguments(istringstream& iss) {
 }
 
 void System::report(istringstream& iss) {
+    if(!isAnyUserLoggedIn())
+        throw ThereIsNoLoggedInUser(PERMISSION_DENIED_ERROR);
     vector<string> values = handleReportArguments(iss);
     Date to(values[1]), from;
     if(!values[0].empty())
@@ -637,11 +677,15 @@ void System::report(istringstream& iss) {
     if(!values[2].empty()) {
         ActType type = strToActType(values[2]);
         vector<ActivityDatePair> activities = logged_in_user->gatherActivities(from, to, type);
-        // logged_in_user->report()
+        if(activities.size() == 0)
+            throw ThereIsNoActivityToReport(EMPTY_ERROR);
+        logged_in_user->report(activities);
     }
     else {
         vector<ActivityDatePair> activities = logged_in_user->gatherAllActivities(from, to);
-        // logged_in_user->report();
+        if(activities.size() == 0)
+            throw ThereIsNoActivityToReport(EMPTY_ERROR);
+        logged_in_user->report(activities);
     }
 }
 
@@ -655,6 +699,16 @@ void System::handleGetCmd(istringstream& iss) {
         throw EndpointNotFound(NOT_FOUND_ERROR);
 }
 
+void System::handlePutCmd(istringstream& iss) {
+    string path, q_mark;
+    getline(iss, path, COMMAND_DELIMITER);
+    getline(iss, q_mark, COMMAND_DELIMITER);
+    if(path == Path::TASK)
+        editTask(iss);
+    else
+        throw EndpointNotFound(NOT_FOUND_ERROR);
+}
+
 void System::handleRequestCmd(string& commandLine) {
     istringstream iss(commandLine);
     string reqType;
@@ -663,11 +717,88 @@ void System::handleRequestCmd(string& commandLine) {
         handlePostCmd(iss);
     else if(reqType == Request::GET)
         handleGetCmd(iss);
-    else if(reqType == Request::PUT) {
-        // handlePut();
-    }
+    else if(reqType == Request::PUT)
+        handlePutCmd(iss);
     else if(reqType == Request::DELETE)
         handleDeleteCmd(iss);
     else
         throw InvalidHTTPRequest(BAD_REQUEST_ERROR);
+}
+
+void System::editTask(istringstream& iss) {
+    if(!isAnyUserLoggedIn())
+        throw ThereIsNoLoggedInUser(PERMISSION_DENIED_ERROR);
+    vector<string> values = handleEditTaskArguments(iss);
+    shared_ptr<Activity> task = logged_in_user->findTask(stoi(values[0]));
+    if(!values[1].empty())
+        task->setDate(Date(values[1]));
+    if(!values[2].empty()) {
+        auto task_ptr = dynamic_pointer_cast<Task>(task);
+        task_ptr->setTime(Time(stoi(values[2])));
+    }
+    if(!values[3].empty())
+        task->setTitle(values[3]);
+    if(!values[4].empty())
+        task->setDescription(values[4]);
+    cout << OK << endl;
+}
+
+vector<string> System::handleEditTaskArguments(istringstream& iss) {
+    vector<string> values(EDIT_TASK_COUNT);
+    unsigned int argument_count = 0, required_keys_count = 0;
+    string current_argument, value;
+    while(getline(iss, current_argument, COMMAND_DELIMITER)) {
+        if(current_argument == Key::TASK_ID) {
+            getline(iss, value, COMMAND_DELIMITER);
+            if(!values.empty()) {
+                values[0] = value;
+                argument_count++;
+                required_keys_count++;
+            }
+        }
+        else if(current_argument == Key::DATE) {
+            getline(iss, value, COMMAND_DELIMITER);
+            if(!values.empty()) {
+                values[1] = value;
+                argument_count++;
+                required_keys_count++;
+            }
+        }
+        else if(current_argument == Key::TIME) {
+            getline(iss, value, COMMAND_DELIMITER);
+            if(!values.empty()) {
+                values[2] = value;
+                argument_count++;
+                required_keys_count++;
+            }
+        }
+        else if(current_argument == Key::TITLE) {
+            string garbage;
+            getline(iss, garbage, STRING_WRAPPER);
+            getline(iss, value, STRING_WRAPPER);
+            getline(iss, garbage, COMMAND_DELIMITER);
+            if(!values.empty()) {
+                values[3] = value;
+                argument_count++;
+                required_keys_count++;
+            }
+        }
+        else if(current_argument == Key::DESCRIPTION) {
+            string garbage;
+            getline(iss, garbage, STRING_WRAPPER);
+            getline(iss, value, STRING_WRAPPER);
+            getline(iss, garbage, COMMAND_DELIMITER);
+            if(!values.empty()) {
+                values[4] = value;
+                argument_count++;
+                required_keys_count++;
+            }
+        }
+        argument_count++;
+    }
+    if(required_keys_count < EDIT_TASK_REQUIRED_COUNT)
+        throw NotEnoughArgument(BAD_REQUEST_ERROR);
+    if(argument_count % 2 == 1) 
+        throw InvalidArgumentCount(BAD_REQUEST_ERROR);
+    return values;
 }

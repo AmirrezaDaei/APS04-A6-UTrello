@@ -18,6 +18,12 @@ public:
     unsigned int getId() {return id;}
     ActType getType() {return activity_type;}
     virtual Date getDate() {return start_date;} 
+    virtual void print(Date date) = 0;
+    virtual unsigned int getTime() = 0;
+    unsigned int priority();
+    void setTitle(string title_) {title = title_;}
+    void setDescription(string description_) {description = description_;}
+    void setDate(Date date_) {start_date = date_;}
 };
 
 #endif

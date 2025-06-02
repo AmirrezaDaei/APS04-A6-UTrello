@@ -16,7 +16,12 @@ bool User::isPasswordOk(string password_) {
 
 void User::addActivity(shared_ptr<Activity> activity) {
     activities.push_back(activity);
-    next_task_id++;
+    if(activity->getType() == ActType::TASK)
+        next_task_id++;
+    if(activity->getType() == ActType::NORMAL_EVENT)
+        next_normal_event_id++;
+    if(activity->getType() == ActType::PERIODIC_EVENT)
+        next_periodic_event_id++;
 }
 
 void User::deleteTask(unsigned int id) {
@@ -37,13 +42,13 @@ bool User::hasOverlap(Date date, Time start_time, Time end_time) {
             continue;
         }
         if(event->getType() == ActType::NORMAL_EVENT) {
-            if(date == event->getDate() && start_time.hasTimeConflict(end_time, event->getStartTime(), event->getEndTime()))
+            if(date == event->getDate() && start_time.hasTimeConflict(end_time, event->getTime(), event->getEndTime()))
                 return true;
         }
         if(event->getType() == ActType::PERIODIC_EVENT) {
             auto periodic_event = dynamic_pointer_cast<PeriodicEvent>(event);
             for(Date event_date : periodic_event->getDates()) {
-                if(date == event_date && start_time.hasTimeConflict(end_time, periodic_event->getStartTime(), periodic_event->getEndTime()))
+                if(date == event_date && start_time.hasTimeConflict(end_time, periodic_event->getTime(), periodic_event->getEndTime()))
                     return true;
             }
         }
@@ -112,3 +117,27 @@ vector<ActivityDatePair> User::gatherAllActivities(Date from, Date to) {
     }
     return gathered_activities;
 } 
+
+void User::report(vector<ActivityDatePair>& activity_pairs) {
+    sort(activity_pairs.begin(), activity_pairs.end(), compareActivityPairs);
+    for(auto activity_pair : activity_pairs) {
+        activity_pair.activity->print(activity_pair.date);
+    }
+}
+
+bool User::compareActivityPairs(const ActivityDatePair& a, const ActivityDatePair& b) {
+    if(a.date != b.date)
+        return a.date < b.date;
+    if(a.activity->getTime() != b.activity->getTime())
+        return a.activity->getTime() < b.activity->getTime();
+    if(a.activity->priority() != b.activity->priority())
+        return a.activity->priority() < b.activity->priority();
+    return a.activity->getId() < b.activity->getId();
+}
+
+shared_ptr<Activity> User::findTask(unsigned int id) {
+    for(auto activity : activities)
+        if(activity->getType() == ActType::TASK && activity->getId() == id)
+            return activity;
+    throw TaskNotFound(NOT_FOUND_ERROR);
+}

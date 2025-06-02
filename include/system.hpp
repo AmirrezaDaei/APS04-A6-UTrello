@@ -19,6 +19,7 @@ public:
     void handlePostCmd(istringstream& iss);
     void handleDeleteCmd(istringstream& iss);
     void handleGetCmd(istringstream& iss);
+    void handlePutCmd(istringstream& iss);
     bool doesUserExists(string username);
     bool isAnyUserLoggedIn();
     shared_ptr<User> findUser(string username, string password);
@@ -26,6 +27,7 @@ public:
     void logout();
     void login(istringstream& iss);
     void addTask(istringstream& iss);
+    void editTask(istringstream& iss);
     void deleteTask(istringstream& iss);
     void addNormalEvent(istringstream& iss);
     void addPeriodicEvent(istringstream& iss);
@@ -39,6 +41,7 @@ public:
     vector<string> handleAddWeeklyEventArguments(istringstream& iss);
     vector<string> handleAddMonthlyEventArguments(istringstream& iss);
     vector<string> handleReportArguments(istringstream& iss);
+    vector<string> handleEditTaskArguments(istringstream& iss);
     unsigned int handleDeleteTaskArguments(istringstream& iss);
     string handlePeriodicEventType(istringstream& iss);
     vector<Weekday> parseWeekdays(string weekdays_str);

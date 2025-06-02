@@ -26,7 +26,7 @@ inline unsigned int Date::daysFromBaseDate(unsigned int y, unsigned int m, unsig
 }
 
 inline Weekday Date::setWeekday(unsigned int y, unsigned int m, unsigned int d) {
-    return static_cast<Weekday>(static_cast<int>(Weekday::Friday) + (daysFromBaseDate(y, m, d) % 7));
+    return static_cast<Weekday>((static_cast<int>(Weekday::Friday) + (daysFromBaseDate(y, m, d))) % 7);
 }
 
 bool Date::isDateValid(unsigned int y, unsigned int m, unsigned int d) {
@@ -82,4 +82,24 @@ bool Date::operator<=(const Date& date) const {
     if(day <= date.day)
         return true;
     return false;
+}
+
+bool Date::operator<(const Date& date) const {
+    if(year < date.year) 
+        return true;
+    if(year > date.year) 
+        return false;
+    if(month < date.month) 
+        return true;
+    if(month > date.month) 
+        return false;
+    if(day < date.day)
+        return true;
+    return false;
+}
+
+bool Date::operator!=(const Date& date) const {
+    if(day == date.day && month == date.month && year == date.year)
+        return false;
+    return true;
 }

@@ -108,5 +108,11 @@ public:
     NotEnoughArgument(string description_) : runtime_error(description_) {};
 };
 
+class ThereIsNoActivityToReport : public runtime_error {
+private:
+    string description;
+public:
+    ThereIsNoActivityToReport(string description_) : runtime_error(description_) {};
+};
 
 #endif

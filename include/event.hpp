@@ -9,13 +9,16 @@ protected:
     Time end_time;
 public:
     Event(string title_, Date start_date_, Time h, unsigned int duration_, unsigned int id_, string description_ = "");
-    Time getStartTime() {return start_time;}
+    virtual unsigned int getTime() = 0;
     Time getEndTime() {return end_time;}
+    virtual void print(Date date) = 0;
 };
 
 class NormalEvent : public Event {
 public:
     NormalEvent(string title_, Date start_date_, Time h, unsigned int duration_, unsigned int id_, string description_ = "");
+    virtual void print(Date date);
+    virtual unsigned int getTime() {return start_time.hour;}
 };
 
 class PeriodicEvent : public Event {
@@ -23,8 +26,10 @@ private:
     vector<Date> dates;
     PeriodType period_type;
 public:
-    PeriodicEvent(string title_, Date start_date_, vector<Date> dates_, Time h, unsigned int duration_, unsigned int id_, string description_ = "");
+    PeriodicEvent(string title_, Date start_date_, vector<Date> dates_, Time h,unsigned int duration_, PeriodType period_type_, unsigned int id_, string description_ = "");
     vector<Date> getDates() {return dates;}
+    virtual void print(Date date);
+    virtual unsigned int getTime() {return start_time.hour;}
 };
 
 #endif

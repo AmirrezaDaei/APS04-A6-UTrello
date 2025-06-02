@@ -20,6 +20,8 @@ public:
     bool isDateValid(unsigned int y, unsigned int m, unsigned int d);
     bool operator==(const Date& date) const;
     bool operator<=(const Date& date) const;
+    bool operator<(const Date& date) const;
+    bool operator!=(const Date& date) const;
     void advanceByOneDay();
     string formattedDate();
     unsigned int getYear() {return year;};
