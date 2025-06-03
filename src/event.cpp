@@ -27,3 +27,7 @@ void NormalEvent::print(Date date) {
 void PeriodicEvent::print(Date date) {
     cout << "periodic_event \"" << title << "\" on " << date.formattedDate() << " from " << start_time.hour << " for " << end_time.hour - start_time.hour << " hours " << periodTypeToStr(period_type) << ": \"" << description << "\"" << endl;
 }
+
+void JoinEvent::print(Date date) {
+    cout << "join_event \"" << title << "\" on " << date.formattedDate() << " from " << start_time.hour << " to " << end_time.hour << " hosted by \"" << host << "\": \"" << description << "\"" << endl;
+}
