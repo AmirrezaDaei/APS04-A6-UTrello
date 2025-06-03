@@ -99,6 +99,7 @@ namespace Path {
     const string JOIN_EVENT = "join_event";
     const string REPORT = "report";
     const string CONFIRM_JOIN_EVENT = "confirm_join_event";
+    const string REJECT_JOIN_EVENT = "reject_join_event";
 }
 
 namespace PeriodTypeName {

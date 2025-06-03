@@ -85,6 +85,8 @@ void System::handlePostCmd(istringstream& iss) {
         addJoinEvent(iss);
     else if(path == Path::CONFIRM_JOIN_EVENT)
         confirmJoinEvent(iss);
+    else if(path == Path::REJECT_JOIN_EVENT)
+        rejectJoinEvent(iss);
     else
         throw EndpointNotFound(NOT_FOUND_ERROR);
 }
@@ -151,6 +153,7 @@ void System::login(istringstream& iss) {
     if(isAnyUserLoggedIn())
         throw UserAlreadyLoggedIn(PERMISSION_DENIED_ERROR);
     logged_in_user = findUser(username, password);
+    logged_in_user->assignConfirmedEvents();
     cout << OK << endl;
 }
 
@@ -699,9 +702,19 @@ void System::handleGetCmd(istringstream& iss) {
     getline(iss, q_mark, COMMAND_DELIMITER);
     if(path == Path::REPORT)
         report(iss);
+    else if(path == Path::JOIN_EVENT)
+        reportInvitations(iss);
     else
         throw EndpointNotFound(NOT_FOUND_ERROR);
 }
+
+void System::reportInvitations(istringstream& iss) {
+    if(!isAnyUserLoggedIn())
+        throw ThereIsNoLoggedInUser(PERMISSION_DENIED_ERROR);
+    for(auto request : logged_in_user->getRequests())
+        cout << request.event_id << ": \"" << request.title << "\" - " << request.date.formattedDate() << " - " << request.start_time.hour << " - " << request.end_time.hour << endl;
+}
+
 
 void System::handlePutCmd(istringstream& iss) {
     string path, q_mark;
@@ -899,6 +912,7 @@ void System::addJoinEvent(istringstream& iss) {
         guest->addPending(join_event);
         guest->sendJoinRequest(JoinRequest(join_event->getId(), title, date, start_time, end_time));
     }
+    cout << OK << endl;
 }
 
 shared_ptr<User> System::findUser(string username) {
@@ -910,8 +924,19 @@ shared_ptr<User> System::findUser(string username) {
 }
 
 void System::confirmJoinEvent(istringstream& iss) {
+    if(!isAnyUserLoggedIn())
+        throw ThereIsNoLoggedInUser(PERMISSION_DENIED_ERROR);
     unsigned int invitation_id = handleInvitationId(iss);
     logged_in_user->confirmJoinEvent(invitation_id);
+    cout << OK << endl;
+}
+
+void System::rejectJoinEvent(istringstream& iss) {
+    if(!isAnyUserLoggedIn())
+        throw ThereIsNoLoggedInUser(PERMISSION_DENIED_ERROR);
+    unsigned int invitation_id = handleInvitationId(iss);
+    logged_in_user->rejectJoinEvent(invitation_id);
+    cout << OK << endl;
 }
 
 unsigned int System::handleInvitationId(istringstream& iss) {

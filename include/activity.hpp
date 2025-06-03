@@ -28,6 +28,7 @@ public:
     virtual vector<Date> getDates() {return {start_date};}
     virtual void makeAccepted() {};
     virtual void setTime(Time time_) {};
+    virtual bool isConfirmed() {return false;}
 };
 
 #endif

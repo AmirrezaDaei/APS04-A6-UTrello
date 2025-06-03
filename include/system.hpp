@@ -34,6 +34,7 @@ public:
     void addJoinEvent(istringstream& iss);
     bool doesEventContactsHoliday(Date& date, vector<Date>& dates);
     void report(istringstream& iss);
+    void reportInvitations(istringstream& iss);
     void handleRequestCmd(string& commandLine);
     vector<string> handleSigningArguments(istringstream& iss);
     vector<string> handleAddTaskArguments(istringstream& iss);
@@ -53,6 +54,7 @@ public:
     void addMonthlyEvent(istringstream& iss);
     shared_ptr<User> findUser(string username);
     void confirmJoinEvent(istringstream& iss);
+    void rejectJoinEvent(istringstream& iss);
     unsigned int handleInvitationId(istringstream& iss);
 };
 

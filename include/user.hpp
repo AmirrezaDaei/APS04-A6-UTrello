@@ -49,7 +49,10 @@ public:
     void addPending(shared_ptr<Activity> join_event);
     vector<shared_ptr<Activity>>::iterator findJoinEvent(unsigned int id);
     void confirmJoinEvent(unsigned int id);
+    void rejectJoinEvent(unsigned int id);
     void DeleteJoinRequest(unsigned int id);
+    void assignConfirmedEvents();
+    vector<JoinRequest> getRequests() {return requests;};
 };
 
 #endif

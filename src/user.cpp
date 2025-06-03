@@ -139,9 +139,17 @@ void User::confirmJoinEvent(unsigned int id) {
     auto it = findJoinEvent(id);
     if(hasOverlap((*it)->getDate(), (*it)->getTime(), (*it)->getEndTime()))
         throw OverlapFound(OVERLAP_ERROR);
+    pending.erase(it);
     (*it)->makeAccepted();
     DeleteJoinRequest(id);
 }
+
+void User::rejectJoinEvent(unsigned int id) {
+    auto it = findJoinEvent(id);
+    pending.erase(it);
+    DeleteJoinRequest(id);
+}
+
 
 void User::DeleteJoinRequest(unsigned int id) {
     for(auto it = requests.begin(); it != requests.end(); it++) {
@@ -149,4 +157,13 @@ void User::DeleteJoinRequest(unsigned int id) {
             requests.erase(it);
     }
     throw JoinEventNotFound(NOT_FOUND_ERROR);
+}
+
+void User::assignConfirmedEvents() {
+    for(auto it = pending.begin(); it != pending.end(); it++) {
+        if((*it)->isConfirmed()) {
+            activities.push_back(*it);
+            pending.erase(it);
+        }
+    }
 }

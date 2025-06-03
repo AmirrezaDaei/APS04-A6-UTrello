@@ -56,6 +56,8 @@ public:
     virtual unsigned int getTime() {return start_time.hour;}
     virtual unsigned int getEndTime() {return end_time.hour;}
     virtual void makeAccepted() {is_confirmed = true;}
+    virtual bool isConfirmed() {return is_confirmed;}
+
 };
 
 #endif
