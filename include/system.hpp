@@ -47,7 +47,7 @@ public:
     unsigned int handleDeleteTaskArguments(istringstream& iss);
     string handlePeriodicEventType(istringstream& iss);
     vector<Weekday> parseWeekdays(string weekdays_str);
-    vector<string> System::parseGuests(string guests_str);
+    vector<string> parseGuests(string guests_str);
     void addDailyEvent(istringstream& iss);
     void addWeeklyEvent(istringstream& iss);
     void addMonthlyEvent(istringstream& iss);

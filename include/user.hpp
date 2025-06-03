@@ -32,7 +32,6 @@ private:
 public:
     User(string name, string password);
     string getName() {return name;}
-    vector<Date> getEventDates() {return event_dates;}
     unsigned int getTaskId() {return next_task_id;}
     unsigned int getNormalEventId() {return next_normal_event_id;}
     unsigned int getPeriodicEventId() {return next_periodic_event_id;}

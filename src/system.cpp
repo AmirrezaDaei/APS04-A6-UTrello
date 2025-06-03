@@ -889,7 +889,13 @@ void System::addJoinEvent(istringstream& iss) {
     Time start_time(stoi(values[2])), end_time(stoi(values[3]));
     if(logged_in_user->hasOverlap(date, start_time, end_time))
         throw OverlapFound(OVERLAP_ERROR);
-    
+    for(auto holiday : holidays) {
+        if(date == holiday)
+            throw HolidayFound(HOLIDAY_ERROR);
+    }
+    for(auto guest : guests) {
+        
+    }
 }
 
 shared_ptr<User> System::findUser(string username) {

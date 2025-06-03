@@ -1,5 +1,7 @@
 #include "event.hpp"
 
+unsigned int JoinEvent::join_event_id = 1;
+
 Event::Event(string title_, Date start_date_, Time h, unsigned int duration_, unsigned int id_, string description_) 
     : Activity(title_, start_date_, id_, description_), start_time(h), end_time(h + duration_) {}
 
@@ -14,6 +16,9 @@ PeriodicEvent::PeriodicEvent(string title_, Date start_date_, vector<Date> dates
     period_type = period_type_;
     dates = dates_;
 }
+
+JoinEvent::JoinEvent(string title_, Date start_date_, Time start_time_, Time end_time_, string host_, string description_) 
+    : Event(title_, start_date_, start_time_, end_time_.hour - start_time_.hour, join_event_id++, description_), host(host_) {}
 
 void NormalEvent::print(Date date) {
     cout << "event \"" << title << "\" on " << date.formattedDate() << " from " << start_time.hour << " for " << end_time.hour - start_time.hour << " hours: \"" << description << "\"" << endl;

@@ -9,6 +9,9 @@ struct JoinRequest {
     Date date;
     Time start_time;
     Time end_time;
+
+    JoinRequest(unsigned int id_, const string title_, const Date date_, const Time start_time_, const Time end_time_)
+        : event_id(id_), title(title_), date(date_), start_time(start_time_), end_time(end_time_) {}
 };
 
 class Event : public Activity {
@@ -38,6 +41,14 @@ public:
     vector<Date> getDates() {return dates;}
     virtual void print(Date date);
     virtual unsigned int getTime() {return start_time.hour;}
+};
+
+class JoinEvent : public Event {
+private:
+    string host;
+    static unsigned int join_event_id;
+public:
+    JoinEvent(string title_, Date start_date_, Time start_time_, Time end_time_, string host_, string description_);
 };
 
 #endif
