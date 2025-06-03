@@ -142,4 +142,6 @@ shared_ptr<Activity> User::findTask(unsigned int id) {
     throw TaskNotFound(NOT_FOUND_ERROR);
 }
 
-void User::addJoinRequest(JoinRequest)
+void User::addJoinRequest(JoinRequest request) {
+    requests.push_back(request);
+}
