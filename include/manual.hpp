@@ -16,6 +16,7 @@ using namespace std;
 
 const char CSV_DELIMITER = ',';
 const char WEEKDAYS_DELIMITER = ',';
+const char GUESTS_DELIMITER = ',';
 const char COMMAND_DELIMITER = ' ';
 const char DATE_DELIMITER = '/';
 const char STRING_WRAPPER = '"';

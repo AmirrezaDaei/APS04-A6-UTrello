@@ -862,3 +862,12 @@ vector<string> System::handleJoinEventArguments(istringstream& iss) {
         throw InvalidArgumentCount(BAD_REQUEST_ERROR);
     return values;
 }
+
+vector<string> System::parseGuests(string guests_str) {
+    vector<string> guests;
+    string token;
+    istringstream iss(guests_str);
+    while(getline(iss, token, GUESTS_DELIMITER))
+        guests.push_back(token);
+    return guests;
+}
