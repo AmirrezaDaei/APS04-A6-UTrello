@@ -736,10 +736,8 @@ void System::editTask(istringstream& iss) {
     shared_ptr<Activity> task = logged_in_user->findTask(stoi(values[0]));
     if(!values[1].empty())
         task->setDate(Date(values[1]));
-    if(!values[2].empty()) {
-        auto task_ptr = dynamic_pointer_cast<Task>(task);
-        task_ptr->setTime(Time(stoi(values[2])));
-    }
+    if(!values[2].empty())
+        task->setTime(Time(stoi(values[2])));
     if(!values[3].empty())
         task->setTitle(values[3]);
     if(!values[4].empty())

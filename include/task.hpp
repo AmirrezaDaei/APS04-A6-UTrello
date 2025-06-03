@@ -11,7 +11,7 @@ public:
     virtual void print(Date date);
     virtual unsigned int getTime() {return time.hour;}
     virtual unsigned int getEndTime() {return time.hour;}
-    void setTime(Time time_) {time = time_;}
+    virtual void setTime(Time time_) {time = time_;}
 };
 
 #endif

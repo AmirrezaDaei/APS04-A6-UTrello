@@ -27,6 +27,7 @@ public:
     void setDate(Date date_) {start_date = date_;}
     virtual vector<Date> getDates() {return {start_date};}
     virtual void makeAccepted() {};
+    virtual void setTime(Time time_) {};
 };
 
 #endif

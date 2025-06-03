@@ -57,31 +57,20 @@ void User::addDate(Date date) {
 
 vector<ActivityDatePair> User::gatherActivities(Date from, Date to, ActType type) {
     vector<ActivityDatePair> gathered_activities;
-    if(type == ActType::TASK) {
+    if(type == ActType::TASK || type == ActType::NORMAL_EVENT || type == ActType::JOIN_EVENT) {
         for(auto activity : activities) {
             if(activity->getType() == ActType::TASK) {
-                shared_ptr<Task> task = dynamic_pointer_cast<Task>(activity);
-                if(from <= task->getDate() && task->getDate() <= to)
-                    gathered_activities.emplace_back(task, task->getDate());
-            }
-        }
-    }
-    else if(type == ActType::NORMAL_EVENT) {
-        for(auto activity : activities) {
-            if(activity->getType() == ActType::NORMAL_EVENT) {
-                shared_ptr<NormalEvent> normal_event = dynamic_pointer_cast<NormalEvent>(activity);
-                if(from <= normal_event->getDate() && normal_event->getDate() <= to)
-                    gathered_activities.emplace_back(normal_event, normal_event->getDate());
+                if(from <= activity->getDate() && activity->getDate() <= to)
+                    gathered_activities.emplace_back(activity, activity->getDate());
             }
         }
     }
     else if(type == ActType::PERIODIC_EVENT) {
         for(auto activity : activities) {
             if(activity->getType() == ActType::PERIODIC_EVENT) {
-                shared_ptr<PeriodicEvent> periodic_event = dynamic_pointer_cast<PeriodicEvent>(activity);
-                for (const auto date : periodic_event->getDates()) {
+                for (const auto date : activity->getDates()) {
                     if (from <= date && date <= to)
-                        gathered_activities.emplace_back(periodic_event, date);
+                        gathered_activities.emplace_back(activity, date);
                 }
             }
         }
@@ -92,21 +81,14 @@ vector<ActivityDatePair> User::gatherActivities(Date from, Date to, ActType type
 vector<ActivityDatePair> User::gatherAllActivities(Date from, Date to) {
     vector<ActivityDatePair> gathered_activities;
     for(auto activity : activities) {
-        if(activity->getType() == ActType::TASK) {
-            shared_ptr<Task> task = dynamic_pointer_cast<Task>(activity);
-            if(from <= task->getDate() && task->getDate() <= to)
-                gathered_activities.emplace_back(task, task->getDate());
-        }
-        else if(activity->getType() == ActType::NORMAL_EVENT) {
-            shared_ptr<NormalEvent> normal_event = dynamic_pointer_cast<NormalEvent>(activity);
-            if(from <= normal_event->getDate() && normal_event->getDate() <= to)
-                gathered_activities.emplace_back(normal_event, normal_event->getDate());
+        if(activity->getType() == ActType::TASK || activity->getType() == ActType::NORMAL_EVENT || activity->getType() == ActType::JOIN_EVENT) {
+            if(from <= activity->getDate() && activity->getDate() <= to)
+                gathered_activities.emplace_back(activity, activity->getDate());
         }
         else if(activity->getType() == ActType::PERIODIC_EVENT) {
-            shared_ptr<PeriodicEvent> periodic_event = dynamic_pointer_cast<PeriodicEvent>(activity);
-            for (const auto& date : periodic_event->getDates()) {
+            for (const auto& date : activity->getDates()) {
                 if (from <= date && date <= to)
-                    gathered_activities.emplace_back(periodic_event, date);
+                    gathered_activities.emplace_back(activity, date);
             }
         }
     }
