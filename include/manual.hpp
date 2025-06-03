@@ -44,6 +44,8 @@ const unsigned int ADD_WEEKLY_EVENT_COUNT = 7;
 const unsigned int ADD_WEEKLY_EVENT_REQUIRED_COUNT = 6;
 const unsigned int ADD_MONTHLY_EVENT_COUNT = 7;
 const unsigned int ADD_MONTHLY_EVENT_REQUIRED_COUNT = 6;
+const unsigned int ADD_JOIN_EVENT_COUNT = 6;
+const unsigned int ADD_JOIN_EVENT_REQUIRED_COUNT = 5;
 const unsigned int REPORT_COUNT = 3;
 const unsigned int REPORT_REQUIRED_COUNT = 1;
 
@@ -72,7 +74,9 @@ namespace Key {
     const string DESCRIPTION = "description";
     const string TASK_ID = "task_id";
     const string START_TIME = "start_time";
+    const string END_TIME = "end_time";
     const string START_DATE = "start_date";
+    const string GUESTS = "guests";
     const string END_DATE = "end_date";
     const string DURATION = "duration";
     const string TYPE = "type";
@@ -89,6 +93,7 @@ namespace Path {
     const string TASK = "task";
     const string EVENT = "event";
     const string PERIODIC_EVENT = "periodic_event";
+    const string JOIN_EVENT = "join_event";
     const string REPORT = "report";
 }
 
@@ -110,6 +115,7 @@ namespace ActTypeName {
     const string TASK = "task";
     const string NORMAL_EVENT = "event";
     const string PERIODIC_EVENT = "periodic_event";
+    const string JOIN_EVENT = "joint_event";
 }
 
 enum class Weekday {
@@ -125,7 +131,8 @@ enum class Weekday {
 enum class ActType {
     TASK,
     NORMAL_EVENT,
-    PERIODIC_EVENT
+    PERIODIC_EVENT,
+    JOIN_EVENT
 };
 
 enum class PeriodType {

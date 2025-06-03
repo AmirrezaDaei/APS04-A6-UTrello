@@ -802,3 +802,63 @@ vector<string> System::handleEditTaskArguments(istringstream& iss) {
         throw InvalidArgumentCount(BAD_REQUEST_ERROR);
     return values;
 }
+
+vector<string> System::handleJoinEventArguments(istringstream& iss) {
+    vector<string> values(ADD_JOIN_EVENT_COUNT);
+    unsigned int argument_count = 0, required_keys_count = 0;
+    string current_argument, value;
+    while(getline(iss, current_argument, COMMAND_DELIMITER)) {
+        if(current_argument == Key::GUESTS) {
+            string garbage;
+            getline(iss, garbage, STRING_WRAPPER);
+            getline(iss, value, STRING_WRAPPER);
+            getline(iss, garbage, COMMAND_DELIMITER);
+            values[0] = value;
+            argument_count++;
+            required_keys_count++;
+        }
+        else if(current_argument == Key::DATE) {
+            getline(iss, value, COMMAND_DELIMITER);
+            values[1] = value;
+            argument_count++;
+            required_keys_count++;
+        }
+        else if(current_argument == Key::START_TIME) {
+            getline(iss, value, COMMAND_DELIMITER);
+            values[2] = value;
+            argument_count++;
+            required_keys_count++;
+        }
+        else if(current_argument == Key::END_TIME) {
+            getline(iss, value, COMMAND_DELIMITER);
+            values[3] = value;
+            argument_count++;
+            required_keys_count++;
+        }
+        else if(current_argument == Key::TITLE) {
+            string garbage;
+            getline(iss, garbage, STRING_WRAPPER);
+            getline(iss, value, STRING_WRAPPER);
+            getline(iss, garbage, COMMAND_DELIMITER);
+            values[4] = value;
+            argument_count++;
+            required_keys_count++;
+        }
+        else if(current_argument == Key::DESCRIPTION) {
+            string garbage;
+            getline(iss, garbage, STRING_WRAPPER);
+            getline(iss, value, STRING_WRAPPER);
+            getline(iss, garbage, COMMAND_DELIMITER);
+            if(!value.empty()) {
+                values[5] = value;
+            }
+            argument_count++;
+        }
+        argument_count++;
+    }
+    if(required_keys_count < ADD_JOIN_EVENT_REQUIRED_COUNT)
+        throw NotEnoughArgument(BAD_REQUEST_ERROR);
+    if(argument_count % 2 == 1) 
+        throw InvalidArgumentCount(BAD_REQUEST_ERROR);
+    return values;
+}

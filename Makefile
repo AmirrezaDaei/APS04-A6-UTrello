@@ -25,7 +25,7 @@ clean:
 run:
 	@./$(TARGET) holidays.csv
 
-file:
-	@./$(TARGET) holidays.csv < tests/8/8.in > out.txt
+test:
+	@./$(TARGET) holidays.csv < tests/7/7.in > out.txt
 
-.PHONY: all clean run file
+.PHONY: all clean run test

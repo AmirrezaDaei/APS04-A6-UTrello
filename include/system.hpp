@@ -42,6 +42,7 @@ public:
     vector<string> handleAddMonthlyEventArguments(istringstream& iss);
     vector<string> handleReportArguments(istringstream& iss);
     vector<string> handleEditTaskArguments(istringstream& iss);
+    vector<string> handleJoinEventArguments(istringstream& iss);
     unsigned int handleDeleteTaskArguments(istringstream& iss);
     string handlePeriodicEventType(istringstream& iss);
     vector<Weekday> parseWeekdays(string weekdays_str);
