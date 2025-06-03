@@ -893,8 +893,11 @@ void System::addJoinEvent(istringstream& iss) {
         if(date == holiday)
             throw HolidayFound(HOLIDAY_ERROR);
     }
+    logged_in_user->addDate(date);
+    shared_ptr<Activity> join_event = make_shared<JoinEvent>(title, date, start_time, end_time, logged_in_user->getName(), description);
     for(auto guest : guests) {
-        
+        guest->addPending(join_event);
+        guest->sendJoinRequest(JoinRequest(join_event->getId(), title, date, start_time, end_time));
     }
 }
 

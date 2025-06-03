@@ -45,7 +45,8 @@ public:
     void report(vector<ActivityDatePair>& activity_pairs);
     static bool compareActivityPairs(const ActivityDatePair& a, const ActivityDatePair& b);
     shared_ptr<Activity> findTask(unsigned int id);
-    void addJoinRequest(JoinRequest request);
+    void sendJoinRequest(JoinRequest request);
+    void addPending(shared_ptr<Activity> join_event);
 };
 
 #endif

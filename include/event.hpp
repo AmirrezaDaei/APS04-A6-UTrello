@@ -48,8 +48,9 @@ private:
     string host;
     static unsigned int join_event_id;
 public:
-    JoinEvent(string title_, Date start_date_, Time start_time_, Time end_time_, string host_, string description_);
+    JoinEvent(string title_, Date start_date_, Time start_time_, Time end_time_, string host_, string description_ = "");
     virtual void print(Date date);
+    virtual unsigned int getTime() {return start_time.hour;}
 };
 
 #endif
