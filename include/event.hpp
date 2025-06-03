@@ -3,6 +3,14 @@
 
 #include "activity.hpp"
 
+struct JoinRequest {
+    unsigned int event_id;
+    string title;
+    Date date;
+    Time start_time;
+    Time end_time;
+};
+
 class Event : public Activity {
 protected:
     Time start_time;

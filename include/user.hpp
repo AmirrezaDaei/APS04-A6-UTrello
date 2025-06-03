@@ -20,6 +20,8 @@ private:
     string name;
     string password;
     vector<shared_ptr<Activity>> activities;
+    vector<shared_ptr<Activity>> pending;
+    vector<JoinRequest> requests;
     vector<Date> event_dates;
     unsigned int next_task_id = 1;
     unsigned int next_normal_event_id = 1;
@@ -44,6 +46,7 @@ public:
     void report(vector<ActivityDatePair>& activity_pairs);
     static bool compareActivityPairs(const ActivityDatePair& a, const ActivityDatePair& b);
     shared_ptr<Activity> findTask(unsigned int id);
+    void addJoinRequest(JoinRequest request);
 };
 
 #endif

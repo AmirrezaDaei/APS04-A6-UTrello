@@ -878,13 +878,18 @@ void System::addJoinEvent(istringstream& iss) {
     if(!isAnyUserLoggedIn())
         throw ThereIsNoLoggedInUser(PERMISSION_DENIED_ERROR);
     vector<string> values = handleAddJoinEventArguments(iss);
-    vector<string> guests = parseGuests(values[0]);
+    vector<string> guests_username = parseGuests(values[0]);
+    vector<shared_ptr<User>> guests;
+    for(auto username : guests_username)
+        guests.push_back(findUser(username));
     if(guests.size() == 0)
         throw ThereIsNoGuestToCreateJoinEvent(BAD_REQUEST_ERROR);
-    string title = values[3], description = values[4];
-    unsigned int duration = stoi(values[2]);
+    string title = values[4], description = values[5];
     Date date(values[1]);
-    Time start_time(stoi(values[1])), end_time(stoi(values[2]));
+    Time start_time(stoi(values[2])), end_time(stoi(values[3]));
+    if(logged_in_user->hasOverlap(date, start_time, end_time))
+        throw OverlapFound(OVERLAP_ERROR);
+    
 }
 
 shared_ptr<User> System::findUser(string username) {
