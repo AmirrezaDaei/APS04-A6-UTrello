@@ -81,6 +81,8 @@ void System::handlePostCmd(istringstream& iss) {
         addPeriodicEvent(iss);
     else if(path == Path::REPORT)
         report(iss);
+    else if(path == Path::JOIN_EVENT)
+        addJoinEvent(iss);
     else
         throw EndpointNotFound(NOT_FOUND_ERROR);
 }
@@ -803,7 +805,7 @@ vector<string> System::handleEditTaskArguments(istringstream& iss) {
     return values;
 }
 
-vector<string> System::handleJoinEventArguments(istringstream& iss) {
+vector<string> System::handleAddJoinEventArguments(istringstream& iss) {
     vector<string> values(ADD_JOIN_EVENT_COUNT);
     unsigned int argument_count = 0, required_keys_count = 0;
     string current_argument, value;
@@ -870,4 +872,25 @@ vector<string> System::parseGuests(string guests_str) {
     while(getline(iss, token, GUESTS_DELIMITER))
         guests.push_back(token);
     return guests;
+}
+
+void System::addJoinEvent(istringstream& iss) {
+    if(!isAnyUserLoggedIn())
+        throw ThereIsNoLoggedInUser(PERMISSION_DENIED_ERROR);
+    vector<string> values = handleAddJoinEventArguments(iss);
+    vector<string> guests = parseGuests(values[0]);
+    if(guests.size() == 0)
+        throw ThereIsNoGuestToCreateJoinEvent(BAD_REQUEST_ERROR);
+    string title = values[3], description = values[4];
+    unsigned int duration = stoi(values[2]);
+    Date date(values[1]);
+    Time start_time(stoi(values[1])), end_time(stoi(values[2]));
+}
+
+shared_ptr<User> System::findUser(string username) {
+    for(auto user : users) {
+        if(user->getName() == username)
+            return user;
+    }
+    throw UsernameNotFound(NOT_FOUND_ERROR);
 }

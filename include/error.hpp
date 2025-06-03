@@ -108,6 +108,13 @@ public:
     NotEnoughArgument(string description_) : runtime_error(description_) {};
 };
 
+class ThereIsNoGuestToCreateJoinEvent : public runtime_error {
+private:
+    string description;
+public:
+    ThereIsNoGuestToCreateJoinEvent(string description_) : runtime_error(description_) {};
+};
+
 class ThereIsNoActivityToReport : public runtime_error {
 private:
     string description;
