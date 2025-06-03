@@ -37,18 +37,13 @@ void User::deleteTask(unsigned int id) {
 
 bool User::hasOverlap(Date date, Time start_time, Time end_time) {
     for(auto activity : activities) {
-        auto event = dynamic_pointer_cast<Event>(activity);
-        if(event == nullptr) {
-            continue;
-        }
-        if(event->getType() == ActType::NORMAL_EVENT) {
-            if(date == event->getDate() && start_time.hasTimeConflict(end_time, event->getTime(), event->getEndTime()))
+        if(activity->getType() == ActType::NORMAL_EVENT || activity->getType() == ActType::JOIN_EVENT) {
+            if(date == activity->getDate() && start_time.hasTimeConflict(end_time, activity->getTime(), activity->getEndTime()))
                 return true;
         }
-        if(event->getType() == ActType::PERIODIC_EVENT) {
-            auto periodic_event = dynamic_pointer_cast<PeriodicEvent>(event);
-            for(Date event_date : periodic_event->getDates()) {
-                if(date == event_date && start_time.hasTimeConflict(end_time, periodic_event->getTime(), periodic_event->getEndTime()))
+        if(activity->getType() == ActType::PERIODIC_EVENT) {
+            for(Date event_date : activity->getDates()) {
+                if(date == event_date && start_time.hasTimeConflict(end_time, activity->getTime(), activity->getEndTime()))
                     return true;
             }
         }
@@ -148,4 +143,28 @@ void User::sendJoinRequest(JoinRequest request) {
 
 void User::addPending(shared_ptr<Activity> join_event) {
     pending.push_back(join_event);
+}
+
+vector<shared_ptr<Activity>>::iterator User::findJoinEvent(unsigned int id) {
+    for(auto it = pending.begin(); it != pending.end(); it++) {
+        if((*it)->getId() == id)
+            return it;
+    }
+    throw JoinEventNotFound(NOT_FOUND_ERROR);
+}
+
+void User::confirmJoinEvent(unsigned int id) {
+    auto it = findJoinEvent(id);
+    if(hasOverlap((*it)->getDate(), (*it)->getTime(), (*it)->getEndTime()))
+        throw OverlapFound(OVERLAP_ERROR);
+    (*it)->makeAccepted();
+    DeleteJoinRequest(id);
+}
+
+void User::DeleteJoinRequest(unsigned int id) {
+    for(auto it = requests.begin(); it != requests.end(); it++) {
+        if((*it).event_id == id)
+            requests.erase(it);
+    }
+    throw JoinEventNotFound(NOT_FOUND_ERROR);
 }

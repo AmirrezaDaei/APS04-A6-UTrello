@@ -83,6 +83,8 @@ void System::handlePostCmd(istringstream& iss) {
         report(iss);
     else if(path == Path::JOIN_EVENT)
         addJoinEvent(iss);
+    else if(path == Path::CONFIRM_JOIN_EVENT)
+        confirmJoinEvent(iss);
     else
         throw EndpointNotFound(NOT_FOUND_ERROR);
 }
@@ -907,4 +909,26 @@ shared_ptr<User> System::findUser(string username) {
             return user;
     }
     throw UsernameNotFound(NOT_FOUND_ERROR);
+}
+
+void System::confirmJoinEvent(istringstream& iss) {
+    unsigned int invitation_id = handleInvitationId(iss);
+    logged_in_user->confirmJoinEvent(invitation_id);
+}
+
+unsigned int System::handleInvitationId(istringstream& iss) {
+    unsigned int argument_count = 0, required_keys_count = INVITATION_REQUIRED_COUNT;
+    string current_argument, value;
+    while(getline(iss, current_argument, COMMAND_DELIMITER)) {
+        if(current_argument == Key::INVITATION_ID) {
+            getline(iss, value, COMMAND_DELIMITER);
+            required_keys_count++;
+        }
+        argument_count++;
+    }
+    if(required_keys_count < INVITATION_REQUIRED_COUNT)
+        throw NotEnoughArgument(BAD_REQUEST_ERROR);
+    if(argument_count % 2 == 1) 
+        throw InvalidArgumentCount(BAD_REQUEST_ERROR);
+    return stoi(value);
 }

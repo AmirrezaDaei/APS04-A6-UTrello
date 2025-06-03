@@ -21,7 +21,7 @@ protected:
 public:
     Event(string title_, Date start_date_, Time h, unsigned int duration_, unsigned int id_, string description_ = "");
     virtual unsigned int getTime() = 0;
-    Time getEndTime() {return end_time;}
+    virtual unsigned int getEndTime() = 0;
     virtual void print(Date date) = 0;
 };
 
@@ -30,6 +30,7 @@ public:
     NormalEvent(string title_, Date start_date_, Time h, unsigned int duration_, unsigned int id_, string description_ = "");
     virtual void print(Date date);
     virtual unsigned int getTime() {return start_time.hour;}
+    virtual unsigned int getEndTime() {return end_time.hour;}
 };
 
 class PeriodicEvent : public Event {
@@ -38,19 +39,23 @@ private:
     PeriodType period_type;
 public:
     PeriodicEvent(string title_, Date start_date_, vector<Date> dates_, Time h,unsigned int duration_, PeriodType period_type_, unsigned int id_, string description_ = "");
-    vector<Date> getDates() {return dates;}
     virtual void print(Date date);
     virtual unsigned int getTime() {return start_time.hour;}
+    vector<Date> getDates() {return dates;}
+    virtual unsigned int getEndTime() {return end_time.hour;}
 };
 
 class JoinEvent : public Event {
 private:
     string host;
+    bool is_confirmed = false;
     static unsigned int join_event_id;
 public:
     JoinEvent(string title_, Date start_date_, Time start_time_, Time end_time_, string host_, string description_ = "");
     virtual void print(Date date);
     virtual unsigned int getTime() {return start_time.hour;}
+    virtual unsigned int getEndTime() {return end_time.hour;}
+    virtual void makeAccepted() {is_confirmed = true;}
 };
 
 #endif

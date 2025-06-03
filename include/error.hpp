@@ -66,6 +66,13 @@ public:
     TaskNotFound(string description_) : runtime_error(description_) {};
 };
 
+class JoinEventNotFound : public runtime_error {
+private:
+    string description;
+public:
+    JoinEventNotFound(string description_) : runtime_error(description_) {};
+};
+
 class EndpointNotFound : public runtime_error {
 private:
     string description;

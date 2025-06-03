@@ -47,6 +47,9 @@ public:
     shared_ptr<Activity> findTask(unsigned int id);
     void sendJoinRequest(JoinRequest request);
     void addPending(shared_ptr<Activity> join_event);
+    vector<shared_ptr<Activity>>::iterator findJoinEvent(unsigned int id);
+    void confirmJoinEvent(unsigned int id);
+    void DeleteJoinRequest(unsigned int id);
 };
 
 #endif

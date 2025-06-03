@@ -49,6 +49,7 @@ const unsigned int ADD_JOIN_EVENT_COUNT = 6;
 const unsigned int ADD_JOIN_EVENT_REQUIRED_COUNT = 5;
 const unsigned int REPORT_COUNT = 3;
 const unsigned int REPORT_REQUIRED_COUNT = 1;
+const unsigned int INVITATION_REQUIRED_COUNT = 1;
 
 const string LOGGED_IN_ERROR = "UserAlreadyLoggedIn";
 const string PERMISSION_DENIED_ERROR = "Permission Denied";
@@ -85,6 +86,7 @@ namespace Key {
     const string DAY = "day";
     const string FROM = "from";
     const string TO = "to";
+    const string INVITATION_ID = "invitation_id";
 }
 
 namespace Path {
@@ -96,6 +98,7 @@ namespace Path {
     const string PERIODIC_EVENT = "periodic_event";
     const string JOIN_EVENT = "join_event";
     const string REPORT = "report";
+    const string CONFIRM_JOIN_EVENT = "confirm_join_event";
 }
 
 namespace PeriodTypeName {

@@ -52,6 +52,8 @@ public:
     void addWeeklyEvent(istringstream& iss);
     void addMonthlyEvent(istringstream& iss);
     shared_ptr<User> findUser(string username);
+    void confirmJoinEvent(istringstream& iss);
+    unsigned int handleInvitationId(istringstream& iss);
 };
 
 #endif
