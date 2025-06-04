@@ -29,6 +29,7 @@ public:
     virtual void makeAccepted() {};
     virtual void setTime(Time time_) {};
     virtual bool isConfirmed() {return false;}
+    virtual string getHost() {return "hey";}
 };
 
 #endif

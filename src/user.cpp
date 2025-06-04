@@ -51,10 +51,6 @@ bool User::hasOverlap(Date date, Time start_time, Time end_time) {
     return false;
 }
 
-void User::addDate(Date date) {
-    event_dates.push_back(date);
-}
-
 vector<ActivityDatePair> User::gatherActivities(Date from, Date to, ActType type) {
     vector<ActivityDatePair> gathered_activities;
     if(type == ActType::TASK || type == ActType::NORMAL_EVENT || type == ActType::JOIN_EVENT) {
@@ -128,7 +124,9 @@ void User::addPending(shared_ptr<Activity> join_event) {
 }
 
 vector<shared_ptr<Activity>>::iterator User::findJoinEvent(unsigned int id) {
+    cout << "id: " << id << endl;
     for(auto it = pending.begin(); it != pending.end(); it++) {
+        cout << "hey: " << (*it)->getId() << endl;
         if((*it)->getId() == id)
             return it;
     }
@@ -139,9 +137,9 @@ void User::confirmJoinEvent(unsigned int id) {
     auto it = findJoinEvent(id);
     if(hasOverlap((*it)->getDate(), (*it)->getTime(), (*it)->getEndTime()))
         throw OverlapFound(OVERLAP_ERROR);
+    (*it)->makeAccepted();
     activities.push_back(*it);
     pending.erase(it);
-    (*it)->makeAccepted();
     DeleteJoinRequest(id);
 }
 
@@ -152,11 +150,13 @@ void User::rejectJoinEvent(unsigned int id) {
 }
 
 void User::DeleteJoinRequest(unsigned int id) {
-    for(auto it = requests.begin(); it != requests.end(); it++) {
+    for(auto it = requests.begin(); it != requests.end();) {
         if((*it).event_id == id) {
-            requests.erase(it);
+            it = requests.erase(it);
             return;
         }
+        else
+            ++it;
     }
     throw JoinEventNotFound(NOT_FOUND_ERROR);
 }

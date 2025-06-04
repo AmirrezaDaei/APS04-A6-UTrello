@@ -330,7 +330,6 @@ void System::addNormalEvent(istringstream& iss) {
     }
     if(logged_in_user->hasOverlap(start_date, start_time, end_time))
         throw OverlapFound(OVERLAP_ERROR);
-    logged_in_user->addDate(start_date);
     shared_ptr<Activity> normal_event = make_shared<NormalEvent>(title, start_date, start_time, duration, logged_in_user->getNormalEventId(), description);
     logged_in_user->addActivity(normal_event);
     cout << OK << endl;
@@ -640,7 +639,6 @@ bool System::doesEventContactsHoliday(Date& date, vector<Date>& dates) {
             return true;
     }
     dates.push_back(date);
-    logged_in_user->addDate(date);
     return false;
 }
 
@@ -716,7 +714,6 @@ void System::reportInvitations(istringstream& iss) {
     for(auto request : logged_in_user->getRequests())
         cout << request.event_id << ": \"" << request.title << "\" - " << request.date.formattedDate() << " - " << request.start_time.hour << " - " << request.end_time.hour << endl;
 }
-
 
 void System::handlePutCmd(istringstream& iss) {
     string path, q_mark;
@@ -908,8 +905,8 @@ void System::addJoinEvent(istringstream& iss) {
         if(date == holiday)
             throw HolidayFound(HOLIDAY_ERROR);
     }
-    logged_in_user->addDate(date);
     shared_ptr<Activity> join_event = make_shared<JoinEvent>(title, date, start_time, end_time, logged_in_user->getName(), description);
+    cout <<join_event->getId() << endl;
     logged_in_user->addPending(join_event);
     for(auto guest : guests) {
         guest->addPending(join_event);
@@ -920,8 +917,9 @@ void System::addJoinEvent(istringstream& iss) {
 
 shared_ptr<User> System::findUser(string username) {
     for(auto user : users) {
-        if(user->getName() == username)
+        if(user->getName() == username) {
             return user;
+        }
     }
     throw UsernameNotFound(NOT_FOUND_ERROR);
 }

@@ -23,6 +23,7 @@ public:
     virtual unsigned int getTime() = 0;
     virtual unsigned int getEndTime() = 0;
     virtual void print(Date date) = 0;
+    virtual void makeAccepted() {};
 };
 
 class NormalEvent : public Event {
@@ -57,7 +58,7 @@ public:
     virtual unsigned int getEndTime() {return end_time.hour;}
     virtual void makeAccepted() {is_confirmed = true;}
     virtual bool isConfirmed() {return is_confirmed;}
-
+    virtual string getHost() {return host;}
 };
 
 #endif
