@@ -6,5 +6,8 @@ Task::Task(string title_, Date start_date_, Time h, unsigned int id_, string des
 }
 
 void Task::print(Date date) {
-    cout << "task \"" << title << "\" on " << date.formattedDate() << " at " << time.hour << ": \"" << description << "\"" << endl;
+    cout << "task \"" << title << "\" on " << date.formattedDate() << " at " << time.hour << ":";
+    if(description.size() != 0)
+        cout << " \"" << description << "\"";
+    cout << endl;
 }

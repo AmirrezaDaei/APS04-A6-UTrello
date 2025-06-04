@@ -26,6 +26,8 @@ ActType strToActType(string str) {
         return ActType::NORMAL_EVENT;
     if(str == ActTypeName::PERIODIC_EVENT)
         return ActType::PERIODIC_EVENT;
+    if(str == ActTypeName::JOIN_EVENT)
+        return ActType::JOIN_EVENT;
     else
         throw runtime_error(BAD_REQUEST_ERROR);
 }

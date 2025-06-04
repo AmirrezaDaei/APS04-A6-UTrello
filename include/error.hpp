@@ -24,6 +24,13 @@ public:
     ThereIsNoLoggedInUser(string description_) : runtime_error(description_) {};
 };
 
+class ThereIsNoInvitation : public runtime_error {
+private:
+    string description;
+public:
+    ThereIsNoInvitation(string description_) : runtime_error(description_) {};
+};
+
 class UserAlreadyExists : public runtime_error {
 private:
     string description;

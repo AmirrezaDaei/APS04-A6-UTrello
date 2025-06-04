@@ -59,7 +59,7 @@ vector<ActivityDatePair> User::gatherActivities(Date from, Date to, ActType type
     vector<ActivityDatePair> gathered_activities;
     if(type == ActType::TASK || type == ActType::NORMAL_EVENT || type == ActType::JOIN_EVENT) {
         for(auto activity : activities) {
-            if(activity->getType() == ActType::TASK) {
+            if(activity->getType() == type) {
                 if(from <= activity->getDate() && activity->getDate() <= to)
                     gathered_activities.emplace_back(activity, activity->getDate());
             }
@@ -139,6 +139,7 @@ void User::confirmJoinEvent(unsigned int id) {
     auto it = findJoinEvent(id);
     if(hasOverlap((*it)->getDate(), (*it)->getTime(), (*it)->getEndTime()))
         throw OverlapFound(OVERLAP_ERROR);
+    activities.push_back(*it);
     pending.erase(it);
     (*it)->makeAccepted();
     DeleteJoinRequest(id);
@@ -150,20 +151,23 @@ void User::rejectJoinEvent(unsigned int id) {
     DeleteJoinRequest(id);
 }
 
-
 void User::DeleteJoinRequest(unsigned int id) {
     for(auto it = requests.begin(); it != requests.end(); it++) {
-        if((*it).event_id == id)
+        if((*it).event_id == id) {
             requests.erase(it);
+            return;
+        }
     }
     throw JoinEventNotFound(NOT_FOUND_ERROR);
 }
 
 void User::assignConfirmedEvents() {
-    for(auto it = pending.begin(); it != pending.end(); it++) {
+    for(auto it = pending.begin(); it != pending.end();) {
         if((*it)->isConfirmed()) {
             activities.push_back(*it);
-            pending.erase(it);
-        }
+            it = pending.erase(it);
+        } 
+        else
+            ++it;
     }
 }

@@ -711,6 +711,8 @@ void System::handleGetCmd(istringstream& iss) {
 void System::reportInvitations(istringstream& iss) {
     if(!isAnyUserLoggedIn())
         throw ThereIsNoLoggedInUser(PERMISSION_DENIED_ERROR);
+    if(logged_in_user->getRequests().size() == 0)
+        throw ThereIsNoInvitation(EMPTY_ERROR);
     for(auto request : logged_in_user->getRequests())
         cout << request.event_id << ": \"" << request.title << "\" - " << request.date.formattedDate() << " - " << request.start_time.hour << " - " << request.end_time.hour << endl;
 }
@@ -908,6 +910,7 @@ void System::addJoinEvent(istringstream& iss) {
     }
     logged_in_user->addDate(date);
     shared_ptr<Activity> join_event = make_shared<JoinEvent>(title, date, start_time, end_time, logged_in_user->getName(), description);
+    logged_in_user->addPending(join_event);
     for(auto guest : guests) {
         guest->addPending(join_event);
         guest->sendJoinRequest(JoinRequest(join_event->getId(), title, date, start_time, end_time));
@@ -946,6 +949,7 @@ unsigned int System::handleInvitationId(istringstream& iss) {
         if(current_argument == Key::INVITATION_ID) {
             getline(iss, value, COMMAND_DELIMITER);
             required_keys_count++;
+            argument_count++;
         }
         argument_count++;
     }

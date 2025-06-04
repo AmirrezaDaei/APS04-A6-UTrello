@@ -27,7 +27,7 @@ const unsigned int BASE_MONTH = 1;
 const unsigned int BASE_DAY = 1;
 const unsigned int BASE_TIME = 0;
 const unsigned int MIN_HOUR = 0;
-const unsigned int MAX_HOUR = 23;
+const unsigned int MAX_HOUR = 24;
 const unsigned int YEAR = 360;
 const unsigned int MONTH = 30;
 const unsigned int YEAR_MONTHS = 12;
@@ -120,7 +120,7 @@ namespace ActTypeName {
     const string TASK = "task";
     const string NORMAL_EVENT = "event";
     const string PERIODIC_EVENT = "periodic_event";
-    const string JOIN_EVENT = "joint_event";
+    const string JOIN_EVENT = "join_event";
 }
 
 enum class Weekday {

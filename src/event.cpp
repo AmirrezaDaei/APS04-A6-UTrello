@@ -23,13 +23,22 @@ JoinEvent::JoinEvent(string title_, Date start_date_, Time start_time_, Time end
 }
 
 void NormalEvent::print(Date date) {
-    cout << "event \"" << title << "\" on " << date.formattedDate() << " from " << start_time.hour << " for " << end_time.hour - start_time.hour << " hours: \"" << description << "\"" << endl;
+    cout << "event \"" << title << "\" on " << date.formattedDate() << " from " << start_time.hour << " for " << end_time.hour - start_time.hour << " hours:";
+    if(description.size() != 0)
+        cout << " \"" << description << "\"";
+    cout << endl;
 }
 
 void PeriodicEvent::print(Date date) {
-    cout << "periodic_event \"" << title << "\" on " << date.formattedDate() << " from " << start_time.hour << " for " << end_time.hour - start_time.hour << " hours " << periodTypeToStr(period_type) << ": \"" << description << "\"" << endl;
+    cout << "periodic_event \"" << title << "\" on " << date.formattedDate() << " from " << start_time.hour << " for " << end_time.hour - start_time.hour << " hours " << periodTypeToStr(period_type) << ":";
+    if(description.size() != 0)
+        cout << " \"" << description << "\"";
+    cout << endl;
 }
 
 void JoinEvent::print(Date date) {
-    cout << "join_event \"" << title << "\" on " << date.formattedDate() << " from " << start_time.hour << " to " << end_time.hour << " hosted by \"" << host << "\": \"" << description << "\"" << endl;
+    cout << "join_event \"" << title << "\" on " << date.formattedDate() << " from " << start_time.hour << " to " << end_time.hour << " hosted by \"" << host << "\":";
+    if(description.size() != 0)
+        cout << " \"" << description << "\"";
+    cout << endl;
 }

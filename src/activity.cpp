@@ -11,8 +11,10 @@ unsigned int Activity::priority() {
         return 1;
     if(activity_type == ActType::NORMAL_EVENT)
         return 2;
-    if(activity_type == ActType::TASK)
+    if(activity_type == ActType::JOIN_EVENT)
         return 3;
+    if(activity_type == ActType::TASK)
+        return 4;
     else
         throw invalid_argument(BAD_REQUEST_ERROR);
 }
