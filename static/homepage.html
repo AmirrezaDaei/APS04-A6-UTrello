@@ -21,10 +21,10 @@
 		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
 			<a href="#">
 				<div class="flex items-center gap-2">
-				<img src="https://img.icons8.com/fluency/48/task.png" alt="UTrello Logo" class="w-8 h-8"
-					draggable="false">
-				<span class="text-2xl font-bold text-indigo-600">UTrello</span>
-			</div>
+					<img src="https://img.icons8.com/fluency/48/task.png" alt="UTrello Logo" class="w-8 h-8"
+						draggable="false">
+					<span class="text-2xl font-bold text-indigo-600">UTrello</span>
+				</div>
 			</a>
 			<nav class="space-x-4">
 				<a href="login.html" class="text-gray-700 hover:text-indigo-600 font-medium">Login</a>
@@ -41,7 +41,7 @@
 				Manage your tasks like a pro
 			</h1>
 			<p class="text-lg text-gray-600 mb-10 select-none">
-				UTrello helps you organize projects, assign tasks, and collaborate with your team seamlessly.
+				UTrello helps you organize events, assign tasks, and collaborate with your team seamlessly.
 			</p>
 			<div class="flex flex-col sm:flex-row justify-center gap-4">
 				<a href="signup.html"
@@ -55,24 +55,39 @@
 			</div>
 
 			<div class="grid grid-cols-1 sm:grid-cols-3 gap-8 mt-20 text-center">
-				<div class="p-6 bg-white rounded-xl shadow hover:shadow-md transition">
-					<i class="ti ti-checklist text-indigo-600 text-4xl mb-4"></i>
-					<h3 class="text-xl font-semibold mb-2 select-none">Task Boards</h3>
-					<p class="text-gray-600 text-sm select-none">Drag-and-drop Kanban boards for flexible task
-						management.</p>
-				</div>
-				<div class="p-6 bg-white rounded-xl shadow hover:shadow-md transition">
-					<i class="ti ti-users text-indigo-600 text-4xl mb-4"></i>
-					<h3 class="text-xl font-semibold mb-2 select-none">Team Collaboration</h3>
-					<p class="text-gray-600 text-sm select-none">Assign tasks and chat with team members in real-time.
-					</p>
-				</div>
-				<div class="p-6 bg-white rounded-xl shadow hover:shadow-md transition">
-					<i class="ti ti-calendar-time text-indigo-600 text-4xl mb-4"></i>
-					<h3 class="text-xl font-semibold mb-2 select-none">Deadline Tracking</h3>
-					<p class="text-gray-600 text-sm select-none">Never miss a due date with calendar views and
-						reminders.</p>
-				</div>
+				<a href="event.html">
+					<div class="p-6 bg-white rounded-xl shadow hover:shadow-md transition">
+						<i class="ti ti-checklist text-indigo-600 text-4xl mb-4"></i>
+						<h3 class="text-xl font-semibold mb-2 select-none">Add Item</h3>
+						<p class="text-gray-600 text-sm select-none">Create tasks or schedule events with customizable
+							time, date, and repetition options. </p>
+					</div>
+				</a>
+				<a href="join_event.html">
+					<div
+						class="p-6 h-full bg-white rounded-xl shadow hover:shadow-md transition flex flex-col justify-between">
+						<div>
+							<i class="ti ti-users text-indigo-600 text-4xl mb-4"></i>
+							<h3 class="text-xl font-semibold mb-2 select-none">Join Event</h3>
+							<p class="text-gray-600 text-sm select-none">
+								Join shared events with your team to collaborate on goals and stay in sync.
+							</p>
+						</div>
+					</div>
+				</a>
+				<a href="report.html">
+					<div
+						class="p-6 h-full bg-white rounded-xl shadow hover:shadow-md transition flex flex-col justify-between">
+						<div>
+							<i class="ti ti-calendar-time text-indigo-600 text-4xl mb-4"></i>
+							<h3 class="text-xl font-semibold mb-2 select-none">Deadline Tracking</h3>
+							<p class="text-gray-600 text-sm select-none">
+								Never miss a due date with calendar views.
+							</p>
+						</div>
+					</div>
+				</a>
+
 			</div>
 		</div>
 	</main>
