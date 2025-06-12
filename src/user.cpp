@@ -50,7 +50,7 @@ bool User::hasOverlap(Date date, Time start_time, Time end_time) {
     }
     return false;
 }
-
+ 
 vector<ActivityDatePair> User::gatherActivities(Date from, Date to, ActType type) {
     vector<ActivityDatePair> gathered_activities;
     if(type == ActType::TASK || type == ActType::NORMAL_EVENT || type == ActType::JOIN_EVENT) {
