@@ -10,6 +10,8 @@
 #include <stdexcept>
 #include <iomanip>
 #include <algorithm>
+#include <unordered_map>
+#include <utility>
 using namespace std;
 
 #define wall cout << "------------------------" << endl
@@ -27,10 +29,11 @@ const unsigned int BASE_MONTH = 1;
 const unsigned int BASE_DAY = 1;
 const unsigned int BASE_TIME = 0;
 const unsigned int MIN_HOUR = 0;
-const unsigned int MAX_HOUR = 24;
+const unsigned int MAX_HOUR = 23;
 const unsigned int YEAR = 360;
 const unsigned int MONTH = 30;
 const unsigned int YEAR_MONTHS = 12;
+const unsigned int MAX_NUMBER = 1000000000;
 
 const unsigned int SIGNING_ARGUMENTS_COUNT = 2;
 const unsigned int ADD_TASK_COUNT = 4;

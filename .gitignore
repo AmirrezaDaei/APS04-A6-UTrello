@@ -1,58 +1,29 @@
-# Prerequisites
-*.d
-
-# Compiled Object files
-*.slo
-*.lo
+# C++ build artifacts
+build/
 *.o
 *.obj
-
-# Precompiled Headers
-*.gch
-*.pch
-
-# Compiled Dynamic libraries
-*.so
-*.dylib
-*.dll
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
-*.lai
-*.la
-*.a
-*.lib
-
-# Executables
-*.exe
+*.d
 *.out
-*.app
-
-# Tests
-!tests/**/*.out
-
-# vscode
-.vscode
-
-# UTrello
 UTrello
 
-# text files
-*.csv
-*.txt
+# Course description files (kept locally, not part of the repository)
+APS04-A6.*-Description.pdf
+*.pdf
 
-# test file
-test.cpp
+# Editor / IDE
+.vscode/
+.DS_Store
+Thumbs.db
 
-# format file
-.clang-format
+# Web dependencies and build output
+web/node_modules/
+web/dist/
+web/.vite/
 
-# json files
-*.json
+# Local application data and caches
+web/data/db.json
+web/data/db.json.tmp
+web/data/timeir-cache.json
 
-# test cases
-*.in
-*.out
+# Calendar exports / imports (may contain personal data)
+*.ics

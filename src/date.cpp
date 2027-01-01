@@ -9,6 +9,8 @@ Date::Date() {
 
 Date::Date(string date_) {
     vector<unsigned int> date = readDate(date_);
+    if(date.size() != 3)
+        throw InvalidDate(BAD_REQUEST_ERROR);
     *this = Date(date[0], date[1], date[2]);
 }
 
@@ -40,8 +42,16 @@ vector<unsigned int> Date::readDate(string date) {
     istringstream iss(date);
     string num;
     while(getline(iss, num, DATE_DELIMITER)) {
+        if(num.empty())
+            throw InvalidDate(BAD_REQUEST_ERROR);
+        for(char c : num) {
+            if(c < '0' || c > '9')
+                throw InvalidDate(BAD_REQUEST_ERROR);
+        }
         result.push_back(stoi(num));
     }
+    if(!date.empty() && date.back() == DATE_DELIMITER)
+        throw InvalidDate(BAD_REQUEST_ERROR);
     return result;
 }
 
@@ -58,9 +68,9 @@ void Date::advanceByOneDay() {
     weekday = static_cast<Weekday>((static_cast<int>(weekday) + 1) % 7); 
 }
 
-string Date::formattedDate() {
+string Date::formattedDate() const {
     ostringstream oss;
-    oss << year << DATE_DELIMITER << setw(2) << setfill('0') << month << DATE_DELIMITER << setw(2) << setfill('0') << day;
+    oss << year << DATE_DELIMITER << setfill('0') << setw(2) << month << DATE_DELIMITER << setw(2) << day;
     return oss.str();
 }
 

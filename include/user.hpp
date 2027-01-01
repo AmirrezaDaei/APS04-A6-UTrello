@@ -21,6 +21,7 @@ private:
     string password;
     vector<shared_ptr<Activity>> activities;
     vector<shared_ptr<Activity>> pending;
+    vector<shared_ptr<Activity>> hosted_pending;
     vector<JoinRequest> requests;
     unsigned int next_task_id = 1;
     unsigned int next_normal_event_id = 1;
@@ -45,6 +46,7 @@ public:
     shared_ptr<Activity> findTask(unsigned int id);
     void sendJoinRequest(JoinRequest request);
     void addPending(shared_ptr<Activity> join_event);
+    void addHostedPending(shared_ptr<Activity> join_event);
     vector<shared_ptr<Activity>>::iterator findJoinEvent(unsigned int id);
     void confirmJoinEvent(unsigned int id);
     void rejectJoinEvent(unsigned int id);

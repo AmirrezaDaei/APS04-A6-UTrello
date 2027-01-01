@@ -13,14 +13,11 @@ bool Time::isTimeValid(unsigned int h) {
 }
 
 bool Time::hasTimeConflict(Time end_time1, Time start_time2, Time end_time2) {
-    unsigned int start_time1 = hour;
-    if((start_time2.hour <= start_time1 && start_time1 < end_time2.hour) || 
-        (start_time2.hour < end_time1.hour && end_time1.hour <= end_time2.hour) ||
-        (start_time1 <= start_time2.hour && end_time1.hour >= end_time2.hour))
-        return true;
-    return false;
+    return hour < end_time2.hour && start_time2.hour < end_time1.hour;
 }
 
 Time Time::operator+(unsigned int duration) {
-    return Time(hour + duration);
+    Time result = *this;
+    result.hour = hour + duration;
+    return result;
 }

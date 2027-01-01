@@ -123,10 +123,12 @@ void User::addPending(shared_ptr<Activity> join_event) {
     pending.push_back(join_event);
 }
 
+void User::addHostedPending(shared_ptr<Activity> join_event) {
+    hosted_pending.push_back(join_event);
+}
+
 vector<shared_ptr<Activity>>::iterator User::findJoinEvent(unsigned int id) {
-    cout << "id: " << id << endl;
     for(auto it = pending.begin(); it != pending.end(); it++) {
-        cout << "hey: " << (*it)->getId() << endl;
         if((*it)->getId() == id)
             return it;
     }
@@ -135,12 +137,14 @@ vector<shared_ptr<Activity>>::iterator User::findJoinEvent(unsigned int id) {
 
 void User::confirmJoinEvent(unsigned int id) {
     auto it = findJoinEvent(id);
-    if(hasOverlap((*it)->getDate(), (*it)->getTime(), (*it)->getEndTime()))
-        throw OverlapFound(OVERLAP_ERROR);
-    (*it)->makeAccepted();
-    activities.push_back(*it);
+    shared_ptr<Activity> join_event = *it;
+    bool overlap = hasOverlap(join_event->getDate(), join_event->getTime(), join_event->getEndTime());
     pending.erase(it);
     DeleteJoinRequest(id);
+    if(overlap)
+        throw OverlapFound(OVERLAP_ERROR);
+    join_event->makeAccepted();
+    activities.push_back(join_event);
 }
 
 void User::rejectJoinEvent(unsigned int id) {
@@ -162,11 +166,11 @@ void User::DeleteJoinRequest(unsigned int id) {
 }
 
 void User::assignConfirmedEvents() {
-    for(auto it = pending.begin(); it != pending.end();) {
+    for(auto it = hosted_pending.begin(); it != hosted_pending.end();) {
         if((*it)->isConfirmed()) {
             activities.push_back(*it);
-            it = pending.erase(it);
-        } 
+            it = hosted_pending.erase(it);
+        }
         else
             ++it;
     }

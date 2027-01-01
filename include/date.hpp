@@ -23,7 +23,7 @@ public:
     bool operator<(const Date& date) const;
     bool operator!=(const Date& date) const;
     void advanceByOneDay();
-    string formattedDate();
+    string formattedDate() const;
     unsigned int getYear() {return year;};
     unsigned int getMonth() {return month;};
     unsigned int getDay() {return day;};
